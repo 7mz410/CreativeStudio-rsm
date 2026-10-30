@@ -559,6 +559,10 @@ fn run_ui_part7(app: &mut VectorcraftApp, id: &str, p: &Value) -> Option<Result<
             app.ui.about = true;
             Ok(Value::Null)
         }
+        "help.agents" => {
+            crate::agents::open();
+            Ok(Value::Null)
+        }
         "help.checkForUpdates" => crate::updates_ui::check(app),
         "help.commandPalette" => {
             app.ui.palette_open = !app.ui.palette_open;

@@ -51,7 +51,7 @@ SPECIFIC = {
     ],
     # No Creative Studio Discord yet: drop the upstream community button and the ArtCraft website link.
     'crates/ui-egui/src/chrome.rs': [
-        ('let discord = room >= with_search + 10.0 + gap + crate::community::discord_width(ui, false);',
+        ('let discord = search && room >= ws_w + 8.0 + gap + icon + 10.0 + gap + crate::community::discord_width(ui, false);',
          'let discord = false; // Creative Studio: no community Discord button yet'),
     ],
     'crates/ui-egui/src/titlebar.rs': [
@@ -77,11 +77,11 @@ SPECIFIC = {
         ('pub mod background;\n',
          'pub mod agents;\npub mod background;\n'),
         ('    /// The macOS menu bar, when the desktop app installed one: the in-window menus are hidden then.\n    pub native_menu: Option<native_menu::NativeMenu>,\n',
-         '    /// The macOS menu bar, when the desktop app installed one: the in-window menus are hidden then.\n    pub native_menu: Option<native_menu::NativeMenu>,\n    /// Creative Studio: Help › AI Agents (desktop): the control channel for agents and their settings.\n    pub agents: Option<Box<dyn agents::AgentsService>>,\n'),
+         '    /// The macOS menu bar, when the desktop app installed one: the in-window menus are hidden then.\n    pub native_menu: Option<native_menu::NativeMenu>,\n    /// Creative Studio: Help › AI Agents (desktop): the control channel for agents and their settings.\n    pub agents: Option<Box<dyn crate::agents::AgentsService>>,\n'),
         ('    pub fn with_control(mut self, rx: Receiver<ControlRequest>) -> Self {\n        self.control_rx = Some(rx);\n        self\n    }\n',
          '    pub fn with_control(mut self, rx: Receiver<ControlRequest>) -> Self {\n        self.control_rx = Some(rx);\n        self\n    }\n\n    /// Creative Studio: take requests from a control channel started while the app runs (Help › AI Agents).\n    pub fn set_control(&mut self, rx: Receiver<ControlRequest>) {\n        self.control_rx = Some(rx);\n    }\n'),
         ('        dialogs::show(self, &ctx);\n',
-         '        dialogs::show(self, &ctx);\n        agents::show(self, &ctx);\n'),
+         '        dialogs::show(self, &ctx);\n        crate::agents::show(self, &ctx);\n'),
         ('        i18n::set_current(lang);\n',
          '        i18n::set_current(lang);\n'
          '        // Creative Studio: Arabic lays the interface out right to left (vendor/egui). The switch is\n'
@@ -95,8 +95,9 @@ SPECIFIC = {
     ],
     # Help › AI Agents (crates/ui-egui/src/agents.rs).
     'crates/ui-egui/src/menus.rs': [
-        ('    ("help.about", "About VectorCraft", "", "{}"),\n',
-         '    ("help.about", "About VectorCraft", "", "{}"),\n    ("help.agents", "AI Agents…", "", "{} opens the AI Agents window: allow agents to control the app, connect agent apps"),\n'),
+        (f'    ("help.about", "About {NAME}", "", "{{}}"),\n',
+         f'    ("help.about", "About {NAME}", "", "{{}}"),\n'
+         '    ("help.agents", "AI Agents…", "", "{} opens the AI Agents window: allow agents to control the app, connect agent apps"),\n'),
         ('        "help.about" => {\n            app.ui.about = true;\n            Ok(Value::Null)\n        }\n',
          '        "help.about" => {\n            app.ui.about = true;\n            Ok(Value::Null)\n        }\n        "help.agents" => {\n            crate::agents::open();\n            Ok(Value::Null)\n        }\n'),
         ('                Sep,\n                c("Search Commands…", "help.commandPalette"),',
@@ -206,10 +207,31 @@ def rename(text: str) -> str:
     return text.replace('VectorCraft', NAME)
 
 
+# Files upstream split up: a SPECIFIC rule for the old file also runs on these (2026-10-30).
+MOVED = {
+    'crates/ui-egui/src/lib.rs': ['crates/ui-egui/src/app.rs', 'crates/ui-egui/src/services.rs'],
+    'crates/ui-egui/src/widgets.rs': ['crates/ui-egui/src/widgets/toggles.rs'],
+    'crates/ui-egui/src/io.rs': ['crates/ui-egui/src/io/open.rs'],
+    'crates/ui-egui/src/menus.rs': ['crates/ui-egui/src/menus/ui_commands.rs', 'crates/ui-egui/src/menus/run.rs', 'crates/ui-egui/src/menus/tree.rs'],
+}
+
+
+def rules_for(rel: str) -> list:
+    return SPECIFIC.get(rel, []) + [r for old, new in MOVED.items() if rel in new for r in SPECIFIC.get(old, [])]
+
+
+def warn_unmatched():
+    for rel, pairs in SPECIFIC.items():
+        texts = [(ROOT / f).read_text(encoding='utf-8') for f in [rel, *MOVED.get(rel, [])] if (ROOT / f).exists()]
+        for a, b in pairs:
+            if not any(a in t or (b and b in t) or (b and rename(b) in t) for t in texts):
+                print(f'warning: {rel}: upstream text not found (did upstream change it?): {a[:70]!r}')
+
+
 def rebrand_rust(path: Path) -> bool:
     src = path.read_text(encoding='utf-8')
     out = src
-    for a, b in SPECIFIC.get(path.relative_to(ROOT).as_posix(), []):
+    for a, b in rules_for(path.relative_to(ROOT).as_posix()):
         if not b or b not in out:  # some replacements contain what they replace
             out = out.replace(a, b)
     out = STRING.sub(lambda m: rename(m.group(0)), out)
@@ -260,6 +282,7 @@ def RUST_FILES():
 
 
 def main():
+    warn_unmatched()
     changed = []
     for p in RUST_FILES():
         if rebrand_rust(p):

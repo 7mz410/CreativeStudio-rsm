@@ -688,6 +688,7 @@ pub fn menu_tree_named(english_names: bool) -> Vec<(&'static str, Vec<Item>)> {
                 c("Creative Studio Website", "help.appPage"),
                 c("rsm on GitHub", "help.github"),
                 Sep,
+                c("AI Agents…", "help.agents"),
                 c("Search Commands…", "help.commandPalette"),
                 todos("rsm Help…", "F1"),
                 Sep,

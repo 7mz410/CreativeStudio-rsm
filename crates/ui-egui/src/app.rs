@@ -251,6 +251,10 @@ impl VectorcraftApp {
         let dialog_was_open = self.ui.dialog.is_some();
         let lang = self.ui_language();
         i18n::set_current(lang);
+        // Creative Studio: Arabic lays the interface out right to left (vendor/egui). The switch is
+        // process-wide, so unit tests, which run in parallel, leave it off (tests/rtl.rs covers it).
+        #[cfg(not(test))]
+        egui::set_rtl(crate::i18n::bidi::RTL_CODES.contains(&lang.code()));
         // The engine gives new type the Japanese defaults while the UI is in Japanese.
         if self.session.ui_language.as_deref() != Some(lang.code()) {
             self.session.ui_language = Some(lang.code().to_string());
@@ -495,6 +499,7 @@ impl VectorcraftApp {
         // The canvas and the panels: one docking layout. Tab hides the panels but not the canvas.
         egui::CentralPanel::default().frame(egui::Frame::NONE.fill(t.pasteboard)).show(ui, |ui| panel_docking::show(self, ui));
         dialogs::show(self, &ctx);
+        crate::agents::show(self, &ctx);
         updates_ui::show(self, &ctx);
         export_progress::show(self, &ctx);
         plugin_runs::show(self, &ctx);
