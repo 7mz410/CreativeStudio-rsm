@@ -165,6 +165,11 @@ impl VectorcraftApp {
         self
     }
 
+    /// Creative Studio: take requests from a control channel started while the app runs (Help › AI Agents).
+    pub fn set_control(&mut self, rx: Receiver<ControlRequest>) {
+        self.control_rx = Some(rx);
+    }
+
     /// Confine what the control channel does to `roots` (#832): its requests, the input it
     /// injects (in the frames that carry it) and the saves and exports they start read and write
     /// only inside them ([`file_access`]). The host's file services check every path they're given

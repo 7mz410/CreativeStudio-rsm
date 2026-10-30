@@ -130,6 +130,8 @@ pub struct Services {
     pub print: Option<Box<dyn print::PrintService>>,
     /// The macOS menu bar, when the desktop app installed one: the in-window menus are hidden then.
     pub native_menu: Option<native_menu::NativeMenu>,
+    /// Creative Studio: Help › AI Agents (desktop): the control channel for agents and their settings.
+    pub agents: Option<Box<dyn crate::agents::AgentsService>>,
     /// Show file dialogs off the UI thread (desktop Linux, where a dialog in line holds the window
     /// and the compositor finds it not answering, #592) or as sheets on the window (macOS, where a
     /// dialog in line aborts the app, #867): what asked runs again with the answer ([`picks`]).

@@ -107,11 +107,16 @@ fn plural_polish(n: u64) -> usize {
 }
 
 /// The registry. English first: it is the fallback and the source language.
-pub static LANGUAGES: [LangInfo; 26] = [
+pub static LANGUAGES: [LangInfo; 27] = [
     LangInfo { code: "en", name: "English", source: "", plural: plural_one_other, complete_menus: false, catalog: OnceLock::new() },
     // Arabic (Creative Studio): the whole interface; drawn with IBM Plex Sans Arabic.
     LangInfo {
-        code: "ar", name: "العربية", source: include_str!("ar.tsv"), plural: plural_arabic, complete_menus: true, catalog: OnceLock::new()
+        code: "ar",
+        name: "العربية",
+        source: include_str!("i18n/ar.tsv"),
+        plural: plural_arabic,
+        complete_menus: true,
+        catalog: OnceLock::new(),
     },
     // Greek: the whole interface and the status and error messages, keeping the same names in
     // English as Spanish; every `el-*` locale (including `el-GR` and `el-CY`) resolves here.
