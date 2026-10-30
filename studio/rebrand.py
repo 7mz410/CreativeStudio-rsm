@@ -146,8 +146,8 @@ EXT_FILES = {
         ('&["vectorcraft"][..]', '&["rsm"][..]'),
     ],
     'Cargo.toml': [
-        ('[patch.crates-io]\n',
-         '[patch.crates-io]\n# Creative Studio: egui with a right-to-left switch for the Arabic interface (studio/RTL.md).\negui = { path = "vendor/egui" }\n'),
+        ('egui = { git = "https://github.com/storytold/egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }\n',
+         '# Creative Studio: egui with a right-to-left switch for the Arabic interface (studio/RTL.md).\negui = { path = "vendor/egui" }\n'),
     ],
     'apps/vectorcraft/src/main.rs': [
         ('mod printing;\n',
