@@ -994,7 +994,7 @@ name = "craft-keymap"
 version = "0.1.0"
 source = "git+https://github.com/storytold/craft-libs?rev=92d392cff132eaf53e13afff77f38b5c11b73aa0#92d392cff132eaf53e13afff77f38b5c11b73aa0"
 dependencies = [
- "egui 0.37.0",
+ "egui",
  "serde",
  "serde_json",
 ]
@@ -1030,7 +1030,7 @@ source = "git+https://github.com/storytold/craft-libs?rev=92d392cff132eaf53e13af
 dependencies = [
  "craft-fonts-build",
  "craft-i18n",
- "egui 0.37.0",
+ "egui",
  "epaint",
  "js-sys",
  "log",
@@ -1051,7 +1051,7 @@ source = "git+https://github.com/storytold/craft-libs?rev=04aa1703b32d299e54f78f
 dependencies = [
  "chrono",
  "dunce",
- "egui 0.37.0",
+ "egui",
  "flate2",
  "getrandom 0.3.4",
  "image",
@@ -1075,7 +1075,7 @@ name = "craft-window"
 version = "0.1.0"
 source = "git+https://github.com/storytold/craft-libs?rev=92d392cff132eaf53e13afff77f38b5c11b73aa0#92d392cff132eaf53e13afff77f38b5c11b73aa0"
 dependencies = [
- "egui 0.37.0",
+ "egui",
  "objc2 0.6.5",
  "objc2-app-kit 0.3.2",
  "wayland-client",
@@ -1307,7 +1307,7 @@ dependencies = [
  "ahash",
  "bytemuck",
  "document-features",
- "egui 0.37.0 (git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a)",
+ "egui",
  "egui-wgpu",
  "egui-winit",
  "egui_glow",
@@ -1349,24 +1349,6 @@ dependencies = [
  "profiling",
  "smallvec",
  "unicode-segmentation",
-]
-
-[[package]]
-name = "egui"
-version = "0.37.0"
-source = "git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc799681571963842f95b55a6b68431b15a"
-dependencies = [
- "accesskit",
- "ahash",
- "bitflags 2.13.2",
- "emath",
- "epaint",
- "itertools",
- "log",
- "nohash-hasher",
- "profiling",
- "smallvec",
- "unicode-segmentation",
  "web-sys",
 ]
 
@@ -1378,7 +1360,7 @@ dependencies = [
  "ahash",
  "bytemuck",
  "document-features",
- "egui 0.37.0 (git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a)",
+ "egui",
  "epaint",
  "log",
  "profiling",
@@ -1398,7 +1380,7 @@ dependencies = [
  "arboard",
  "block2 0.6.2",
  "bytemuck",
- "egui 0.37.0 (git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a)",
+ "egui",
  "image",
  "log",
  "objc2 0.6.5",
@@ -1420,7 +1402,7 @@ version = "0.37.0"
 source = "git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc799681571963842f95b55a6b68431b15a"
 dependencies = [
  "ahash",
- "egui 0.37.0 (git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a)",
+ "egui",
  "enum-map",
  "itertools",
  "log",
@@ -1434,7 +1416,7 @@ version = "0.37.0"
 source = "git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc799681571963842f95b55a6b68431b15a"
 dependencies = [
  "bytemuck",
- "egui 0.37.0 (git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a)",
+ "egui",
  "glow",
  "log",
  "profiling",
@@ -1448,7 +1430,7 @@ source = "git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f9
 dependencies = [
  "dify",
  "eframe",
- "egui 0.37.0 (git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a)",
+ "egui",
  "egui-wgpu",
  "image",
  "kittest",
@@ -6064,7 +6046,7 @@ dependencies = [
  "craft-update",
  "craft-window",
  "eframe",
- "egui 0.37.0",
+ "egui",
  "image",
  "log",
  "muda",
@@ -6529,7 +6511,7 @@ dependencies = [
  "craft-keymap",
  "craft-ui",
  "craft-update",
- "egui 0.37.0",
+ "egui",
  "egui_extras",
  "egui_kittest",
  "image",
@@ -6565,7 +6547,7 @@ name = "vectorcraft-web"
 version = "0.18.0"
 dependencies = [
  "eframe",
- "egui 0.37.0",
+ "egui",
  "js-sys",
  "log",
  "rfd",
