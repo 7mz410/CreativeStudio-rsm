@@ -10,7 +10,7 @@
 	Edge Width	가장자리 너비
 	Edge Brightness	가장자리 밝기
 	Smoothness	부드러움
-	About VectorCraft	VectorCraft 정보
+	About rsm	rsm 정보
 	All Scripts	모든 스크립트
 	Anchors:	앵커:
 	Any Kind	모든 종류
@@ -45,7 +45,7 @@ font-technology	Variable	가변
 	Favorites	즐겨찾기
 	Flip	뒤집기
 	Japanese	일본어
-	Join Our Discord	Discord 참여하기
+	Upstream Community on Discord	Discord 참여하기
 	Line-end Punctuation Half Width	줄 끝 문장 부호 반각
 	Insert Kashidas	카시다 삽입
 	Long	길게
@@ -72,7 +72,7 @@ font-technology	Variable	가변
 	Medium Dark	약간 어둡게
 	Medium Light	약간 밝게
 	Light	밝게
-	Quit VectorCraft	VectorCraft 종료
+	Quit rsm	rsm 종료
 # Artwork drag between document tabs.
 	Drop Artwork	아트워크 놓기
 @msg	{key} must be [x, y] with finite coordinates	{key}은(는) 유한한 좌표의 [x, y]여야 합니다
@@ -744,11 +744,11 @@ font-technology	Variable	가변
 	Save Swatch Library…	견본 라이브러리 저장…
 	Symbol Libraries	심볼 라이브러리
 	Help	도움말
-	ArtCraft Website	ArtCraft 웹사이트
-	VectorCraft on getartcraft.com	getartcraft.com의 VectorCraft
-	VectorCraft on GitHub	GitHub의 VectorCraft
+	Creative Studio Project	ArtCraft 웹사이트
+	Creative Studio Website	getartcraft.com의 rsm
+	rsm on GitHub	GitHub의 rsm
 	Search Commands…	명령 검색…
-	VectorCraft Help…	VectorCraft 도움말…
+	rsm Help…	rsm 도움말…
 	Preview	미리 보기
 	Show Edges	가장자리 표시
 	Show Corner Widget	모퉁이 위젯 표시
@@ -935,7 +935,7 @@ font-technology	Variable	가변
 	Appearance Panel	모양새 패널
 	Appearance of Black	검정 표시 방식
 	Appearance panel	모양새 패널
-	Applies the next time VectorCraft starts.	다음에 VectorCraft를 시작할 때 적용됩니다.
+	Applies the next time rsm starts.	다음에 rsm를 시작할 때 적용됩니다.
 	Applies when the linked file is relinked or updated.	링크된 파일을 다시 연결하거나 업데이트할 때 적용됩니다.
 	Apply Brush	브러시 적용
 	Apply Character Style	문자 스타일 적용
@@ -955,7 +955,6 @@ font-technology	Variable	가변
 	Arrange: Bring to Front	배열: 맨 앞으로 가져오기
 	Arrowheads:	화살촉:
 	Art using a deleted global swatch keeps its colour.	삭제된 글로벌 견본을 사용한 아트워크는 색상을 유지합니다.
-	ArtCraft website	ArtCraft 웹사이트
 	Artboard Options	아트보드 옵션
 	Artboard Options…	아트보드 옵션…
 	Artboard Tool	아트보드 도구
@@ -1046,7 +1045,7 @@ font-technology	Variable	가변
 	Check Script	스크립트 확인
 	Check Script…	스크립트 확인…
 	Copy Report	보고서 복사
-	VectorCraft read this script without running it.	VectorCraft가 이 스크립트를 실행하지 않고 읽었습니다.
+	rsm read this script without running it.	rsm가 이 스크립트를 실행하지 않고 읽었습니다.
 	Needs nothing beyond plain JavaScript	일반 JavaScript 외에는 필요 없음
 	Needs the script language's own objects or directives	스크립트 언어 자체의 개체 또는 지시문 필요
 	Needs the document model	문서 모델 필요
@@ -1822,7 +1821,7 @@ font-technology	Variable	가변
 # Import Shortcut Set (Keyboard Shortcuts › Import…, File › Open of a .kys file) and its commands.
 	Import Shortcut Set	단축키 세트 가져오기
 	Import Shortcut Set…	단축키 세트 가져오기…
-	Each entry of the file is matched to a VectorCraft tool, command or panel. Check the matches and answer what is left.	파일의 각 항목은 VectorCraft의 도구, 명령 또는 패널에 대응됩니다. 대응을 확인하고 남은 항목을 정하세요.
+	Each entry of the file is matched to a rsm tool, command or panel. Check the matches and answer what is left.	파일의 각 항목은 rsm의 도구, 명령 또는 패널에 대응됩니다. 대응을 확인하고 남은 항목을 정하세요.
 	Keys	키
 	The file writes keys and modifiers as codes. Check the proposed meanings and answer the codes that are not known yet.	파일은 키와 보조 키를 코드로 기록합니다. 제안된 의미를 확인하고 아직 알 수 없는 코드의 의미를 정하세요.
 	Click, then press the key this code stands for (Esc cancels)	클릭한 다음 이 코드에 해당하는 키를 누르세요(Esc로 취소)
@@ -1833,7 +1832,7 @@ font-technology	Variable	가변
 	Shortcuts	단축키
 	Shortcut	단축키
 	In the File	파일에서
-	In VectorCraft	VectorCraft에서
+	In rsm	rsm에서
 	Needs Attention Only	확인이 필요한 항목만
 	Ready	준비됨
 	Needs a choice	선택 필요
@@ -2599,7 +2598,7 @@ mark-style	Japanese	일본식
 	{count} folder(s) or file(s) couldn't be read	폴더 또는 파일 {count}개를 읽을 수 없음
 	The search stopped at its limit: search a smaller folder.	검색이 한도에서 중단됨: 더 작은 폴더를 검색하세요.
 	Copy only fonts you own or are licensed to install.	소유했거나 설치 라이선스가 있는 글꼴만 복사하세요.
-	VectorCraft copies the fonts to {folder}.	VectorCraft가 글꼴을 {folder}에 복사합니다.
+	rsm copies the fonts to {folder}.	rsm가 글꼴을 {folder}에 복사합니다.
 	Registry name:	등록 이름:
 	Release Compound Shape	컴파운드 모양 해제
 	Release Opacity Mask	불투명 마스크 해제
@@ -2676,9 +2675,9 @@ mark-style	Japanese	일본식
 	Reverse Path Direction On	패스 방향 반전 켜기
 	Revert to the saved version of “{name}”?	“{name}”을(를) 저장된 버전으로 되돌리시겠습니까?
 	Replace “{name}”, the file this document was opened from?	이 문서를 연 원본 파일 “{name}”을(를) 바꾸시겠습니까?
-	Opening it left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	파일을 열 때 VectorCraft가 아직 읽지 못하는 내용({what})이 제외되어, 덮어쓰면 해당 내용이 영구적으로 사라집니다. 보존하려면 다른 이름으로 저장하세요.
+	Opening it left out what rsm can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	파일을 열 때 rsm가 아직 읽지 못하는 내용({what})이 제외되어, 덮어쓰면 해당 내용이 영구적으로 사라집니다. 보존하려면 다른 이름으로 저장하세요.
 	“{name}” already exists. Replace it?	“{name}”이(가) 이미 있습니다. 바꾸시겠습니까?
-	The name in the save panel was “{typed}”; VectorCraft added the file type's extension. Replacing the file overwrites its contents.	저장 패널의 이름은 “{typed}”였고, VectorCraft가 파일 형식의 확장자를 붙였습니다. 파일을 바꾸면 내용을 덮어씁니다.
+	The name in the save panel was “{typed}”; rsm added the file type's extension. Replacing the file overwrites its contents.	저장 패널의 이름은 “{typed}”였고, rsm가 파일 형식의 확장자를 붙였습니다. 파일을 바꾸면 내용을 덮어씁니다.
 	Right Grid:	오른쪽 격자:
 	Right Indent	오른쪽 들여쓰기
 	Right Plane	오른쪽 평면
@@ -3220,7 +3219,7 @@ mark-style	Japanese	일본식
 	Variation:	변형:
 	Vector Halftone	벡터 하프톤
 	Vector illustration — fast, open, scriptable.	벡터 일러스트레이션 — 빠르고 개방적이며 스크립트 지원.
-	VectorCraft didn't quit normally last time. These documents had unsaved changes:	VectorCraft가 지난번에 정상적으로 종료되지 않았습니다. 다음 문서에 저장되지 않은 변경 사항이 있었습니다:
+	rsm didn't quit normally last time. These documents had unsaved changes:	rsm가 지난번에 정상적으로 종료되지 않았습니다. 다음 문서에 저장되지 않은 변경 사항이 있었습니다:
 	Vectors	벡터
 	Version {version} — open-source vector illustration in pure Rust.	버전 {version} — 순수 Rust로 만든 오픈 소스 벡터 일러스트레이션.
 	Version:	버전:
@@ -3241,7 +3240,7 @@ mark-style	Japanese	일본식
 	Web Shift	웹 이동
 	Web Snap:	웹 스냅:
 	Weight:	두께:
-	Welcome to VectorCraft	VectorCraft에 오신 것을 환영합니다
+	Welcome to rsm	rsm에 오신 것을 환영합니다
 	When pasting text	텍스트를 붙여넣을 때
 	White	흰색
 	Widget Position:	위젯 위치:
@@ -3439,7 +3438,7 @@ file-filter	PDF presets	PDF 프리셋
 file-filter	Print presets	인쇄 프리셋
 file-filter	SVG Compressed	압축된 SVG
 file-filter	PDF-compatible .ai	PDF 호환 .ai
-file-filter	VectorCraft Template	VectorCraft 템플릿
+file-filter	rsm Template	rsm 템플릿
 file-filter	Templates	템플릿
 	Focal Fill	초점 칠
 	Focal Stroke	초점 선
@@ -3787,7 +3786,7 @@ axis	Both	양쪽
 	Drag to the window's left edge to dock	창 왼쪽 가장자리로 드래그하여 고정
 	Float Tool Group	도구 그룹 분리
 	Services	서비스
-	Hide VectorCraft	VectorCraft 숨기기
+	Hide rsm	rsm 숨기기
 	Zoom	확대/축소
 	Bring All to Front	모두 앞으로 가져오기
 	Settings	설정
@@ -3796,7 +3795,7 @@ theme	Appearance	외관
 	On: one locked object showing the document, updated when it changes.	켬: 문서를 보여 주는 잠긴 개체 하나로, 문서가 바뀌면 업데이트됩니다.
 	Off: an editable copy of its art, embedded in this document.	끔: 이 문서에 포함된 편집 가능한 아트웍 복사본입니다.
 	Images: link to the file instead of only embedding it.	이미지: 포함만 하지 않고 파일에 연결합니다.
-	VectorCraft documents: one locked object, updated when the file changes.	VectorCraft 문서: 잠긴 개체 하나로, 파일이 바뀌면 업데이트됩니다.
+	rsm documents: one locked object, updated when the file changes.	rsm 문서: 잠긴 개체 하나로, 파일이 바뀌면 업데이트됩니다.
 	A file dialog is open: choose there first	파일 대화상자가 열려 있습니다. 먼저 그곳에서 선택하세요
 	The document was closed while its file dialog was open	파일 대화상자가 열려 있는 동안 문서가 닫혔습니다
 	The dialog was closed before its file dialog answered	파일 대화상자가 응답하기 전에 대화상자가 닫혔습니다
@@ -4534,7 +4533,7 @@ theme	Appearance	외관
 @msg	the open dialog has no Reset	열린 대화상자에 재설정 단추가 없습니다
 @msg	no file reader	파일 판독기가 없습니다
 @msg	no file writer	파일 기록기가 없습니다
-@msg	not a VectorCraft shortcut set (missing `overrides`)	VectorCraft 단축키 세트가 아닙니다(`overrides`가 없음)
+@msg	not a rsm shortcut set (missing `overrides`)	rsm 단축키 세트가 아닙니다(`overrides`가 없음)
 @msg	not a blend	블렌드가 아닙니다
 @msg	not a shortcut set: the text doesn't start with a slash name and an opening brace	단축키 세트가 아닙니다: 텍스트가 슬래시 이름과 여는 중괄호로 시작하지 않습니다
 @msg	This shortcut file is in a form VectorCraft can't read.	이 단축키 파일은 VectorCraft가 읽을 수 없는 형식입니다.
@@ -4561,8 +4560,8 @@ theme	Appearance	외관
 @msg	x and y must be finite	x와 y는 유한한 값이어야 합니다
 @msg	t, dx and dy must be finite	t, dx, dy는 유한한 값이어야 합니다
 @msg	No fonts are missing in this document	이 문서에는 누락된 글꼴이 없습니다
-@msg	VectorCraft doesn't search other apps' or the system's folders: {path}	VectorCraft는 다른 앱이나 시스템의 폴더를 검색하지 않습니다: {path}
-@msg	VectorCraft doesn't search the Shared or Public folder in Users: {path}	VectorCraft는 사용자 폴더의 공유 또는 공용 폴더를 검색하지 않습니다: {path}
+@msg	rsm doesn't search other apps' or the system's folders: {path}	rsm는 다른 앱이나 시스템의 폴더를 검색하지 않습니다: {path}
+@msg	rsm doesn't search the Shared or Public folder in Users: {path}	rsm는 사용자 폴더의 공유 또는 공용 폴더를 검색하지 않습니다: {path}
 @msg	{path} is not a folder	{path}은(는) 폴더가 아닙니다
 @msg	the search couldn't start: try again in a moment	검색을 시작할 수 없습니다: 잠시 후 다시 시도하세요
 @msg	searching a folder isn't available on the web	웹에서는 폴더 검색을 사용할 수 없습니다
@@ -5408,3 +5407,16 @@ anchor	Points:	포인트:
 	CMYK Images	CMYK 이미지
 	Grayscale Images	회색 음영 이미지
 @msg	`kind` must be spotColors, colorEffects, rgbImages, cmykImages or grayImages	`kind`는 spotColors, colorEffects, rgbImages, cmykImages 또는 grayImages여야 합니다
+	AI Agents…	AI 에이전트…
+	AI Agents	AI 에이전트
+	Add this to the agent's MCP settings:	에이전트의 MCP 설정에 다음을 추가하세요:
+	Agents can connect now.	이제 에이전트가 연결할 수 있습니다.
+	Agents need the desktop app.	에이전트에는 데스크톱 앱이 필요합니다.
+	Allow AI agents to control this app	AI 에이전트가 이 앱을 제어하도록 허용
+	Connect an agent app	에이전트 앱 연결
+	Connected	연결됨
+	Other agents	기타 에이전트
+	AI agents such as Claude and Gemini can work in this app while you watch.	Claude, Gemini 같은 AI 에이전트가 이 앱에서 작업하는 모습을 지켜볼 수 있습니다.
+	They connect on this computer only.	이 컴퓨터에서만 연결됩니다.
+	Adds this app to the agent's settings.	이 앱을 에이전트 설정에 추가합니다.
+	Restart the agent app afterwards.	그런 다음 에이전트 앱을 다시 시작하세요.

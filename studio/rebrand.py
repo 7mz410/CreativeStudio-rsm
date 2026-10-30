@@ -33,7 +33,7 @@ SPECIFIC = {
         ('["url"], "https://github.com/storytold/vectorcraft");', f'["url"], "{REPO}");'),
         ('["website"], "https://getartcraft.com");', f'["website"], "{SITE}");'),
     ],
-    'crates/engine/src/cmd/fileio/mod.rs': [
+    'crates/engine/src/cmd/fileio/formats.rs': [
         ('label: "VectorCraft",', f'label: "{NAME}",'),
         ('label: "VectorCraft Template",', f'label: "{NAME} Template",'),
         ('extensions: &[vectorcraft_format::EXTENSION, vectorcraft_format::LEGACY_EXTENSION],',
@@ -292,6 +292,8 @@ def main():
         changed.append(ROOT / 'packaging/macos/Info.plist.in')
     for rel, pairs in EXT_FILES.items():
         path = ROOT / rel
+        if not path.exists():
+            continue  # moved or removed upstream
         src = path.read_text(encoding='utf-8')
         out = src
         for a, b in pairs:

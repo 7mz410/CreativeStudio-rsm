@@ -157,7 +157,7 @@
 	A5	A5
 	A6	A6
 	About	Quant a
-	About VectorCraft	Quant al VectorCraft
+	About rsm	Quant al rsm
 	above	a sobre
 	Above Text	A sobre del text
 	Absolute	Absolut
@@ -304,7 +304,7 @@
 	Appearance Panel	Panell Aparença
 	Appearance panel	Panell Aparença
 	Applied Filters	Filtres aplicats
-	Applies the next time VectorCraft starts.	S’aplica la propera vegada que s’iniciï VectorCraft.
+	Applies the next time rsm starts.	S’aplica la propera vegada que s’iniciï rsm.
 	Applies when the linked file is relinked or updated.	S’aplica quan el fitxer enllaçat es torna a enllaçar o s’actualitza.
 	Apply	Aplica
 	Apply Brush	Aplica el pinzell
@@ -366,8 +366,7 @@
 	Artboard:	Tauler:
 	Artboards	Taulers
 	Artboards: {n}	Taulers: {n}
-	ArtCraft Website	Lloc web d’ArtCraft
-	ArtCraft website	Lloc web d’ArtCraft
+	Creative Studio Project	Lloc web d’ArtCraft
 	Artistic	Artístic
 	Artwork	Art
 	Artwork Colors	Colors de l’art
@@ -1251,7 +1250,7 @@
 	DXF Options Dialog	Diàleg d’opcions del DXF
 	e.g. 1-3, 5	p. ex. 1-3, 5
 	Each Design Represents:	Cada disseny representa:
-	Each entry of the file is matched to a VectorCraft tool, command or panel. Check the matches and answer what is left.	Cada entrada del fitxer s’associa a una eina, una ordre o un panell del VectorCraft. Comprova les coincidències i respon a les que quedin.
+	Each entry of the file is matched to a rsm tool, command or panel. Check the matches and answer what is left.	Cada entrada del fitxer s’associa a una eina, una ordre o un panell del rsm. Comprova les coincidències i respon a les que quedin.
 	Each page prints as one image, at the document's raster effects resolution.	Cada pàgina s’imprimeix com una imatge, amb la resolució dels efectes de ràster del document.
 	Each run may take up to {minutes} minutes and do {times} times the work other plug-ins may. It runs in the background, and you can cancel it.	Cada execució pot trigar fins a {minutes} minuts i fer {times} vegades la feina que poden fer altres complements. S’executa en segon pla i la pots cancel·lar.
 	Earth Tones	Tons terrosos
@@ -1819,7 +1818,7 @@
 	Hide Thumbnail	Amaga la miniatura
 	Hide Thumbnails	Amaga les miniatures
 	Hide Transparency Grid	Amaga la quadrícula de transparència
-	Hide VectorCraft	Amaga el VectorCraft
+	Hide rsm	Amaga el rsm
 	Hide Video Rulers	Amaga les regles de vídeo
 	High	Alt
 	High (300 ppi)	Alta (300 ppi)
@@ -1920,7 +1919,7 @@
 	In Tangent Handles	En nanses tangents
 	In the File	Al fitxer
 	In the selected objects	Als objectes seleccionats
-	In VectorCraft	A VectorCraft
+	In rsm	A rsm
 	Inches	Polzades
 	Include all profiles	Inclou tots els perfils
 	Include All Subdirectories	Inclou tots els subdirectoris
@@ -2005,7 +2004,7 @@
 	JavaScript Files	Fitxers JavaScript
 	JavaScript:	JavaScript:
 	Join	Uneix
-	Join Our Discord	Uneix-te al nostre Discord
+	Upstream Community on Discord	Uneix-te al nostre Discord
 	Join our Discord	Uneix-te al nostre Discord
 	Join the ArtCraft community on Discord (discord.gg/artcraft)	Uneix-te a la comunitat ArtCraft a Discord (discord.gg/artcraft)
 	Join the lines of each paragraph	Uneix les línies de cada paràgraf
@@ -2723,7 +2722,7 @@
 	Open this dialog with these settings next time	Obre aquest quadre de diàleg amb aquesta configuració la propera vegada
 	Open this setting's help page	Obre la pàgina d’ajuda d’aquest paràmetre
 	Opened with {} note(s): {}	S’ha obert amb {} nota(es): {}
-	Opening it left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	En obrir-lo s’ha omès el que VectorCraft encara no pot llegir ({what}), de manera que substituir-lo ho perd per sempre. Desa’l amb un altre nom per conservar-ho.
+	Opening it left out what rsm can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	En obrir-lo s’ha omès el que rsm encara no pot llegir ({what}), de manera que substituir-lo ho perd per sempre. Desa’l amb un altre nom per conservar-ho.
 	Opens files in other apps	Obre fitxers en altres aplicacions
 	Opens network connections	Obre connexions de xarxa
 	Open…	Obre…
@@ -3088,7 +3087,7 @@
 	Quarter Space	Espai de quart
 	Quick Actions	Accions ràpides
 	Quickly start a new file	Comença ràpidament un fitxer nou
-	Quit VectorCraft	Surt de VectorCraft
+	Quit rsm	Surt de rsm
 	Radar Graph Tool	Eina de gràfic de radar
 	Radial	Radial
 	Radial Blur	Desenfocament radial
@@ -4192,7 +4191,7 @@
 	The file is too large to read in full, so only its first part is listed.	El fitxer és massa gran per llegir-lo sencer, així que només se n’enumera la primera part.
 	The file writes keys and modifiers as codes. Check the proposed meanings and answer the codes that are not known yet.	El fitxer escriu les tecles i els modificadors com a codis. Comprova els significats proposats i respon als codis que encara no es coneixen.
 	The key color becomes the stroke color. The other colors shift their hue by the same amount and keep their saturation and brightness.	El color clau esdevé el color del traç. Els altres colors desplacen el to en la mateixa quantitat i conserven la saturació i la brillantor.
-	The name in the save panel was “{typed}”; VectorCraft added the file type's extension. Replacing the file overwrites its contents.	El nom al tauler de desament era “{typed}”; VectorCraft ha afegit l’extensió del tipus de fitxer. Substituir el fitxer sobreescriu-ne el contingut.
+	The name in the save panel was “{typed}”; rsm added the file type's extension. Replacing the file overwrites its contents.	El nom al tauler de desament era “{typed}”; rsm ha afegit l’extensió del tipus de fitxer. Substituir el fitxer sobreescriu-ne el contingut.
 	The page as it prints	La pàgina tal com s’imprimeix
 	The plug-in is computing…	El complement està calculant…
 	The plug-in writes the whole document.	El complement escriu tot el document.
@@ -4506,16 +4505,16 @@
 	Vector Halftone	Semitons vectorials
 	Vector Halftone…	Semitons vectorials…
 	Vector illustration — fast, open, scriptable.	Il·lustració vectorial — ràpida, oberta i programable.
-	VectorCraft copies the fonts to {folder}.	VectorCraft copia els tipus de lletra a {folder}.
+	rsm copies the fonts to {folder}.	rsm copia els tipus de lletra a {folder}.
 	VectorCraft Default	VectorCraft per defecte
 	VectorCraft Defaults	Valors per defecte de VectorCraft
-	VectorCraft didn't quit normally last time. These documents had unsaved changes:	VectorCraft no es va tancar correctament l’última vegada. Aquests documents tenien canvis no desats:
-	VectorCraft documents: one locked object, updated when the file changes.	Documents de VectorCraft: un objecte bloquejat, actualitzat quan canvia el fitxer.
+	rsm didn't quit normally last time. These documents had unsaved changes:	rsm no es va tancar correctament l’última vegada. Aquests documents tenien canvis no desats:
+	rsm documents: one locked object, updated when the file changes.	Documents de rsm: un objecte bloquejat, actualitzat quan canvia el fitxer.
 	VectorCraft Generic CMYK (SWOP-like)	CMYK genèric de VectorCraft (similar a SWOP)
-	VectorCraft Help…	Ajuda de VectorCraft…
-	VectorCraft on getartcraft.com	VectorCraft a getartcraft.com
-	VectorCraft on GitHub	VectorCraft al GitHub
-	VectorCraft read this script without running it.	VectorCraft ha llegit aquest script sense executar-lo.
+	rsm Help…	Ajuda de rsm…
+	Creative Studio Website	rsm a getartcraft.com
+	rsm on GitHub	rsm al GitHub
+	rsm read this script without running it.	rsm ha llegit aquest script sense executar-lo.
 	VectorCraft Swatches (.vcswatches)	Mostres de VectorCraft (.vcswatches)
 	Vectors	Vectors
 	Version	Versió
@@ -4590,7 +4589,7 @@
 	WebP	WebP
 	Weight	Pes
 	Weight:	Gruix:
-	Welcome to VectorCraft	Us donem la benvinguda a VectorCraft
+	Welcome to rsm	Us donem la benvinguda a rsm
 	When pasting text	En enganxar text
 	White	Blanc
 	White Intensity	Intensitat del blanc
@@ -5199,7 +5198,7 @@
 @msg	not a stored central record	no és un registre central emmagatzemat
 @msg	not a valid plug-in module: {0}	no és un mòdul de complement vàlid: {0}
 @msg	not a VectorCraft file: {0}	no és un fitxer de VectorCraft: {0}
-@msg	not a VectorCraft shortcut set (missing `overrides`)	no és un conjunt de dreceres de VectorCraft (falta `overrides`)
+@msg	not a rsm shortcut set (missing `overrides`)	no és un conjunt de dreceres de rsm (falta `overrides`)
 @msg	not an EMF or WMF file	no és un fitxer EMF o WMF
 @msg	not an RTF file: it doesn't start with {\\rtf	no és un fitxer RTF: no comença amb {\\rtf
 @msg	not found	no s’ha trobat
@@ -5539,8 +5538,8 @@
 @msg	Updated {_1} linked file(s) changed on disk	S’han actualitzat {_1} fitxer(s) enllaçat(s) que han canviat al disc
 @msg	variables are locked	les variables estan blocades
 @msg	variables that aren't text were left out: {kinds}	les variables que no són text s’han omès: {kinds}
-@msg	VectorCraft doesn't search other apps' or the system's folders: {path}	VectorCraft no cerca a les carpetes d’altres aplicacions ni del sistema: {path}
-@msg	VectorCraft doesn't search the Shared or Public folder in Users: {path}	VectorCraft no cerca a la carpeta Shared o Public d’Usuaris: {path}
+@msg	rsm doesn't search other apps' or the system's folders: {path}	rsm no cerca a les carpetes d’altres aplicacions ni del sistema: {path}
+@msg	rsm doesn't search the Shared or Public folder in Users: {path}	rsm no cerca a la carpeta Shared o Public d’Usuaris: {path}
 @msg	VectorCraft failed to start: {e}	VectorCraft no s’ha pogut iniciar: {e}
 @msg	VectorCraft's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	aquí no s’ha definit la carpeta Fonts de VectorCraft: l’aplicació d’escriptori i vectorcraft-cli la defineixen
 @msg	version {0} files can't be compressed: only version {COMPRESSED_SINCE} and later open compressed files	els fitxers de la versió {0} no es poden comprimir: només la versió {COMPRESSED_SINCE} i posteriors obren fitxers comprimits
@@ -5622,7 +5621,7 @@ file-filter	Print presets	Preajustos d’impressió
 file-filter	SVG Compressed	SVG comprimit
 file-filter	Swatch libraries	Biblioteques de mostres
 file-filter	Templates	Plantilles
-file-filter	VectorCraft Template	Plantilla de VectorCraft
+file-filter	rsm Template	Plantilla de rsm
 font-script	Japanese	Japonès
 font-technology	Variable	Variable
 gradient-kind	Radial	Radial

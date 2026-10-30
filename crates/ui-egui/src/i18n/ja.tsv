@@ -14,12 +14,12 @@
 # `untranslated_report` lists gaps) — and the status and error messages (`@msg` rows at the end, `COMPLETE_MESSAGES`, `untranslated_report` lists gaps).
 # Left in English on purpose (`MENU_KEEP_AS_IS` in the tests): the product name, language
 # names, OpenType, the built-in workspace names and the bracketed perspective grid preset names.
-	About VectorCraft	VectorCraft について
+	About rsm	rsm について
 	Check for Updates…	アップデートを確認…
 	Checking for updates…	アップデートを確認中…
 	Could not check for updates:\n{error}	アップデートを確認できませんでした:\n{error}
-	VectorCraft Updates	VectorCraft のアップデート
-	VectorCraft {version} is currently the newest version available.	VectorCraft {version} は最新バージョンです。
+	rsm Updates	rsm のアップデート
+	rsm {version} is currently the newest version available.	rsm {version} は最新バージョンです。
 	All Scripts	すべての文字
 	Anchors:	アンカー:
 	Any Kind	すべての種類
@@ -54,7 +54,7 @@ font-technology	Variable	バリアブル
 	Favorites	お気に入り
 	Flip	反転
 	Japanese	日本語
-	Join Our Discord	Discord に参加
+	Upstream Community on Discord	Discord に参加
 	Line-end Punctuation Half Width	行末約物半角
 	Insert Kashidas	カシーダを挿入
 	Long	長い
@@ -81,7 +81,7 @@ font-technology	Variable	バリアブル
 	Medium Dark	やや暗い
 	Medium Light	やや明るい
 	Light	明るい
-	Quit VectorCraft	VectorCraft を終了
+	Quit rsm	rsm を終了
 # Artwork drag between document tabs.
 	Drop Artwork	アートワークをドロップ
 @msg	{key} must be [x, y] with finite coordinates	{key} は有限の座標を持つ [x, y] である必要があります
@@ -753,11 +753,11 @@ font-technology	Variable	バリアブル
 	Save Swatch Library…	スウォッチライブラリを保存…
 	Symbol Libraries	シンボルライブラリ
 	Help	ヘルプ
-	ArtCraft Website	ArtCraft の Web サイト
-	VectorCraft on getartcraft.com	getartcraft.com の VectorCraft
-	VectorCraft on GitHub	GitHub の VectorCraft
+	Creative Studio Project	ArtCraft の Web サイト
+	Creative Studio Website	getartcraft.com の rsm
+	rsm on GitHub	GitHub の rsm
 	Search Commands…	コマンドを検索…
-	VectorCraft Help…	VectorCraft ヘルプ…
+	rsm Help…	rsm ヘルプ…
 	Preview	プレビュー
 	Show Edges	エッジを表示
 	Show Corner Widget	コーナーウィジェットを表示
@@ -947,7 +947,7 @@ font-technology	Variable	バリアブル
 	Appearance Panel	アピアランスパネル
 	Appearance of Black	ブラックのアピアランス
 	Appearance panel	アピアランスパネル
-	Applies the next time VectorCraft starts.	VectorCraft の次回起動時に適用されます。
+	Applies the next time rsm starts.	rsm の次回起動時に適用されます。
 	Applies when the linked file is relinked or updated.	リンクファイルを再リンクまたは更新したときに適用されます。
 	Apply Brush	ブラシを適用
 	Apply Character Style	文字スタイルを適用
@@ -967,7 +967,6 @@ font-technology	Variable	バリアブル
 	Arrange: Bring to Front	重ね順: 最前面へ
 	Arrowheads:	矢印:
 	Art using a deleted global swatch keeps its colour.	削除したグローバルスウォッチを使っているアートは、そのカラーを保持します。
-	ArtCraft website	ArtCraft の Web サイト
 	Artboard Options	アートボードオプション
 	Artboard Options…	アートボードオプション…
 	Artboard Tool	アートボードツール
@@ -1058,7 +1057,7 @@ font-technology	Variable	バリアブル
 	Check Script	スクリプトをチェック
 	Check Script…	スクリプトをチェック…
 	Copy Report	レポートをコピー
-	VectorCraft read this script without running it.	VectorCraft はこのスクリプトを実行せずに読み取りました。
+	rsm read this script without running it.	rsm はこのスクリプトを実行せずに読み取りました。
 	Needs nothing beyond plain JavaScript	通常の JavaScript 以外は不要
 	Needs the script language's own objects or directives	スクリプト言語固有のオブジェクトまたはディレクティブが必要
 	Needs the document model	ドキュメントモデルが必要
@@ -1877,7 +1876,7 @@ font-technology	Variable	バリアブル
 # Import Shortcut Set (Keyboard Shortcuts › Import…, File › Open of a .kys file) and its commands.
 	Import Shortcut Set	ショートカットセットを読み込み
 	Import Shortcut Set…	ショートカットセットを読み込み…
-	Each entry of the file is matched to a VectorCraft tool, command or panel. Check the matches and answer what is left.	ファイルの各項目を VectorCraft のツール、コマンド、パネルに対応付けます。対応を確認して、残りの項目を指定してください。
+	Each entry of the file is matched to a rsm tool, command or panel. Check the matches and answer what is left.	ファイルの各項目を rsm のツール、コマンド、パネルに対応付けます。対応を確認して、残りの項目を指定してください。
 	Keys	キー
 	The file writes keys and modifiers as codes. Check the proposed meanings and answer the codes that are not known yet.	このファイルはキーと修飾キーをコードで記録しています。提案された意味を確認して、まだ分からないコードを指定してください。
 	Click, then press the key this code stands for (Esc cancels)	クリックしてから、このコードが表すキーを押します (Esc でキャンセル)
@@ -1888,7 +1887,7 @@ font-technology	Variable	バリアブル
 	Shortcuts	ショートカット
 	Shortcut	ショートカット
 	In the File	ファイル内の名前
-	In VectorCraft	VectorCraft での対応
+	In rsm	rsm での対応
 	Needs Attention Only	要確認の行のみ
 	Ready	適用可能
 	Needs a choice	選択が必要
@@ -2612,7 +2611,7 @@ mark-style	Japanese	日本式
 	{count} folder(s) or file(s) couldn't be read	{count} 個のフォルダーまたはファイルを読み込めませんでした
 	The search stopped at its limit: search a smaller folder.	検索は上限で停止しました。より小さなフォルダーを検索してください。
 	Copy only fonts you own or are licensed to install.	所有しているフォント、またはインストールするライセンスがあるフォントだけをコピーしてください。
-	VectorCraft copies the fonts to {folder}.	VectorCraft はフォントを {folder} にコピーします。
+	rsm copies the fonts to {folder}.	rsm はフォントを {folder} にコピーします。
 	Registry name:	レジストリ名:
 	Release Compound Shape	複合シェイプを解除
 	Release Opacity Mask	不透明マスクを解除
@@ -2689,9 +2688,9 @@ mark-style	Japanese	日本式
 	Reverse Path Direction On	パスの方向を反転: オン
 	Revert to the saved version of “{name}”?	「{name}」を保存済みの状態に戻しますか？
 	Replace “{name}”, the file this document was opened from?	このドキュメントの開き元のファイル「{name}」を置き換えますか？
-	Opening it left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	開いたときに VectorCraft がまだ読み込めない内容（{what}）が除外されたため、置き換えるとそれは完全に失われます。保持するには別の名前で保存してください。
+	Opening it left out what rsm can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	開いたときに rsm がまだ読み込めない内容（{what}）が除外されたため、置き換えるとそれは完全に失われます。保持するには別の名前で保存してください。
 	“{name}” already exists. Replace it?	「{name}」は既に存在します。置き換えますか？
-	The name in the save panel was “{typed}”; VectorCraft added the file type's extension. Replacing the file overwrites its contents.	保存パネルの名前は「{typed}」で、VectorCraft がファイル形式の拡張子を付加しました。ファイルを置き換えると内容が上書きされます。
+	The name in the save panel was “{typed}”; rsm added the file type's extension. Replacing the file overwrites its contents.	保存パネルの名前は「{typed}」で、rsm がファイル形式の拡張子を付加しました。ファイルを置き換えると内容が上書きされます。
 	Right Grid:	右グリッド:
 	Right Indent	右インデント
 	Right Plane	右面
@@ -3233,7 +3232,7 @@ mark-style	Japanese	日本式
 	Variation:	バリエーション:
 	Vector Halftone	ベクトルハーフトーン
 	Vector illustration — fast, open, scriptable.	ベクターイラスト — 高速・オープン・スクリプト対応
-	VectorCraft didn't quit normally last time. These documents had unsaved changes:	VectorCraft は前回正常に終了しませんでした。次のドキュメントに未保存の変更があります:
+	rsm didn't quit normally last time. These documents had unsaved changes:	rsm は前回正常に終了しませんでした。次のドキュメントに未保存の変更があります:
 	Vectors	ベクター
 	Version {version} — open-source vector illustration in pure Rust.	バージョン {version} — Rust だけで書かれたオープンソースのベクターイラストアプリ。
 	Version:	バージョン:
@@ -3254,7 +3253,7 @@ mark-style	Japanese	日本式
 	Web Shift	Web シフト
 	Web Snap:	Web スナップ:
 	Weight:	線幅:
-	Welcome to VectorCraft	VectorCraft へようこそ
+	Welcome to rsm	rsm へようこそ
 	When pasting text	テキストをペーストするとき
 	White	白
 	Widget Position:	ウィジェットの位置:
@@ -3453,7 +3452,7 @@ file-filter	PDF presets	PDF プリセット
 file-filter	Print presets	プリントプリセット
 file-filter	SVG Compressed	SVG 圧縮
 file-filter	PDF-compatible .ai	PDF 互換の .ai
-file-filter	VectorCraft Template	VectorCraft テンプレート
+file-filter	rsm Template	rsm テンプレート
 file-filter	Templates	テンプレート
 	Focal Fill	焦点の塗り
 	Focal Stroke	焦点の線
@@ -3807,7 +3806,7 @@ axis	Both	両方
 
 # The macOS menu bar (native_menu): the app and Window menus' system items, Settings pages.
 	Services	サービス
-	Hide VectorCraft	VectorCraft を隠す
+	Hide rsm	rsm を隠す
 	Zoom	拡大/縮小
 	Bring All to Front	すべてを手前に移動
 	Settings	環境設定
@@ -3816,7 +3815,7 @@ theme	Appearance	外観
 	On: one locked object showing the document, updated when it changes.	オン：ドキュメントを表示するロックされた 1 つのオブジェクト。ドキュメントの変更時に更新されます。
 	Off: an editable copy of its art, embedded in this document.	オフ：アートの編集可能なコピーをこのドキュメントに埋め込みます。
 	Images: link to the file instead of only embedding it.	画像：埋め込むだけでなく、ファイルにリンクします。
-	VectorCraft documents: one locked object, updated when the file changes.	VectorCraft ドキュメント：ロックされた 1 つのオブジェクト。ファイルの変更時に更新されます。
+	rsm documents: one locked object, updated when the file changes.	rsm ドキュメント：ロックされた 1 つのオブジェクト。ファイルの変更時に更新されます。
 	A file dialog is open: choose there first	ファイルダイアログが開いています。先にそちらで選択してください
 	The document was closed while its file dialog was open	ファイルダイアログが開いている間にドキュメントが閉じられました
 	The dialog was closed before its file dialog answered	ファイルダイアログが応答する前にダイアログが閉じられました
@@ -4610,7 +4609,7 @@ swatch	Bright Violet	ビビッドバイオレット
 @msg	the open dialog has no Reset	開いているダイアログにはリセットボタンがありません
 @msg	no file reader	ファイルの読み込み機能がありません
 @msg	no file writer	ファイルの書き込み機能がありません
-@msg	not a VectorCraft shortcut set (missing `overrides`)	VectorCraft のショートカットセットではありません (`overrides` がありません)
+@msg	not a rsm shortcut set (missing `overrides`)	rsm のショートカットセットではありません (`overrides` がありません)
 @msg	not a blend	ブレンドではありません
 @msg	not a shortcut set: the text doesn't start with a slash name and an opening brace	ショートカットセットではありません: テキストの先頭にスラッシュ付きの名前と開き波かっこがありません
 @msg	shortcut for `{k}` must be a string	`{k}` のショートカットは文字列で指定してください
@@ -4636,8 +4635,8 @@ swatch	Bright Violet	ビビッドバイオレット
 @msg	x and y must be finite	x と y には有限の数値を指定してください
 @msg	t, dx and dy must be finite	t、dx、dy には有限の数値を指定してください
 @msg	No fonts are missing in this document	このドキュメントには見つからないフォントはありません
-@msg	VectorCraft doesn't search other apps' or the system's folders: {path}	VectorCraft は他のアプリやシステムのフォルダーを検索しません: {path}
-@msg	VectorCraft doesn't search the Shared or Public folder in Users: {path}	VectorCraft は Users 内の Shared フォルダーと Public フォルダーを検索しません: {path}
+@msg	rsm doesn't search other apps' or the system's folders: {path}	rsm は他のアプリやシステムのフォルダーを検索しません: {path}
+@msg	rsm doesn't search the Shared or Public folder in Users: {path}	rsm は Users 内の Shared フォルダーと Public フォルダーを検索しません: {path}
 @msg	{path} is not a folder	{path} はフォルダーではありません
 @msg	the search couldn't start: try again in a moment	検索を開始できませんでした: しばらくしてからもう一度お試しください
 @msg	searching a folder isn't available on the web	Web 版ではフォルダーを検索できません
@@ -5514,3 +5513,16 @@ anchor	Points:	ポイント:
 	CMYK Images	CMYK 画像
 	Grayscale Images	グレースケール画像
 @msg	`kind` must be spotColors, colorEffects, rgbImages, cmykImages or grayImages	`kind` は spotColors、colorEffects、rgbImages、cmykImages、grayImages のいずれかにしてください
+	AI Agents…	AI エージェント…
+	AI Agents	AI エージェント
+	Add this to the agent's MCP settings:	エージェントの MCP 設定に次を追加してください:
+	Agents can connect now.	エージェントが接続できます。
+	Agents need the desktop app.	エージェントにはデスクトップ版が必要です。
+	Allow AI agents to control this app	AI エージェントにこのアプリの操作を許可
+	Connect an agent app	エージェントアプリを接続
+	Connected	接続済み
+	Other agents	その他のエージェント
+	AI agents such as Claude and Gemini can work in this app while you watch.	Claude や Gemini などの AI エージェントが、見ている前でこのアプリを操作できます。
+	They connect on this computer only.	接続はこのコンピュータ内に限られます。
+	Adds this app to the agent's settings.	このアプリをエージェントの設定に追加します。
+	Restart the agent app afterwards.	追加後にエージェントアプリを再起動してください。

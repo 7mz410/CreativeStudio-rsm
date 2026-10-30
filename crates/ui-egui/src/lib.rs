@@ -23,6 +23,7 @@ macro_rules! tl {
 }
 
 pub mod addons;
+pub mod agents;
 pub mod background;
 mod brand;
 pub mod canvas;

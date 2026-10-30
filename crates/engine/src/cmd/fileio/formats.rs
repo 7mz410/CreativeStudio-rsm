@@ -344,8 +344,8 @@ const fn reader(id: &'static str, label: &'static str, extensions: &'static [&'s
 pub const FORMATS: &[Format] = &[
     Format {
         id: "vectorcraft",
-        label: "VectorCraft",
-        extensions: &[vectorcraft_format::EXTENSION, vectorcraft_format::LEGACY_EXTENSION],
+        label: "rsm",
+        extensions: &[vectorcraft_format::STUDIO_EXTENSION, vectorcraft_format::EXTENSION, vectorcraft_format::LEGACY_EXTENSION],
         mime: "application/json",
         read: true,
         write: true,
@@ -448,7 +448,7 @@ pub const FORMATS: &[Format] = &[
     Format { id: "bmp", label: "BMP", extensions: &["bmp"], mime: "image/bmp", read: true, write: true, raster: true, options: BMP_OPTIONS },
     Format {
         id: "template",
-        label: "VectorCraft Template",
+        label: "rsm Template",
         extensions: &["vctemplate"],
         mime: "application/json",
         read: true,
@@ -495,6 +495,7 @@ pub const FORMATS: &[Format] = &[
 
 /// Every extension `document.open` reads (the "All readable files" filter of open dialogs).
 pub const OPEN_EXTS: &[&str] = &[
+    "rsm",
     "vectorcraft",
     "drawcraft",
     "svg",
@@ -561,6 +562,7 @@ pub const DOCX_EXTS: &[&str] = &["docx"];
 /// Every extension File → Place reads: [`OPEN_EXTS`], [`TEXT_EXTS`], [`RTF_EXTS`] and
 /// [`DOCX_EXTS`].
 pub const PLACE_EXTS: &[&str] = &[
+    "rsm",
     "vectorcraft",
     "drawcraft",
     "svg",

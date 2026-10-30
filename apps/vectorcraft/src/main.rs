@@ -45,6 +45,7 @@ mod open_documents;
 mod portal_save;
 mod prefs_dir;
 mod printing;
+mod studio_agents;
 #[cfg(windows)]
 mod system_fonts;
 mod tablet;
