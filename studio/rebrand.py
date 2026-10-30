@@ -146,7 +146,8 @@ EXT_FILES = {
         ('&["vectorcraft"][..]', '&["rsm"][..]'),
     ],
     'Cargo.toml': [
-        ('egui = { git = "https://github.com/storytold/egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }\n',
+        # Any upstream rev: a bump must not silently drop the RTL egui patch.
+        (re.compile(r'^egui = \{ git = "https://github.com/storytold/egui\.git", rev = "[0-9a-f]+" \}\n', re.M),
          '# Creative Studio: egui with a right-to-left switch for the Arabic interface (studio/RTL.md).\negui = { path = "vendor/egui" }\n'),
     ],
     'apps/vectorcraft/src/main.rs': [
@@ -174,17 +175,11 @@ EXT_FILES = {
 # Tests that expect the names native saves suggest: their `.vectorcraft` file names become `.rsm`.
 EXT_TESTS = {
     'crates/engine/src/cmd/fileio/tests_affinity.rs',
-    'crates/engine/src/tests_package.rs',
-    'crates/engine/src/tests_save.rs',
-    'crates/engine/src/tests_saveoptions.rs',
     'crates/ui-egui/src/dialogs/save_options.rs',
     'crates/ui-egui/src/dialogs/tests_package.rs',
-    'crates/ui-egui/src/tests_nativeoptions.rs',
-    'crates/ui-egui/src/tests_saveext.rs',
     'crates/engine/src/cmd/fileio/tests.rs',
     'crates/engine/src/cmd/fileio/tests_batch.rs',
     'apps/vectorcraft-cli/tests/it/fileio.rs',
-    'crates/ui-egui/src/tests_picks.rs',
 }
 for _t in EXT_TESTS:
     EXT_FILES.setdefault(_t, [])
@@ -293,10 +288,14 @@ def main():
     for rel, pairs in EXT_FILES.items():
         path = ROOT / rel
         if not path.exists():
-            continue  # moved or removed upstream
+            print(f"warning: {rel} missing, extension rule skipped")  # moved or removed upstream
+            continue
         src = path.read_text(encoding='utf-8')
         out = src
         for a, b in pairs:
+            if isinstance(a, re.Pattern):
+                out = a.sub(lambda m: b, out)
+                continue
             # 7rrek renames the constant on top of this; don't add a second one.
             if a.startswith('pub const LEGACY_EXTENSION') and 'pub const STUDIO_EXTENSION' in out:
                 continue
