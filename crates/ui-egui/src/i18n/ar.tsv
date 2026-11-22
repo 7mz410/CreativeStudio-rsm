@@ -1751,7 +1751,6 @@
 	Package	حزمة
 	Package collects a saved document with its linked files and fonts.	الحزمة تجمع مستنداً محفوظاً مع ملفاته المرتبطة وخطوطه.
 	Package created	تم إنشاء الحزمة
-	Packaged {n} file(s) in {folder}{note}	تم تجميع {n} ملف في {folder}{note}
 	Packaged {n} file(s){note}	تم تجميع {n} ملف{note}
 	Package…	حزمة…
 	Page	الصفحة
@@ -2048,7 +2047,7 @@
 	Release	فكّ
 	Release Compound Shape	تحرير الشكل المركّب
 	Release Guides	تحرير الأدلة
-	Release Opacity Mask	تحرير قناع الشفافية
+	Release Opacity Mask	فكّ قناع الشفافية
 	Release Selection	تحرير التحديد
 	Release to Layers (Build)	تحرير إلى طبقات (بناء)
 	Release to Layers (Sequence)	تحرير إلى طبقات (تسلسل)
@@ -2899,7 +2898,6 @@
 	Vertical:	عمودي:
 	Very High	عالية جداً
 	View	عرض
-	View Artboard Only	عرض لوحة الرسم فقط
 	View Opacity Mask	عرض قناع الشفافية
 	View PDF after saving	عرض PDF بعد الحفظ
 	View {n}	طريقة العرض {n}
@@ -3162,7 +3160,6 @@ axis	Both	كلاهما
 @msg	Outline Stroke: no stroked paths selected	تحويل الحد إلى خط خارجي: لا توجد مسارات بحدود محددة
 @msg	PDF settings are not an object	إعدادات PDF ليست كائناً
 @msg	PDF writer error: {0}	خطأ في كاتب PDF: {0}
-@msg	Packaged {n} file(s) in {folder}{note}	تم تجميع {n} ملف في {folder}{note}
 @msg	Packaged {n} file(s){note}	تم تجميع {n} ملف{note}
 @msg	Preview in Browser needs the desktop app (the web downloads files instead)	المعاينة في المتصفح تحتاج تطبيق سطح المكتب (نسخة الويب تنزّل الملفات بدلاً من ذلك)
 @msg	Release Guides: no guides	تحرير الأدلة: لا توجد أدلة
@@ -7914,7 +7911,6 @@ breakText	Glyphs	أحرف
 @msg	unknown panel `{panel}`	لوحة غير معروفة `{panel}`
 @msg	unknown parameter `{key}`	معلمة غير معروفة `{key}`
 @msg	unknown parameter `{within}settings.{format}`; {why}	معلمة غير معروفة `{within}settings.{format}`؛ {why}
-@msg	unknown parameter `{within}{key}`; {why}	معلمة غير معروفة `{within}{key}`؛ {why}
 @msg	unknown reduction `{reduction}` (selective, perceptual, adaptive, web, gray, blackWhite, uniform or document)	تقليل غير معروف `{reduction}` (selective أو perceptual أو adaptive أو web أو gray أو blackWhite أو uniform أو document)
 @msg	unmatched ')'	')' غير متطابقة
 @msg	unterminated character class	فئة أحرف غير منتهية
@@ -9330,7 +9326,6 @@ breakText	Glyphs	أحرف
 @msg	{label} must be a number from 1 to 10000	يجب أن يكون {label} عدداً من 1 إلى 10000
 @msg	{name} `{s}`: {ids}	{name} `{s}`: {ids}
 @msg	{name} is built in and can't be deleted	{name} مدمج ولا يمكن حذفه
-@msg	{name} must be {lo}–{hi}{unit} (got {v})	يجب أن يكون {name} بين {lo}–{hi}{unit} (تم الحصول على {v})
 @msg	{name}: CRC or size mismatch	{name}: عدم تطابق في CRC أو الحجم
 @msg	{name}: only this Affinity file's embedded preview could be read; use File › Open to see it with its warning, or export SVG or PDF from Affinity before placing	{name}: تعذرت قراءة سوى المعاينة المضمنة لملف Affinity هذا؛ استخدم ملف › فتح لرؤيته مع التحذير الخاص به، أو صدّر SVG أو PDF من Affinity قبل الإدراج
 @msg	{name}: {e}	{name}: {e}
@@ -9453,3 +9448,745 @@ breakText	Glyphs	أحرف
 	Empty Text Paths	مسارات النص الفارغة
 	To Center	نحو المركز
 	To Edge	نحو الحافة
+
+	Rows	الصفوف
+	Columns	الأعمدة
+	Add Around	إضافة حول
+	Blur Center	مركز التمويه
+	Plug-in Instruction Budget	ميزانية تعليمات الملحقات
+	Incoming	الداخلة
+	Outgoing	الخارجة
+	Single Width Only	عرض واحد فقط
+	Align to Key Anchor	محاذاة إلى نقطة الربط المرجعية
+	Anti Alias	تنعيم الحواف
+	Options of Selected Object…	خيارات الكائن المحدد…
+	Options of Selected Object	خيارات الكائن المحدد
+@msg	no path painted with a brush is selected	لا يوجد مسار مرسوم بفرشاة محدد
+@msg	the selected paths are painted with brushes of different types	المسارات المحددة مرسومة بفرش من أنواع مختلفة
+@msg	give `params` or `reset`, not both	أعطِ `params` أو `reset`، لا الاثنين
+@msg	a bristle brush has no options of its own on a path	فرشاة الشعر ليس لها خيارات خاصة بها على المسار
+	Chinese Big 5	Chinese Big 5
+	Cyrillic	السيريلية
+	Greek	اليونانية
+	Turkish	التركية
+	Baltic	البلطيقية
+	Central European	أوروبا الوسطى
+	Circle Tool	أداة الدائرة
+	Circle too large	الدائرة كبيرة جداً
+	Color Model	نموذج الألوان
+	Wheel View	عرض العجلة
+	Box View	عرض المربع
+	Box Channel	قناة المربع
+	Color box	مربع اللون
+	Color Wheel Options	خيارات عجلة الألوان
+	Copy Width to Height	نسخ العرض إلى الارتفاع
+	Convert {name} to process	تحويل {name} إلى عملية
+	Keep {name} as spot	إبقاء {name} كلون مسطح
+	Copy Info	نسخ المعلومات
+	Save Metadata Template…	حفظ قالب البيانات الوصفية…
+	Import Options	خيارات الاستيراد
+	Clear existing fields and use the template's	امسح الحقول الحالية واستخدم حقول القالب
+	Keep existing fields, but replace those the template has	أبقِ الحقول الحالية، لكن استبدل ما يملكه القالب
+	Keep existing fields, but append those the template has	أبقِ الحقول الحالية، لكن أضف ما يملكه القالب
+@msg	the template name can't be empty	اسم القالب لا يمكن أن يكون فارغاً
+@msg	the template name isn't usable as a file name	اسم القالب لا يصلح اسماً لملف
+@msg	no metadata templates folder here	لا يوجد مجلد لقوالب البيانات الوصفية هنا
+@msg	give `name` or `path`, not both	أعطِ `name` أو `path`، لا الاثنين
+@msg	give one of `path`, `name` and `data`	أعطِ واحداً من `path` أو `name` أو `data`
+@msg	mode must be replace, keep or append	يجب أن يكون الوضع replace أو keep أو append
+@msg	the file is not an XMP metadata template	الملف ليس قالب بيانات وصفية XMP
+	Delete Color	حذف اللون
+	Restore Generated Table	استعادة الجدول المولَّد
+	Interpolate Control Points When Moving Anchors	استيفاء نقاط التحكم عند تحريك نقاط الربط
+	Select Last Selection Tool	تحديد أداة التحديد الأخيرة
+	Middle Eastern & South Asian Every-line Composer	مُرتِّب الأسطر لشرق أوسطي وجنوب آسيوي
+	Standard Every-line Composer	مُرتِّب الأسطر القياسي
+	Render Settings	إعدادات العرض
+	Black Overprint	طباعة فوقية للأسود
+	Files of this standard tag their colors with ICC profiles, except CMYK colors in the output intent's profile, which are written as DeviceCMYK.	ملفات هذا المعيار تسم ألوانها بملفات ICC، باستثناء ألوان CMYK في ملف تعريف مخرج الإخراج، وهذه تُكتب كـ DeviceCMYK.
+	With Don't include profiles and a CMYK output intent, every CMYK color is written as DeviceCMYK unless it is converted to a CMYK destination of another profile.	مع "لا تضمّن ملفات التعريف" وقالب مخرج CMYK، تُكتب كل ألوان CMYK كـ DeviceCMYK ما لم تُحوَّل إلى وجهة CMYK بملف تعريف آخر.
+	Highlight Font Size	تمييز حجم الخط
+	Other…	أخرى…
+	Show Similar Fonts	إظهار الخطوط المشابهة
+	Clear Similar Fonts	مسح الخطوط المشابهة
+	Fonts used in this document	الخطوط المستخدمة في هذا المستند
+	This document uses no available fonts	هذا المستند لا يستخدم أي خطوط متاحة
+	Recently Added	المضافة مؤخراً
+	Fonts added in the last 30 days	الخطوط المضافة خلال آخر 30 يوماً
+	Format Settings…	إعدادات التنسيق…
+	Status Bar Show	إظهار في شريط الحالة
+	Artboard Name	اسم لوحة الرسم
+	Current Tool	الأداة الحالية
+	Date and Time	التاريخ والوقت
+	Number of Undos	عدد التراجعات
+	Document Color Profile	ملف تعريف ألوان المستند
+	Undos	التراجعات
+	Redos	الإعادات
+	Graph Type…	نوع الرسم البياني…
+	Graph Data…	بيانات الرسم البياني…
+	Graph Options	خيارات الرسم البياني
+	Left Axis	المحور الأيسر
+	Right Axis	المحور الأيمن
+	Category Axis	محور الفئات
+	Separate Scales	مقاييس منفصلة
+	Add Drop Shadow	إضافة ظل مسقط
+	Add Legend Across Top	إضافة مفتاح الرسم عبر الأعلى
+	First Row in Front	الصف الأول في المقدمة
+	First Column in Front	العمود الأول في المقدمة
+	Legend	المفتاح
+	Column Width	عرض العمود
+	Bar Width	عرض الشريط
+	Cluster Width	عرض المجموعة
+	Mark Data Points	وسم نقاط البيانات
+	Connect Data Points	وصل نقاط البيانات
+	Edge-to-Edge Lines	خطوط من حافة إلى حافة
+	Draw Filled Lines	رسم الخطوط مملوءة
+	Line Width	عرض الخط
+	Tick Values	قيم التدريج
+	Override Calculated Values	تجاوز القيم المحسوبة
+	Divisions	الأقسام
+	Tick Marks	علامات التدريج
+	Tick Marks per Division	علامات التدريج لكل قسم
+	Draw Tick Marks Between Labels	رسم علامات التدريج بين التسميات
+	Add Labels	إضافة تسميات
+	Maximum must be more than Minimum.	يجب أن يكون الحد الأقصى أكبر من الأدنى.
+	Column Graph	رسم أعمدة
+	Stacked Column Graph	رسم أعمدة مكدّسة
+	Bar Graph	رسم أشرطة
+	Stacked Bar Graph	رسم أشرطة مكدّسة
+	Line Graph	رسم خطي
+	Area Graph	رسم مساحي
+	Scatter Graph	رسم نقطي مبعثر
+	Pie Graph	رسم دائري
+	Radar Graph	رسم رادار
+	Show brightness and hue on wheel	إظهار السطوع والتدرج اللوني على العجلة
+	Show saturation and hue on wheel	إظهار التشبع والتدرج اللوني على العجلة
+	Add Color Tool	إضافة أداة لون
+	Remove Color Tool	إزالة أداة اللون
+	Remove Color	إزالة اللون
+	Find the selected colors in the artwork	البحث عن الألوان المحددة في العمل
+	Import PDF pages as links	استيراد صفحات PDF كروابط
+	Polygonal Lasso Tool	أداة اللاسو المضلّع
+	Polygonal Lasso	اللاسو المضلّع
+	Locate Layer	تحديد موقع الطبقة
+	Lossless	بلا فقد
+	Lossy	مع فقد
+	New Row	صف جديد
+	Roundness	الاستدارة
+	Custom…	مخصص…
+	Custom Transparency Flattener Options	خيارات تسطيح الشفافية المخصصة
+	EPS has no alpha transparency, and Overprints sets whether overprints are kept.	لا يدعم EPS الشفافية ألفا، و«Overprints» يحدد ما إذا كانت الطباعة الفوقية تُحفظ.
+	Grid Size	حجم الشبكة
+	Grid Colors	ألوان الشبكة
+	Flattener Preset	إعداد التسطيح المسبق
+	X	X
+	Y	Y
+	Replace Actions…	استبدال الإجراءات…
+	Reset Actions	إعادة ضبط الإجراءات
+	Replace the current actions with the default set?	هل تريد استبدال الإجراءات الحالية بالمجموعة الافتراضية؟
+	Append adds the default set after the current sets instead.	«إلحاق» يضيف المجموعة الافتراضية بعد المجموعات الحالية بدلاً من ذلك.
+	Append	إلحاق
+	Line Properties:	خصائص الخط:
+	Line Length:	طول الخط:
+	Line Angle:	زاوية الخط:
+	Constrain Pie Angle	تقييد زاوية الدائرة
+	Optimize to File Size…	تحسين إلى حجم الملف…
+	Optimize to File Size	تحسين إلى حجم الملف
+	Desired File Size:	حجم الملف المطلوب:
+	Start With:	البدء بـ:
+	Use:	استخدام:
+	Current Settings	الإعدادات الحالية
+	Auto Select GIF/JPEG	اختيار GIF/JPEG تلقائياً
+	Total of All Slices	إجمالي كل الشرائح
+	Each Slice	كل شريحة
+	Current Slice	الشريحة الحالية
+	{size}, within {target}	{size}، ضمن {target}
+	No setting tried fits in {target}; the smallest is {size}	لا يوجد إعداد مُجرَّب يناسب {target}؛ الأصغر هو {size}
+	H or V Style	نمط أفقي أو عمودي
+	Roman Italics	مائل لاتيني
+	Tsume	تسومي
+	Adjust Horizontal Diacritic Position	ضبط موضع التشكيل الأفقي
+	Adjust Vertical Diacritic Position	ضبط موضع التشكيل العمودي
+	Refresh Monitor Profile	تحديث ملف تعريف الشاشة
+@msg	turn on Use Monitor Profile for Canvas first	فعّل «استخدام ملف تعريف الشاشة للّوحة» أولاً
+@msg	this build doesn't read display profiles	هذا الإصدار لا يقرأ ملفات تعريف الشاشة
+	Rotate Bounding Box	تدوير الإطار المحيط
+	Rotate Bounding Box…	تدوير الإطار المحيط…
+	Resolution	الدقة
+	When you move anchor points, each curve with one moved end keeps its shape relative to its ends.	عند تحريك نقاط الربط، يحتفظ كل منحنى له طرف واحد متحرك بشكله نسبةً إلى طرفيه.
+	The step for type size and leading: Cmd/Ctrl+Shift+. and Cmd/Ctrl+Shift+, change the size by one step, or five with Alt too; in horizontal type, Alt with the Up or Down Arrow changes the leading by one step, or five with Cmd/Ctrl.	خطوة حجم النص والمسافة بين الأسطر: Cmd/Ctrl+Shift+. وCmd/Ctrl+Shift+, تغيّران الحجم بخطوة واحدة، أو خمس خطوات مع Alt أيضاً؛ في النص الأفقي، Alt مع سهم لأعلى أو لأسفل يغيّر المسافة بين الأسطر بخطوة واحدة، أو خمس مع Cmd/Ctrl.
+	The step for tracking and kerning, in thousandths of an em: in horizontal type, Alt with the Left or Right Arrow changes the kerning at the caret or the tracking of the selected text by one step, or five with Cmd/Ctrl.	خطوة التتبع والتقارب بين الأحرف، بالآلاف من الإم: في النص الأفقي، Alt مع سهم لليسار أو لليمين يغيّر التقارب عند المؤشر أو التتبع للنص المحدد بخطوة واحدة، أو خمس مع Cmd/Ctrl.
+	The step for baseline shift: in horizontal type, Alt and Shift with the Up or Down Arrow move the baseline by one step, or five with Cmd/Ctrl.	خطوة إزاحة خط الأساس: في النص الأفقي، Alt وShift مع سهم لأعلى أو لأسفل يحرّكان خط الأساس بخطوة واحدة، أو خمس مع Cmd/Ctrl.
+	Shows the options for Japanese and other East Asian type in the Character, Paragraph, OpenType and Glyphs panels, and Type › Composite Fonts.	يعرض الخيارات الخاصة بالنص الياباني وغيره من النصوص شرق الآسيوية في لوحات الحرف والفقرة وOpenType والرموز، وفي Type › Composite Fonts.
+	Shows the options for Arabic, Hebrew and Indic type in the Character and Paragraph panels, such as paragraph direction, kashidas and digits.	يعرض الخيارات الخاصة بالنص العربي والعبري والهندي في لوحتي الحرف والفقرة، مثل اتجاه الفقرة والكشيدات والأرقام.
+	The selection tools select type only on its baseline, its area's frame or its path, not anywhere inside its box.	تحدد أدوات التحديد النص على خط أساسه أو إطار منطقته أو مساره فقط، لا في أي مكان داخل مربعه.
+	Font menus list each font by its English name; off, a font that also has a name in its own language shows that name.	تعرض قوائم الخطوط كل خط باسمه الإنجليزي؛ عند الإيقاف، يُعرض الخط الذي له اسم بلغته باسمه بتلك اللغة.
+	New area type starts with Auto Size on, so a rectangular frame of horizontal type grows or shrinks in height to fit its text.	يبدأ نص المنطقة الجديد وتفعيل الحجم التلقائي، فيزيد ارتفاع الإطار المستطيل للنص الأفقي أو ينقص ليناسب نصه.
+	Font lists and the Type › Font menu show a sample of each font beside its name.	تعرض قوائم الخطوط وقائمة Type › Font عيّنة من كل خط بجانب اسمه.
+	Font samples are drawn in dark type on white, whatever the interface's brightness; it applies only while in-menu font previews are on.	تُرسم عينات الخطوط بنص داكن على خلفية بيضاء، بغض النظر عن سطوع الواجهة؛ وينطبق ذلك فقط عند تفعيل معاينات الخطوط داخل القوائم.
+	How tall each row is in the font lists of font fields, such as the Character panel's, and so how large each sample is.	ارتفاع كل صف في قوائم الخطوط في حقول الخطوط، مثل لوحة الحرف، وبالتالي حجم كل عيّنة.
+	How many of the fonts used last, from 1 to 15, Type › Recent Fonts and the font lists show, newest first.	عدد الخطوط المستخدمة مؤخراً، من 1 إلى 15، يعرضها Type › Recent Fonts وقوائم الخطوط، الأحدث أولاً.
+	When you change the font or font style of text, characters the new font has no glyph for keep the font they had.	عند تغيير الخط أو نمطه للنص، تحتفظ الأحرف التي لا يملك الخط الجديد رسماً لها بالخط الذي كانت عليه.
+	A pink highlight on the canvas marks glyphs that OpenType features replaced, such as ligatures; it does not print or export.	يُبرز لون وردي على اللوحة الأحرف التي استبدلتها ميزات OpenType، مثل الروابط؛ ولا تُطبع أو تُصدَّر.
+	With the Type tool, selecting one character shows a row of its alternate glyphs beside it on the canvas to choose from.	مع أداة النص، عند تحديد حرف واحد يظهر بجانبه على اللوحة صف من رموزه البديلة للاختيار منها.
+	A pink highlight on the canvas marks text drawn in a substitute font because its font is missing; it does not print or export.	يُبرز لون وردي على اللوحة النص المرسوم بخط بديل لأن خطه مفقود؛ ولا يُطبع أو يُصدَّر.
+	New type made with a Type tool starts with placeholder text, selected, so typing replaces it.	النص الجديد الذي تنشئه أدوات النص يبدأ بنص مؤقت محدد، فتستبدله بالكتابة مباشرة.
+	Typing a list marker such as 1. or * and then a space at the start of a paragraph makes the paragraph a list.	كتابة علامة قائمة مثل 1. أو * ثم مسافة في بداية الفقرة تجعلها قائمة.
+	Fonts in this folder show in the font menus and can be used without being installed.	الخطوط الموجودة في هذا المجلد تظهر في قوائم الخطوط ويمكن استخدامها دون تثبيتها.
+	Applying a graphic style to type removes the characters' own fill or stroke where the style has one, so the style's paint shows.	تطبيق نمط رسومي على النص يزيل التعبئة أو الحدود الخاصة بالأحرف حيث يملك النمط ذلك، فيظهر دهان النمط.
+	Align and Distribute measure point type by the ink of its glyphs instead of its em box.	تقيس المحاذاة والتوزيع نص النقطة بحبر رموزه بدلاً من صندوق الإم.
+	Align and Distribute measure area type by the ink of its glyphs instead of its frame.	تقيس المحاذاة والتوزيع نص المنطقة بحبر رموزه بدلاً من إطاره.
+	The bounding box and the Transform panel measure point type by the ink of its glyphs instead of its em box.	يقيس الإطار المحيط ولوحة التحويل نص النقطة بحبر رموزه بدلاً من صندوق الإم.
+	Kurikaeshi Moji Shori	Kurikaeshi Moji Shori
+	Search commands, tools, panels and effects	ابحث عن الأوامر والأدوات واللوحات والتأثيرات
+	Search commands, tools, panels and effects…	ابحث عن الأوامر والأدوات واللوحات والتأثيرات…
+	No commands match	لا توجد أوامر مطابقة
+	{pos} of {total}: {name}	{pos} من {total}: {name}
+@plural	{n} result|{n} results	{n} نتيجة|{n} نتائج
+@plural	{shown} of {n} result. Keep typing to narrow them.|{shown} of {n} results. Keep typing to narrow them.	{shown} من {n} نتيجة. استمر في الكتابة لتضييقها.|{shown} من {n} نتائج. استمر في الكتابة لتضييقها.
+	Recent Commands	الأوامر الأخيرة
+	No recent commands	لا توجد أوامر أخيرة
+	Search commands	ابحث عن الأوامر
+	Set the current fill or stroke to the selected color	اضبط التعبئة أو الحدود الحالية على اللون المحدد
+	Show/hide plate (Alt-click: only this plate; Alt-click again: all plates)	إظهار/إخفاء الصفيحة (Alt+نقر: هذه الصفيحة فقط؛ Alt+نقر مرة أخرى: كل الصفائح)
+	Middle Eastern & South Asian Single-line Composer	مُرتِّب الأسطر الفردية لشرق أوسطي وجنوب آسيوي
+	Standard Single-line Composer	مُرتِّب الأسطر الفردية القياسي
+	Move Tile with Art	نقل البلاطة مع العمل
+	Smart Punctuation	علامات الترقيم الذكية
+	ff, fi, ffi Ligatures	روابط ff وfi وffi
+	ff, fl, ffl Ligatures	روابط ff وfl وffl
+	Smart Quotes	علامات الاقتباس الذكية
+	Smart Spaces	المسافات الذكية
+	En, Em Dashes	شرطات En وEm
+	Ellipses	علامات الحذف
+	Expert Fractions	الكسور الخبيرة
+	Replace In	استبدال في
+	Selected Text Only	النص المحدد فقط
+	Entire Document	المستند كاملاً
+	Report Results	عرض نتائج التقرير
+	Sort by Size	ترتيب حسب الحجم
+	Show Import Options	إظهار خيارات الاستيراد
+	Ask for each PDF, DXF or text file's import options before placing it; off, use the options chosen last	اسأل عن خيارات استيراد كل ملف PDF أو DXF أو نصي قبل وضعه؛ عند الإيقاف، تُستخدم الخيارات المختارة آخر مرة
+	Ligatures	الروابط
+	Ornaments	الزخارف
+	Figures	الأرقام
+@msg	each font must be {{name, parts}}	يجب أن يكون كل خط {{name, parts}}
+@msg	unknown key `{k}`; a font takes name and parts	مفتاح `{k}` غير معروف؛ الخط يأخذ name وparts
+@msg	each font needs a name	كل خط يحتاج إلى اسم
+@msg	`{raw}` can't name a composite font (1 to {COMPOSITE_NAME_MAX} characters, no control characters)	`{raw}` لا يصلح اسماً لخط مركّب (من 1 إلى {COMPOSITE_NAME_MAX} حرفاً، بلا أحرف تحكم)
+@msg	`{name}`: parts must be an object	`{name}`: يجب أن تكون parts كائناً
+@msg	`{name}`: unknown class `{k}`; the classes are kanji, kana, punctuation, symbols, roman and numerals	`{name}`: فئة غير معروفة `{k}`؛ الفئات هي kanji وkana وpunctuation وsymbols وroman وnumerals
+@msg	`{name}`: {_1} must be an object	`{name}`: يجب أن يكون {_1} كائناً
+@msg	`{name}`: unknown key `{k}` in {_1}	`{name}`: مفتاح غير معروف `{k}` في {_1}
+@msg	`{name}`: give the kanji part	`{name}`: أعطِ جزء kanji
+@msg	a document keeps at most {COMPOSITE_FONTS_MAX} composite fonts	يحتفظ المستند بحد أقصى {COMPOSITE_FONTS_MAX} خطوط مركّبة
+@msg	two composite fonts are named `{_1}`	خطان مركّبان اسمهما `{_1}`
+@msg	`{_1}` is the name of an installed font	`{_1}` هو اسم خط مثبّت
+@msg	`{_1}`: {_2} is set in `{font}`, a composite font	`{_1}`: {_2} مضبوط بخط `{font}`، وهو خط مركّب
+@msg	give fonts: [{{name, parts}}…]	أعطِ fonts: [{{name, parts}}…]
+@msg	path is empty	`path` فارغ
+@msg	fonts must be a list of composite fonts	يجب أن تكون fonts قائمة خطوط مركّبة
+@msg	names must be strings	يجب أن تكون `names` نصوصاً
+@msg	no composite font named `{n}`	لا يوجد خط مركّب اسمه `{n}`
+@msg	names must be a list of names	يجب أن تكون names قائمة أسماء
+@msg	no composite fonts to export	لا توجد خطوط مركّبة للتصدير
+@msg	not a composite fonts file: {e}	ليس ملف خطوط مركّبة: {e}
+@msg	not a composite fonts file: no compositeFonts list	ليس ملف خطوط مركّبة: لا توجد قائمة compositeFonts
+@msg	the file holds more than {COMPOSITE_FONTS_MAX} composite fonts	يحتوي الملف على أكثر من {COMPOSITE_FONTS_MAX} خطوط مركّبة
+@msg	the file is larger than 4 MB	حجم الملف أكبر من 4 ميغابايت
+@msg	dataBase64 is not base64	dataBase64 ليس base64
+@msg	give one of path, data or dataBase64	أعطِ واحداً من path أو data أو dataBase64
+@msg	the file holds no composite fonts	لا توجد خطوط مركّبة في الملف
+@msg	the file holds two composite fonts named `{_1}`	يحتوي الملف على خطين مركّبين اسمهما `{_1}`
+@msg	`{_1}` can't name a composite font	`{_1}` لا يصلح اسماً لخط مركّب
+@msg	{k}: give a font	{k}: أعطِ خطاً
+@msg	`{name}`: {k}: give a font	`{name}`: {k}: أعطِ خطاً
+@msg	{k}: size must be {_1} to {_2}%	{k}: يجب أن يكون `size` بين {_1} و{_2}%
+@msg	`{name}`: {k}: size must be {_1} to {_2}%	`{name}`: {k}: يجب أن يكون `size` بين {_1} و{_2}%
+@msg	{k}: baseline must be {_1} to {_2}%	{k}: يجب أن يكون `baseline` بين {_1} و{_2}%
+@msg	`{name}`: {k}: baseline must be {_1} to {_2}%	`{name}`: {k}: يجب أن يكون `baseline` بين {_1} و{_2}%
+@msg	{k}: scale must be {_1} to {_2}%	{k}: يجب أن يكون المقياس بين {_1} و{_2}%
+@msg	`{name}`: {k}: scale must be {_1} to {_2}%	`{name}`: {k}: يجب أن يكون المقياس بين {_1} و{_2}%
+@msg	{k}: only kana, roman and numerals can be scaled	{k}: يمكن تغيير المقياس لـ kana وroman وnumerals فقط
+@msg	`{name}`: {k}: only kana, roman and numerals can be scaled	`{name}`: {k}: يمكن تغيير المقياس لـ kana وroman وnumerals فقط
+@msg	{k}: only kana can be scaled at the center	{k}: يمكن تغيير المقياس من المركز لـ kana فقط
+@msg	`{name}`: {k}: only kana can be scaled at the center	`{name}`: {k}: يمكن تغيير المقياس من المركز لـ kana فقط
+@msg	no composite font	لا يوجد خط مركّب
+	Delete Set	حذف المجموعة
+	Direct Entry	إدخال مباشر
+	Tile All Vertically	تجانب عمودياً الكل
+	Tile All Horizontally	تجانب أفقياً الكل
+	2-Up Layout	تخطيط 2-Up
+	3-Up Layout	تخطيط 3-Up
+	4-Up Layout	تخطيط 4-Up
+	6-Up Layout	تخطيط 6-Up
+	Arrange Documents	ترتيب المستندات
+	The stroke's brush keeps its own size, so a width profile does not change it. Remove the brush to use a profile.	تستخدم فرشاة الحدود حجمها الخاص، لذا لا يغيّرها ملف عرض. أزل الفرشاة لاستخدام الملف.
+@msg	The stroke's brush keeps its own size, so a width profile does not change it. Remove the brush to use a profile.	تستخدم فرشاة الحدود حجمها الخاص، لذا لا يغيّرها ملف عرض. أزل الفرشاة لاستخدام الملف.
+	View Artboard Contents Only	عرض محتويات لوحة الرسم فقط
+	Don't Color Manage This Document	لا تُدِر ألوان هذا المستند
+	Working RGB: {name}	RGB العاملة: {name}
+	Working CMYK: {name}	CMYK العاملة: {name}
+	Isolate Selected Path	عزل المسار المحدد
+	Axis Angle	زاوية المحور
+	Script File Access	الوصول إلى ملفات السكريبت
+	The script asks to read a file you choose.	يطلب السكريبت قراءة ملف تختاره.
+	The script asks to read and write a file you choose.	يطلب السكريبت قراءة ملف تختاره وكتابته.
+	The script asks to read and write a folder you choose, with everything in it.	يطلب السكريبت قراءة مجلد تختاره وكتابته، مع كل ما فيه.
+	Allow Once	السماح مرة واحدة
+	Always Allow This Script	السماح لهذا السكريبت دائماً
+	Deny	رفض
+	Loading scripts…	جارٍ تحميل السكريبتات…
+	The Scripts folder is still being read	لا يزال مجلد السكريبتات يُقرأ
+@msg	Error: {e}	خطأ: {e}
+@msg	TypeError: {e}	TypeError: {e}
+@msg	ReferenceError: {e}	ReferenceError: {e}
+@msg	RangeError: {e}	RangeError: {e}
+@msg	SyntaxError: {e}	SyntaxError: {e}
+@msg	EvalError: {e}	EvalError: {e}
+@msg	URIError: {e}	URIError: {e}
+@msg	{ident} is not defined	{ident} غير معرّف
+@msg	cannot read property '{key}' of {base}	تعذّرت قراءة الخاصية '{key}' من {base}
+@msg	cannot set property '{key}' of {base}	تعذّر ضبط الخاصية '{key}' على {base}
+@msg	cannot read a property of {base}	تعذّرت قراءة خاصية من {base}
+@msg	cannot set a property of {base}	تعذّر ضبط خاصية على {base}
+@msg	cannot define property '{key}': {why}	تعذّر تعريف الخاصية '{key}': {why}
+@msg	cannot assign to property '{key}': {why}	تعذّر الإسناد إلى الخاصية '{key}': {why}
+@msg	cannot delete property '{key}'	تعذّر حذف الخاصية '{key}'
+@msg	cannot declare function {ident}	تعذّر تعريف الدالة {ident}
+@msg	invalid assignment target	هدف الإسناد غير صالح
+@msg	the array's length is read-only	طول المصفوفة للقراءة فقط
+@msg	the property cannot be redefined	لا يمكن إعادة تعريف الخاصية
+@msg	the object is not extensible	الكائن غير قابل للتوسيع
+@msg	the length cannot be redefined	لا يمكن إعادة تعريف الطول
+@msg	it is read-only	هو للقراءة فقط
+@msg	an element cannot be deleted	لا يمكن حذف عنصر
+@msg	it has only a getter	له دالة قراءة فقط
+@msg	the value is a primitive	القيمة بدائية
+@msgplural	`answers` has {n} answer the script did not use|`answers` has {n} answers the script did not use	`answers` فيه {n} إجابة لم يستخدمها السكريبت|`answers` فيه {n} إجابات لم يستخدمها السكريبت
+@msgplural	{_1} left {n} object under the brush as it was ({_2}): it reshapes paths only|{_1} left {n} objects under the brush as they were ({_2}): it reshapes paths only	{_1} ترك {n} كائناً تحت الفرشاة كما كان ({_2}): يعيد تشكيل المسارات فقط|{_1} ترك {n} كائنات تحت الفرشاة كما كانت ({_2}): يعيد تشكيل المسارات فقط
+liquify-tool	Warp	التواء
+liquify-tool	Twirl	دوران
+liquify-tool	Pucker	تقليص
+liquify-tool	Bloat	انتفاخ
+liquify-tool	Scallop	تموّج
+liquify-tool	Crystallize	تبلّر
+liquify-tool	Wrinkle	تجعيد
+liquify-kind	graphs	الرسوم البيانية
+liquify-kind	type	النص
+liquify-kind	symbols	الرموز
+liquify-kind	images	الصور
+liquify-kind	meshes	الشبكات
+liquify-kind	envelopes	المغلفات
+liquify-kind	repeats	التكرارات
+liquify-kind	placed documents	المستندات الموضوعة
+liquify-kind	blends	المزج
+liquify-list-two	{0}, {1}	{0}، {1}
+liquify-list-middle	{0}, {1}	{0}، {1}
+liquify-list-end	{0}, {1}	{0} و{1}
+@msg	Script file access denied: {path}	تم رفض الوصول إلى ملف السكريبت: {path}
+@msg	Script file access to the app's own folders is not allowed	الوصول إلى مجلدات التطبيق نفسه من السكريبت غير مسموح
+@msg	Script file cannot encode the text	تعذّر ترميز النص لملف السكريبت
+@msg	Script file could not be written	تعذّرت كتابة ملف السكريبت
+@msg	Script file dialogs need a person to answer them	حوارات ملفات السكريبت تحتاج إلى شخص يجيب عليها
+@msg	Script file is not open for writing	ملف السكريبت غير مفتوح للكتابة
+@msg	Script file name is already in use	اسم ملف السكريبت مستخدم بالفعل
+@msg	Script file name must be a name without a folder	يجب أن يكون اسم ملف السكريبت اسماً بلا مجلد
+@msg	Script file permission can be kept only for a script run from a file	لا يمكن الاحتفاظ بإذن ملف السكريبت إلا لسكريبت يُشغَّل من ملف
+@msg	Script file permission could not be saved	تعذّر حفظ إذن ملف السكريبت
+@msg	Script folder is not empty	مجلد السكريبت ليس فارغاً
+@msg	Script files cannot make aliases	ملفات السكريبت لا يمكنها إنشاء أسماء مستعارة
+@msg	Script file hidden setting cannot be changed	لا يمكن تغيير إعداد الإخفاء لملف السكريبت
+@msg	{name}: a file dialog cannot open inside a callback of a built-in function, a getter, a conversion or a file $.evalFile runs; call it from the script's own code	{name}: لا يمكن فتح حوار ملف داخل رد نداء لدالة مدمجة أو دالة قراءة أو تحويل أو ملف $.evalFile؛ استدعه من كود السكريبت نفسه
+@msg	the script wrote more file data than one run may write (32 MiB)	كتب السكريبت بيانات ملفات أكثر مما يُسمح به في تشغيل واحد (32 ميبي بايت)
+@msg	`answer` for a script's file dialog must be one of: once, always, deny, stop	`answer` لحوار ملف السكريبت يجب أن يكون واحداً من: once أو always أو deny أو stop
+@msg	choose a file or folder first, or deny	اختر ملفاً أو مجلداً أولاً، أو ارفض
+@msg	the script file permissions could not be saved: {e}	تعذّر حفظ أذونات ملفات السكريبت: {e}
+@msg	this script's file access can be allowed only once	يمكن السماح بالوصول إلى ملفات هذا السكريبت مرة واحدة فقط
+@msg	Only the person at the keyboard can allow a script's file access	فقط الشخص أمام لوحة المفاتيح يمكنه السماح بوصول السكريبت إلى الملفات
+@msg	A script is given at most 2,048 files: the files picked after them were left out	يُعطى السكريبت 2,048 ملفاً كحد أقصى: تم استبعاد الملفات المختارة بعدها
+@msg	Copied the link info	نُسخت معلومات الرابط
+@msg	some raster effects were not made into images: they would take more than 1,024 images or 256 megapixels in all	لم تتحول بعض التأثيرات النقطية إلى صور: كانت ستحتاج أكثر من 1,024 صورة أو 256 ميغابكسل في المجموع
+@msg	give `desiredK`, the desired file size in K (1024 bytes): a number above 0 and at most 1048576	أعطِ `desiredK`، حجم الملف المطلوب بالكيلوبايت (1024 بايت): رقم أكبر من 0 وحتى 1048576
+@msg	`startWith` is `current` or `auto`	`startWith` هي `current` أو `auto`
+@msg	`use` is `allSlices`, `eachSlice` or `currentSlice`	`use` هي `allSlices` أو `eachSlice` أو `currentSlice`
+@msg	`slice` is a slice number from `slice.list`, with `use: currentSlice`	`slice` رقم شريحة من `slice.list`، مع `use: currentSlice`
+@msg	Optimize to File Size: there is no image to measure	تحسين إلى حجم الملف: لا توجد صورة لقياسها
+@msg	Shape Builder: select all paths you want to merge	أداة تشكيل الأشكال: حدّد كل المسارات التي تريد دمجها
+@msg	`view` must be wheel or box	`view` يجب أن تكون wheel أو box
+@msg	`channel` must be hue, saturation, brightness, red, green or blue	`channel` يجب أن تكون hue أو saturation أو brightness أو red أو green أو blue
+@msg	action step {_1} (`{id}`) failed: {reason}	خطوة الإجراء {_1} (`{id}`) فشلت: {reason}
+@msg	colorTable.deleted: at least one color has to stay in the color table	colorTable.deleted: يجب أن يبقى لون واحد على الأقل في جدول الألوان
+@msg	the perspective grid is hidden	شبكة المنظور مخفية
+@msg	Automatic Plane Positioning is off: turn on anchorPoint or gridlineIntersection (perspective.widget.options)	تحديد المستوى التلقائي متوقف: فعّل anchorPoint أو gridlineIntersection (perspective.widget.options)
+@msg	anchorPoint must be true or false	يجب أن تكون anchorPoint إما true أو false
+@msg	gridlineIntersection must be true or false	يجب أن تكون gridlineIntersection إما true أو false
+@msg	tolerance must be 0 or more	يجب أن يكون التسامح 0 أو أكبر
+@msg	give `at` or `clear`, not both	أعطِ `at` أو `clear`، لا كليهما
+@msg	`points` must be two or three [x, y] pairs of numbers	يجب أن تكون `points` زوجين أو ثلاثة أزواج [x, y] من الأرقام
+@msg	direct-select two or three anchor points, or give `points`	حدّد نقطتي ربط أو ثلاث نقاط مباشرةً، أو أعطِ `points`
+@msg	no circle passes through these points: two are the same or all three lie on one line	لا توجد دائرة تمر بهذه النقاط: نقطتان متطابقتان، أو النقاط الثلاث على خط واحد
+@msgplural	Loaded “{name}”: {n} step has an unknown command and was kept: “{action}”, step {step}, `{command}`|Loaded “{name}”: {n} steps have unknown commands and were kept; the first: “{action}”, step {step}, `{command}`	حُمّل “{name}”: {n} خطوة فيها أمر غير معروف وتم الإبقاء عليها: “{action}”، الخطوة {step}، `{command}`|حُمّل “{name}”: {n} خطوات فيها أوامر غير معروفة وتم الإبقاء عليها؛ الأولى: “{action}”، الخطوة {step}، `{command}`
+@msg	`single` must be `incoming` or `outgoing`	يجب أن تكون `single` إما `incoming` أو `outgoing`
+@msg	`index` and `outIndex` must be the two halves of one discontinuous width point	يجب أن تكون `index` و`outIndex` نصفَي نقطة عرض واحدة غير متصلة
+@msg	a discontinuous width point keeps its place	نقطة العرض غير المتصلة تحتفظ بموضعها
+@msg	step {step} of “{action}” runs the unknown command `{command}`	الخطوة {step} من “{action}” تشغّل الأمر غير المعروف `{command}`
+@msg	`{panel}` has no display sizes to cycle	لا توجد أحجام عرض في `{panel}` للتبديل بينها
+@msg	the panels are not shown	اللوحات غير معروضة
+variable-kind	Visibility	الظهور
+variable-kind	Linked File	ملف مرتبط
+variable-kind	Graph Data	بيانات الرسم البياني
+variable-kind	Unknown	غير معروف
+variable-list-two	{0}, {1}	{0}، {1}
+variable-list-middle	{0}, {1}	{0}، {1}
+variable-list-end	{0}, {1}	{0}، {1}
+@msg	a line or other open path that encloses no area does not change the result's shape; to include it, apply Object › Path › Outline Stroke to it first	الخط أو المسار المفتوح الذي لا يحيط بمساحة لا يغيّر شكل النتيجة؛ لتضمينه، طبّق أولاً كائن › مسار › تحويل الحد إلى مسار
+@msg	{label} produced an empty result: a line or other open path encloses no area; to include it, apply Object › Path › Outline Stroke to it first	أنتج {label} نتيجة فارغة: الخط أو المسار المفتوح لا يحيط بمساحة؛ لتضمينه، طبّق أولاً كائن › مسار › تحويل الحد إلى مسار
+@msgplural	Copied with {n} note: {first}|Copied with {n} notes: {first}	نُسخ مع {n} ملاحظة: {first}|نُسخ مع {n} ملاحظات: {first}
+@msgplural	Cut with {n} note: {first}|Cut with {n} notes: {first}	قُصّ مع {n} ملاحظة: {first}|قُصّ مع {n} ملاحظات: {first}
+@msgplural	Traced with {n} note: {first}|Traced with {n} notes: {first}	تم التتبع مع {n} ملاحظة: {first}|تم التتبع مع {n} ملاحظات: {first}
+@msgplural	Unembedded {n} image to {folder}|Unembedded {n} images to {folder}	أُلغي تضمين {n} صورة إلى {folder}|أُلغي تضمين {n} صور إلى {folder}
+@msg	every numbered name for {name} is taken in that folder	كل الأسماء المرقّمة لـ {name} مستخدمة في هذا المجلد
+@msg	Presentation Mode hides the toolbars: change the screen mode to show them	وضع العرض يخفي أشرطة الأدوات: غيّر وضع الشاشة لإظهارها
+@msg	Tab has hidden the toolbars: press Tab to show them	أخفت Tab أشرطة الأدوات: اضغط Tab لإظهارها
+	Em Box Height	ارتفاع صندوق Em
+	Show Sample	إظهار العيّنة
+	Hide Sample	إخفاء العيّنة
+	Max Ascent/Descent	أقصى صعود/هبوط
+	Max Ascender	أقصى صاعد
+	Hue Jitter:	تشويش الصبغة:
+	RGB Policy:	سياسة RGB:
+	CMYK Policy:	سياسة CMYK:
+	Preserve Embedded Profiles	الحفاظ على الملفات الشخصية المضمّنة
+	Convert to Working Space	تحويل إلى مساحة العمل
+	Preserve Numbers	الحفاظ على الأرقام
+	Sort Variables	ترتيب المتغيرات
+	Cycle Display Sizes	التبديل بين أحجام العرض
+	Track cube	تتبّع المكعّب
+	Drag a face, an edge or the ring to rotate. Shift turns about one screen axis.	اسحب وجهاً أو حافة أو الحلقة للتدوير. Shift يدوّر حول محور واحد على الشاشة.
+	Low-Latency Drawing	رسم منخفض التأخير
+	Side	الجانب
+@msg	the <filter> element needs an id, the filter's name	يحتاج عنصر <filter> إلى id، وهو اسم المرشح
+@msg	an SVG filter's id is at most {MAX_NAME} characters	معرّف مرشح SVG يتألف من {MAX_NAME} حرفاً كحد أقصى
+@msg	<{_1}> isn't an element of an SVG filter	<{_1}> ليس عنصراً من مرشح SVG
+@msg	an SVG filter has no event attributes such as {_1}	مرشح SVG لا يحتوي على سمات أحداث مثل {_1}
+@msg	an SVG filter's images are PNG, JPEG, GIF or WebP data: URLs	صور مرشح SVG يجب أن تكون عناوين بيانات PNG أو JPEG أو GIF أو WebP
+@msg	the SVG filter isn't valid XML: {e}	مرشح SVG ليس XML صالحاً: {e}
+@msg	feTurbulence's numOctaves is at most {MAX_OCTAVES}	numOctaves في feTurbulence لا يتجاوز {MAX_OCTAVES}
+@msg	{what} is at most {max}	{what} لا يتجاوز {max}
+@msg	feConvolveMatrix's order	ترتيب feConvolveMatrix
+@msg	feMorphology's radius	نصف قطر feMorphology
+@msg	a blur's stdDeviation	stdDeviation للتمويه
+@msg	the SVG filter has no primitives	مرشح SVG لا يحتوي على عناصر أولية
+@msg	an SVG filter has at most {MAX_PRIMITIVES} primitives	مرشح SVG يحتوي على {MAX_PRIMITIVES} عنصراً أولياً كحد أقصى
+@msg	the SVG filter is too large once its attributes are written out	مرشح SVG كبير جداً عند كتابة سماته
+@msg	an SVG filter's images have at most {MAX_IMAGE_PIXELS} pixels in all	صور مرشح SVG تحتوي على {MAX_IMAGE_PIXELS} بكسل كحد أقصى في المجموع
+@msg	the SVG filter can't be drawn: check its primitives and their inputs	لا يمكن رسم مرشح SVG: تحقّق من عناصره الأولية ومدخلاتها
+@msg	an SVG filter's elements nest at most {MAX_DEPTH} deep	عناصر مرشح SVG متداخلة بعمق {MAX_DEPTH} كحد أقصى
+@msg	an SVG filter is at most {_1} KB	حجم مرشح SVG {_1} كيلوبايت كحد أقصى
+@msg	`render` must be an object holding only `mode`, set to shaded or wireframe	يجب أن يكون `render` كائناً يحتوي على `mode` فقط، وقيمته shaded أو wireframe
+@msg	`{GRAPHICS}` face must be front, back or side	يجب أن يكون `{GRAPHICS}` face إما front أو back أو side
+@msg	unknown parameter `{key}`; `{object}` takes: {keys}	معامل غير معروف `{key}`؛ يقبل `{object}`: {keys}
+@msg	unknown parameter `{key}`; {why_not}	معامل غير معروف `{key}`؛ {why_not}
+@msg	no format takes it (see document.formats)	لا توجد صيغة تقبله (انظر document.formats)
+@msg	no save format takes it (see file.formatOptions)	لا توجد صيغة حفظ تقبله (انظر file.formatOptions)
+@msg	PDF doesn't take it (see document.formats)	PDF لا يقبله (انظر document.formats)
+@msg	EPS doesn't take it (see document.formats)	EPS لا يقبله (انظر document.formats)
+@msg	DXF doesn't take it (see document.formats)	DXF لا يقبله (انظر document.formats)
+@msg	{name} must be {range} (got {v})	يجب أن يكون {name} ضمن {range} (القيمة {v})
+@msg	The graphics processor tried first couldn't show the window, so rsm started again on {summary} (Settings › Performance › Graphics Processor › Automatic uses the one that drives your display)	تعذّر على معالج الرسوميات الذي جُرّب أولاً عرض النافذة، فأعاد rsm التشغيل على {summary} (الإعدادات › الأداء › معالج الرسوميات › تلقائي يستخدم المعالج الذي يشغّل شاشتك)
+@msg	Sent “{title}” to {to}	أُرسل “{title}” إلى {to}
+@msg	Sent “{title}” to {to}. The spooler replied: {note}	أُرسل “{title}” إلى {to}. ردّ مدير الطباعة: {note}
+@msg	the default printer	الطابعة الافتراضية
+@msg	raster effects on object {object}: requested {requested} ppi, achieved {achieved} ppi due to the 64 million pixel cap	التأثيرات النقطية على الكائن {object}: المطلوب {requested} ppi، والمتحقق {achieved} ppi بسبب حد 64 مليون بكسل
+	Move Light to Back	نقل الضوء إلى الخلف
+	Move Light to Front	نقل الضوء إلى الأمام
+	Drag a light to move it. The arrow keys move the focused light; Shift steps 15°.	اسحب ضوءاً لتحريكه. مفاتيح الأسهم تحرّك الضوء المحدد؛ Shift يخطو 15°.
+	Close the circular ends of open profiles. Partial sweeps also close their cut sides.	أغلق النهايات الدائرية للمسارات المفتوحة. القطاعات الجزئية تغلق جوانب قطعها أيضاً.
+@msg	Import reads a data source file ending in .csv, .tsv, .txt or .xml	الاستيراد يقرأ ملف مصدر بيانات ينتهي بـ .csv أو .tsv أو .txt أو .xml
+@msg	`{name}`: Minimum must not exceed Desired, nor Desired Maximum	`{name}`: الحد الأدنى لا يجوز أن يتجاوز المطلوب، ولا الحد الأقصى للمطلوب
+@msg	expected {{"dataBase64": "…"}}	المتوقع {{"dataBase64": "…"}}
+@msg	expected {{"objects": [...]}}	المتوقع {{"objects": [...]}}
+@msg	a read-only object was left out: return it, as {{"id": …}} alone or as it was given	كائن للقراءة فقط تم تجاهله: أعده كـ {{"id": …}} وحده أو كما أُعطي
+@msg	a stroke must be {{"paint", "width"?, "join"?, "cap"?, "miterLimit"?}}	يجب أن يكون الحد {{"paint", "width"?, "join"?, "cap"?, "miterLimit"?}}
+@msg	an effect must be {{"id", "params"?, "visible"?}}	يجب أن يكون التأثير {{"id", "params"?, "visible"?}}
+@msg	`plates` requires a stop linked to a spot swatch	يتطلب `plates` مرحلة متدرجة مرتبطة بعينة لون خاص
+	Select Similar Objects	تحديد الكائنات المشابهة
+	Select Similar Options	خيارات التحديد المشابه
+@msg	no similar objects found (reflected copies are not matched); change the Global Edit Options and try again	لم يُعثر على كائنات مشابهة (النسخ المنعكسة لا تُطابَق)؛ غيّر خيارات التحرير العامة وحاول مجدداً
+	Unit Converter	محوّل الوحدات
+	Unit Converter Panel	لوحة محوّل الوحدات
+	Copy with Units	نسخ مع الوحدات
+	From Selection	من التحديد
+	Smooth Bridge…	جسر ناعم…
+	Smooth Bridge	جسر ناعم
+	Keep Originals	الاحتفاظ بالأصول
+@msg	select two circles to bridge	حدّد دائرتين لإنشاء الجسر
+@msg	one circle is inside the other	إحدى الدائرتين داخل الأخرى
+@msg	the circles are too far apart for this radius: raise the radius	الدائرتان بعيدتان جداً عن بعضهما بهذا نصف القطر: ارفع نصف القطر
+@msg	the circles are too far apart for this radius	الدائرتان بعيدتان جداً عن بعضهما بهذا نصف القطر
+	Common Tangents…	مماسات مشتركة…
+	Common Tangents	المماسات المشتركة
+	Tangents	المماسات
+	Centerline	خط المركز
+	External	خارجي
+	Internal	داخلي
+@msg	select two closed paths	حدّد مسارين مغلقين
+@msg	a selected path is open	أحد المسارات المحددة مفتوح
+@msg	a selected path is not convex	أحد المسارات المحددة غير محدّب
+@msg	a selected path has no area	أحد المسارات المحددة لا مساحة له
+@msg	a selected path has more than 10000 segments	أحد المسارات المحددة فيه أكثر من 10000 مقطع
+@msg	the two paths have the same outline	للمسارين الحدود نفسها
+@msg	One path lies inside the other, so they have no common tangents	أحد المسارين داخل الآخر، فلا توجد مماسات مشتركة بينهما
+@msg	The paths overlap, so they have no internal tangents	المسارات متداخلة، فلا توجد مماسات داخلية بينها
+@msg	One path lies inside the other, so they have no internal tangents	أحد المسارين داخل الآخر، فلا توجد مماسات داخلية بينهما
+	Tangent Circle…	دائرة مماسّة…
+	Tangent Circle	دائرة مماسّة
+	Circle:	الدائرة:
+@msg	`ids` names an object twice	`ids` يذكر كائناً مرتين
+@msg	select two or three paths or compound paths	حدّد مسارين أو ثلاثة مسارات أو مسارات مركّبة
+@msg	`radius` must be from 0.01 to 1000000 pt	يجب أن يكون `radius` بين 0.01 و1000000 pt
+@msg	two shapes need a `radius`	شكلان يحتاجان إلى `radius`
+@msg	three shapes set the radius themselves: leave `radius` out	ثلاثة أشكال تحدد نصف القطر بنفسها: اترك `radius` فارغاً
+@msg	`circle` must be from 0 to 64	يجب أن يكون `circle` بين 0 و64
+@msg	a shape has no outline	الشكل لا يملك حداً خارجياً
+@msg	the shapes are too complex: at most 2000 segments in all	الأشكال معقدة جداً: 2000 مقطع كحد أقصى في المجموع
+@msg	these shapes take too long to search	البحث في هذه الأشكال يستغرق وقتاً طويلاً جداً
+@msg	more than 64 circles touch these shapes: they may touch along a whole curve	أكثر من 64 دائرة تلامس هذه الأشكال: قد تلامسها على طول منحنى كامل
+@msg	no circle touches these shapes	لا توجد دائرة تلامس هذه الأشكال
+@msg	`circle` is past the last circle found ({found})	`circle` تجاوز آخر دائرة تم العثور عليها ({found})
+@msg	object {value} is not a path or compound path	الكائن {value} ليس مساراً أو مساراً مركّباً
+@msg	these shapes are too small to measure	هذه الأشكال صغيرة جداً للقياس
+	Sanskrit	السنسكريتية
+	Nepali	النيبالية
+	Assamese	الآسامية
+	Konkani	الكونكانية
+	Sindhi	السندية
+@msg	pass newName, registration, exportType, nineSlice, type and/or alignToPixelGrid	مرّر newName أو registration أو exportType أو nineSlice أو type و/أو alignToPixelGrid
+	Show Learn Tab	إظهار علامة تبويب التعلّم
+	Show Skill	إظهار المهارة
+	Back One Level	الرجوع مستوى واحداً
+	Reset progress	إعادة ضبط التقدّم
+	Mark Tutorial Step	تعليم خطوة الدرس
+	Reset Learn Progress	إعادة ضبط تقدّم التعلّم
+@msg	missing `step` (see learn.show)	`step` مفقودة (انظر learn.show)
+@msg	`step` must be a step number from 0 to {last}	يجب أن تكون `step` رقم خطوة من 0 إلى {last}
+@msg	`{id}` is finished (see learn.resetProgress)	`{id}` منتهٍ (انظر learn.resetProgress)
+@msg	`angle` must be from -180 to 180 degrees	يجب أن تكون `angle` بين -180 و180 درجة
+@msg	`roundness` must be from 0 to 100%	يجب أن تكون `roundness` بين 0 و100%
+@msg	`fidelity` must be from 0.01 to 100 pt	يجب أن تكون `fidelity` بين 0.01 و100 pt
+@msg	style must be "pencil" or "brush"	يجب أن يكون style إما "pencil" أو "brush"
+@msg	extend end must be "start" or "end"	يجب أن يكون extend end إما "start" أو "end"
+@msg	`roundness` must be from 1 to 100%	يجب أن تكون `roundness` بين 1 و100%
+@msg	`answers` is only for a run with nobody to ask: in the app, the person answers each dialog	`answers` مخصص فقط لتشغيل بلا أحد يُسأل: في التطبيق، الشخص يجيب على كل مربع حوار
+@msg	`maxFuel` must be a whole number from 1 to {_1}	يجب أن يكون `maxFuel` عدداً صحيحاً من 1 إلى {_1}
+@msg	`args{place}` is nested more than 64 levels deep	`args{place}` متداخل بأكثر من 64 مستوى
+@msg	`args` must be an object	يجب أن تكون `args` كائناً
+@msg	`args` is larger than 1 MiB	`args` أكبر من 1 ميبيبايت
+@msg	`path` is empty	`path` فارغ
+@msg	`installed` takes a `path`, not a `source`	`installed` يأخذ `path` وليس `source`
+@msg	`path` must name a .js or .jsx file	يجب أن يسمّي `path` ملف .js أو .jsx
+@msg	give exactly one of `path` and `source`	أعطِ `path` أو `source` واحداً فقط
+@msg	`axes` must be [a, b, c, d], each from -1000 to 1000, with a·d - b·c at least 0.001 from 0	يجب أن تكون `axes` بالشكل [a, b, c, d]، كل منها بين -1000 و1000، وأن يكون a·d - b·c بعيداً عن 0 بمقدار 0.001 على الأقل
+@msg	`scope` must be "document", {{artboards: [index, …]}} or {{layers: [id, …]}}	يجب أن تكون `scope` إما "document" أو {{artboards: [index, …]}} أو {{layers: [id, …]}}
+@msg	numbers out of order in {{}} quantifier	الأرقام غير مرتبة في محدّد الكمية {{}}
+@msg	the paint is not a freeform gradient (apply one with paint.editGradient {{kind: "freeform"}})	الطلاء ليس تدرجاً حراً (طبّقه بـ paint.editGradient {{kind: "freeform"}})
+@msg	unknown OpenType feature `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom, aalt, hkna, ital; prefix - to turn off; swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom and aalt take an alternate's number as `tag=N` with N from 0 to {_1}, as `salt=2`)	ميزة OpenType غير معروفة `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom, aalt, hkna, ital؛ ابدأ بـ - لإيقافها؛ swsh وss01–ss20 وsalt وtitl وpnum وlnum وsups وsubs وnumr وdnom وaalt تأخذ رقم البديل كـ `tag=N` مع N من 0 إلى {_1}، مثل `salt=2`)
+@msg	Image Trace finished, but its document was reverted: trace it again	انتهى تتبّع الصورة، لكن تم التراجع عن مستنده: تتبّعه مرة أخرى
+@msg	`{file}` has no swatches of its own	`{file}` لا يحتوي على عيّنات خاصة به
+@msg	`{_1}` has pattern swatches, which a .vcswatches file can't hold	`{_1}` يحتوي على عيّنات نقشية، ولا يمكن لملف .vcswatches حفظها
+@msg	line {line}, column {column}: the graph data file `{path}` for `{var}` is a relative path: give `base`, or an absolute path	السطر {line}، العمود {column}: ملف بيانات الرسم `{path}` لـ `{var}` مسار نسبي: حدّد `base` أو مساراً مطلقاً
+@msg	line {line}, column {column}: the graph data file for `{var}` can't be read: {e}	السطر {line}، العمود {column}: تعذّرت قراءة ملف بيانات الرسم لـ `{var}`: {e}
+@msg	line {line}, column {column}: the graph data file `{path}` for `{var}` isn't followed: {r}	السطر {line}، العمود {column}: ملف بيانات الرسم `{path}` لـ `{var}` لم يُتبع: {r}
+@msg	line {line}, column {column}: the graph data file `{path}` for `{var}` is larger than {MAX_GRAPH_DATA_FILE} bytes	السطر {line}، العمود {column}: ملف بيانات الرسم `{path}` لـ `{var}` أكبر من {MAX_GRAPH_DATA_FILE} بايت
+@msg	line {line}, column {column}: the graph data file `{path}` for `{var}` gives a graph value longer than {MAX_GRAPH_CSV} bytes	السطر {line}، العمود {column}: ملف بيانات الرسم `{path}` لـ `{var}` يعطي قيمة رسم أطول من {MAX_GRAPH_CSV} بايت
+@msg	line {line}, column {column}: the graph data files hold more than {MAX_GRAPH_FILES_TOTAL} bytes in all	السطر {line}، العمود {column}: ملفات بيانات الرسم تحتوي على أكثر من {MAX_GRAPH_FILES_TOTAL} بايت في المجموع
+@msg	`base` is empty	`base` فارغ
+@msg	composer must be "singleLine", "everyLine", "standardSingleLine" or "standardEveryLine"	يجب أن يكون composer إما "singleLine" أو "everyLine" أو "standardSingleLine" أو "standardEveryLine"
+@msg	connect needs extend	connect يحتاج إلى extend
+@msg	ppi can't be more than {max} for this image	لا يمكن أن تتجاوز ppi {max} لهذه الصورة
+@msg	trim keeps the image's pixels as they are: leave out ppi	القص يُبقي بكسلات الصورة كما هي: احذف ppi
+@msg	the SVG's style sheets take too long to match	أنماط SVG تستغرق وقتاً طويلاً جداً للمطابقة
+@msg	the SVG's styles expand to more than {0} MB	أنماط SVG تتوسع إلى أكثر من {0} ميغابايت
+@msg	{k} has control characters	{k} يحتوي على رموز تحكم
+@msg	{k} has control characters or line breaks	{k} يحتوي على رموز تحكم أو فواصل أسطر
+@msg	3D effects require finite coordinates within 100 million points	تأثيرات 3D تتطلب إحداثيات منتهية ضمن 100 مليون نقطة
+@msg	3D effects require one to ten lights	تأثيرات 3D تتطلب من واحد إلى عشرة أضواء
+@msg	BMP depth {_1}: 1, 4, 8, 16, 24 or 32 bits per pixel	عمق BMP {_1}: 1 أو 4 أو 8 أو 16 أو 24 أو 32 بت لكل بكسل
+@msg	BMP encoding failed: {width} × {height} pixels doesn't fit the format or the pixel buffer	فشل ترميز BMP: أبعاد {width} × {height} بكسل لا تناسب الصيغة أو مخزن البكسلات
+@msg	GIF encoding failed: the palette image is malformed	فشل ترميز GIF: صورة لوحة الألوان تالفة
+@msg	GIF encoding failed: {e}	فشل ترميز GIF: {e}
+@msg	JPEG colour profile: {e}	ملف تعريف لون JPEG: {e}
+@msg	JPEG encoding failed: pixel buffer doesn't match the image size	فشل ترميز JPEG: مخزن البكسلات لا يطابق حجم الصورة
+@msg	JPEG encoding failed: {e}	فشل ترميز JPEG: {e}
+@msg	PNG encoding failed: pixel buffer doesn't match the image size	فشل ترميز PNG: مخزن البكسلات لا يطابق حجم الصورة
+@msg	PNG encoding failed: the palette image is malformed	فشل ترميز PNG: صورة لوحة الألوان تالفة
+@msg	PNG encoding failed: {e}	فشل ترميز PNG: {e}
+@msg	PNG encoding failed: {width} × {height} pixels is not a valid image size	فشل ترميز PNG: {width} × {height} بكسل ليس حجم صورة صالحاً
+@msg	PSD colour profile: {e}	ملف تعريف لون PSD: {e}
+@msg	PSD encoding failed: the pixel buffer doesn't match the image size	فشل ترميز PSD: مخزن البكسلات لا يطابق حجم الصورة
+@msg	Revolve profile contains invalid coordinates	ملف تعريف الدوران يحتوي على إحداثيات غير صالحة
+@msg	Revolve profile is too complex	ملف تعريف الدوران معقد جداً
+@msg	Revolve projection is not finite	إسقاط الدوران غير منتهٍ
+@msg	Revolve requires finite profile coordinates within 100 million points	يتطلب الدوران إحداثيات منتهية لملف التعريف ضمن 100 مليون نقطة
+@msg	Revolve surface is too complex; reduce Segments or simplify the profile	سطح الدوران معقد جداً؛ قلّل Segments أو بسّط ملف التعريف
+@msg	Revolve surface is too complex; simplify the profile	سطح الدوران معقد جداً؛ بسّط ملف التعريف
+@msg	Revolve visibility cannot split the projected boundary	رؤية الدوران لا يمكنها تقسيم الحد المسقط
+@msg	Revolve visibility creates too many fragments	رؤية الدوران تنتج أجزاء كثيرة جداً
+@msg	Revolve visibility creates too many vector anchors	رؤية الدوران تنتج نقاط ربط كثيرة جداً
+@msg	Revolve visibility exceeds its geometry work limit	رؤية الدوران تتجاوز حد عمل الهندسة
+@msg	Revolve visibility exceeds its spatial index limit	رؤية الدوران تتجاوز حد الفهرس المكاني
+@msg	Revolve visibility has too many boundary crossings	رؤية الدوران فيها تقاطعات حدود كثيرة جداً
+@msg	Revolve visibility has too many input anchors	رؤية الدوران فيها نقاط ربط مدخلة كثيرة جداً
+@msg	Revolve visibility requires convex cap sectors	رؤية الدوران تتطلب قطاعات أغطية محدّبة
+@msg	Revolve visibility requires finite projected faces	رؤية الدوران تتطلب أوجهاً مسقطة منتهية
+@msg	SVG options: {e}	خيارات SVG: {e}
+@msg	Save for Web settings: {e}	إعدادات Save for Web: {e}
+@msg	TIFF colour profile: {e}	ملف تعريف لون TIFF: {e}
+@msg	TIFF encoding failed: the pixel buffer doesn't match the image size	فشل ترميز TIFF: مخزن البكسلات لا يطابق حجم الصورة
+@msg	TIFF encoding failed: {e}	فشل ترميز TIFF: {e}
+@msg	Targa depth {_1}: 16, 24 or 32 bits per pixel	عمق Targa {_1}: 16 أو 24 أو 32 بت لكل بكسل
+@msg	Targa encoding failed: the pixel buffer doesn't match the image size	فشل ترميز Targa: مخزن البكسلات لا يطابق حجم الصورة
+@msg	The 3D projection is not finite	إسقاط 3D غير منتهٍ
+@msg	The 3D shadow is too complex; turn Shadows off or simplify the art	ظل 3D معقد جداً؛ أطفئ الظلال أو بسّط العمل
+@msg	The shape contains invalid coordinates	الشكل يحتوي على إحداثيات غير صالحة
+@msg	Too many Revolve faces for visibility evaluation	أوجه الدوران كثيرة جداً للتقييم المرئي
+@msg	rsm reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}	يقرأ rsm حتى {ASE_MAX_ENTRIES} لوناً ومجموعة من ملف تبادل العينات، وهذه المكتبة تحتوي على {entries}
+@msg	WebP encoding failed: {e}	فشل ترميز WebP: {e}
+@msg	WebP encoding failed: the image is too large for lossy WebP: lower the resolution or choose Lossless	الصورة كبيرة جداً لترميز WebP بالضغط المفقود: خفّض الدقة أو اختر Lossless
+@msg	[{j}] `{_1}`: {why}	[{j}] `{_1}`: {why}
+@msg	`answers[{i}]` {e}	`answers[{i}]` {e}
+@msg	`view` is smallThumb, mediumThumb, largeThumb, smallList or largeList	يجب أن تكون `view` إحدى القيم: smallThumb أو mediumThumb أو largeThumb أو smallList أو largeList
+@msg	a line can't run from a point to itself	لا يمكن أن يمتد الخط من نقطة إلى نفسها
+@msg	a line needs at least two points	الخط يحتاج إلى نقطتين على الأقل
+@msg	a linked JavaScript file is outside the read roots	ملف JavaScript مرتبط خارج مسارات القراءة المسموحة
+@msg	a linked image file is outside the read roots	ملف الصورة المرتبط خارج مسارات القراءة المسموحة
+@msg	a linked file's export folder is outside the read roots	مجلد التصدير للملف المرتبط خارج مسارات القراءة المسموحة
+@msg	a linked file's editing data can't be read to check it against the read roots	تعذّرت قراءة بيانات تحرير الملف المرتبط للتحقق منها مقابل مسارات القراءة
+@msg	a number cannot be read	لا يمكن قراءة الرقم
+@msg	a swatch exchange block is too long	كتلة تبادل العينات طويلة جداً
+@msg	a swatch exchange name is too long	اسم تبادل العينات طويل جداً
+@msg	a {sw} × {sh} image can't be resized to {width} × {height} pixels	لا يمكن تغيير حجم صورة {sw} × {sh} إلى {width} × {height} بكسل
+@msg	a {width} × {height} image is too large	صورة {width} × {height} كبيرة جداً
+@msg	a {width} × {height} image: {e}	صورة {width} × {height}: {e}
+@msg	an image could not be written: {e}	تعذّر كتابة الصورة: {e}
+@msg	an image that couldn't be read was left out	تم تجاهل صورة تعذّرت قراءتها
+@msg	can't open “{name}”: {e}	تعذّر فتح “{name}”: {e}
+@msg	cannot align zip entries to {align} bytes	تعذّرت محاذاة مدخلات zip إلى {align} بايت
+@msg	cannot open the automation {kind} root `{_1}`: {e}	تعذّر فتح جذر الأتمتة {kind} `{_1}`: {e}
+@msg	cannot read profile: {0}	تعذّرت قراءة ملف التعريف: {0}
+@msg	color book version {version} isn't supported (only 1)	إصدار كتاب الألوان {version} غير مدعوم (الأول فقط)
+@msg	color books in color space {other} aren't supported (only RGB, CMYK and Lab)	كتب الألوان في مساحة الألوان {other} غير مدعومة (RGB وCMYK وLab فقط)
+@msg	file name too long to zip: {_1}	اسم الملف طويل جداً للضغط في zip: {_1}
+@msg	file name too long to zip: {name}	اسم الملف طويل جداً للضغط في zip: {name}
+@msg	freeform line {i}: {e}	الخط الحر {i}: {e}
+@msg	freeform point {i}: {e}	النقطة الحرة {i}: {e}
+@msg	give `{key}` or `{other}`, not both	أعطِ `{key}` أو `{other}` لا كليهما
+@msg	grayscale profiles can't be working spaces yet	ملفات تعريف التدرج الرمادي لا يمكن أن تكون مساحات عمل بعد
+@msg	input contains NaN or infinite coordinates	المدخلات تحتوي على NaN أو إحداثيات لانهائية
+@msg	input path could not be closed	تعذّر إغلاق مسار المدخلات
+@msg	invalid ICC profile: {0}	ملف تعريف ICC غير صالح: {0}
+@msg	invalid scale {scale}	مقياس غير صالح {scale}
+@msg	its localized names take more than {_1} KB	أسماؤه المترجمة تتجاوز {_1} كيلوبايت
+@msg	its objects are nested too deep ({e})	كائناته متداخلة بعمق مفرط ({e})
+@msg	its tag table lists the `{_1}` tag more than once	جدول الوسوم فيه الوسم `{_1}` أكثر من مرة
+@msg	not a graphic style library: {e}	ليست مكتبة أنماط رسومية: {e}
+@msg	not a swatch library (.vcswatches or .gpl)	ليست مكتبة عينات (.vcswatches أو .gpl)
+@msg	not a swatch library (format `{_1}`)	ليست مكتبة عينات (الصيغة `{_1}`)
+@msg	not a swatch library: {e}	ليست مكتبة عينات: {e}
+@msg	not an action set file ({e})	ليس ملف مجموعة إجراءات ({e})
+@msg	profile colour space {other} is not RGB, CMYK or Gray	مساحة ألوان ملف التعريف {other} ليست RGB أو CMYK أو Gray
+@msg	regular expression too large	التعبير النمطي كبير جداً
+@msg	script file is not UTF-8 text: {value}	ملف السكربت ليس نص UTF-8: {value}
+@msg	stop {i}: {e}	نقطة التوقف {i}: {e}
+@msg	swatch exchange version {major}.{minor} isn't supported (only 1.x)	إصدار تبادل العينات {major}.{minor} غير مدعوم (1.x فقط)
+@msg	the art of a graph design in a graph series is drawn again from the design: edit the design to change it	فن تصميم الرسم البياني في سلسلة الرسوم يُعاد رسمه من التصميم: عدّل التصميم لتغييره
+@msg	the color book holds more than {ASE_MAX_ENTRIES} colors	كتاب الألوان يحتوي على أكثر من {ASE_MAX_ENTRIES} لوناً
+@msg	the color book is cut short	كتاب الألوان مقطوع
+@msg	the color book's names take more than {_1} MB	أسماء كتاب الألوان تتجاوز {_1} ميغابايت
+@msg	the image would be {w} × {h} pixels; raster exports are limited to {MAX_RASTER_SIDE} pixels per side and {_1} megapixels: lower the scale or resolution	الصورة ستكون {w} × {h} بكسل؛ التصدير النقطي محدود بـ {MAX_RASTER_SIDE} بكسل لكل ضلع و{_1} ميغابكسل: خفّض المقياس أو الدقة
+@msg	the optimised image can't be read back: {e}	تعذّرت قراءة الصورة المحسّنة مرة أخرى: {e}
+@msg	the pixel buffer doesn't match the image size	مخزن البكسلات لا يطابق حجم الصورة
+@msg	the preview: {e}	المعاينة: {e}
+@msg	the request may not read the New Document profiles folder	الطلب قد لا يقرأ مجلد ملفات تعريف المستند الجديد
+@msg	the shapes are too degenerate to combine	الأشكال متدهورة أكثر من اللازم لدمجها
+@msg	the shapes cross themselves and each other too often to combine	الأشكال تتقاطع مع نفسها ومع بعضها أكثر من اللازم للدمج
+@msg	the swatch exchange file holds more than {ASE_MAX_ENTRIES} colors and groups	ملف تبادل العينات يحتوي على أكثر من {ASE_MAX_ENTRIES} لوناً ومجموعة
+@msg	the swatch exchange file is cut short	ملف تبادل العينات مقطوع
+@msg	the {_1} plate can't be read: {e}	تعذّرت قراءة لوح {_1}: {e}
+@msg	this binary DXF file is damaged or cut short	ملف DXF الثنائي تالف أو مقطوع
+@msg	this is a DWG drawing, which can't be read: save it from the CAD app as a DXF and open that	هذا رسم DWG لا يمكن قراءته: احفظه من تطبيق CAD كملف DXF وافتحه
+@msg	too many classes	فئات كثيرة جداً
+@msg	too many groups	مجموعات كثيرة جداً
+@msg	too many layers for PSD (at most 32767)	طبقات كثيرة جداً لـ PSD (32767 كحد أقصى)
+@msg	too many swatch exchange blocks	كتل تبادل عينات كثيرة جداً
+@msg	unknown colour profile: {0}	ملف تعريف لون غير معروف: {0}
+@msg	{_1} clashes with a built-in profile name	{_1} يتعارض مع اسم ملف تعريف مدمج
+@msg	{_1} × {_2} pixels is too large for GIF (at most 65535 pixels a side): lower the resolution	{_1} × {_2} بكسل كبير جداً لـ GIF (65535 بكسل لكل ضلع كحد أقصى): خفّض الدقة
+@msg	{_1}: no usable transform to/from sRGB	{_1}: لا يوجد تحويل صالح إلى/من sRGB
+@msg	{name} is not a CMYK profile	{name} ليس ملف تعريف CMYK
+@msg	{name} is not an RGB profile	{name} ليس ملف تعريف RGB
+@msg	{path}: could not be read	{path}: تعذّرت قراءته
+@msg	{width} × {height} pixels is too large for JPEG (at most 65535 pixels a side): lower the resolution	{width} × {height} بكسل كبير جداً لـ JPEG (65535 بكسل لكل ضلع كحد أقصى): خفّض الدقة
+@msg	{width} × {height} pixels is too large for Targa (at most 65535 pixels a side): lower the resolution	{width} × {height} بكسل كبير جداً لـ Targa (65535 بكسل لكل ضلع كحد أقصى): خفّض الدقة
+@msg	{w} × {h} pixels is too large for PSD (at most {MAX_SIDE} pixels a side): lower the resolution	{w} × {h} بكسل كبير جداً لـ PSD (حتى {MAX_SIDE} بكسل لكل ضلع): خفّض الدقة
+@msg	`{key}` must be from 0.01 to 1000 pt	يجب أن تكون `{key}` بين 0.01 و1000 pt
+@msg	select the banner, or mark every artboard	حدّد اللافتة، أو علّم كل لوحة رسم
+@msg	the banner has no width or height	اللافتة لا تملك عرضاً أو ارتفاعاً
+@msg	the grommet inset is too large for the banner	إزاحة الحلقة المعدنية كبيرة جداً للافتة
+@msg	the hem is too deep for the banner	الحاشية عميقة جداً للافتة
+@msg	the spacing makes more than {MAX_GROMMETS} grommets	التباعد ينتج أكثر من {MAX_GROMMETS} حلقة معدنية
+@msg	there is no banner to mark	لا توجد لافتة لتعليمها
+@msg	turn on at least one side	فعّل جانباً واحداً على الأقل
+@msg	with no hem and no grommets there is nothing to mark	بلا حاشية وبلا حلقات معدنية لا يوجد ما يُعلَّم
+@msg	{saving} failed: {e}	فشل {saving}: {e}
+	Nest Shapes…	تداخل الأشكال…
+	Nest Shapes	تداخل الأشكال
+	Roll	لفّ
+	Packaging Tools	أدوات التغليف
+	Fold Lines	خطوط الطي
+	Make Cut Line	إنشاء خط قطع
+	Make Crease Line	إنشاء خط ثني
+	Make Partial Cut Line	إنشاء خط قطع جزئي
+	Make Perforation Line	إنشاء خط تثقيب
+	Make Fold Line	إنشاء خط طي
+	Role Swatches…	عينات الأدوار…
+	Role Swatches	عينات الأدوار
+	Role	الدور
+	Cut Line	خط القطع
+	Crease Line	خط الثني
+	Partial Cut Line	خط القطع الجزئي
+	Perforation Line	خط التثقيب
+	No objects are selected.	لا توجد كائنات محددة.
+	Open a document to mark its fold lines.	افتح مستنداً لتعليم خطوط الطي فيه.
+	Remove Fold Line Role	إزالة دور خط الطي
+	Check	فحص
+	Check Fold Lines	فحص خطوط الطي
+@msg	No cut lines are in the selection.	لا توجد خطوط قطع في التحديد.
+@msg	No cut lines are in the document.	لا توجد خطوط قطع في المستند.
+@msg	The cut lines do not enclose an area.	خطوط القطع لا تحيط بمساحة.
+@msg	A cut line ends without meeting another cut line.	ينتهي خط القطع دون أن يلتقي بخط قطع آخر.
+@msg	A gap between cut lines was closed.	تم إغلاق فجوة بين خطوط القطع.
+@msg	The fold lines are too complex to check.	خطوط الطي معقدة جداً للفحص.
+@msg	A cut line and a crease lie on top of each other.	خط القطع والثني يقعان فوق بعضهما.
+@msg	No cut lines are among the given objects.	لا توجد خطوط قطع بين الكائنات المعطاة.
+@msg	Two fold lines lie on top of each other.	خطّا طيّ يقعان فوق بعضهما.
+@msg	A crease ends inside a panel.	ينتهي الثني داخل لوحة.
+@msg	A crease does not divide two panels.	الثني لا يفصل بين لوحتين.
+@msg	A crease lies outside the cut outline, wholly or in part.	الثني يقع خارج حدود القطع كلياً أو جزئياً.
+@msg	The pieces of a hinge are not on one straight line.	قطع المفصلة ليست على خط مستقيم واحد.
+@msg	A gap between cut lines is too narrow to tell apart.	الفجوة بين خطوط القطع ضيقة جداً للتمييز.
+@msg	A cut-out area holds other fold lines or another blank.	منطقة القطع تحتوي على خطوط طي أخرى أو فراغاً آخر.
+@msg	A panel is not joined to the rest by a crease.	لوحة غير موصولة بباقي اللوحات بثني.
+@msg	A fold line is on a non-printing layer.	خط الطي على طبقة غير قابلة للطباعة.
+@msg	Panels: {panels}, hinges: {hinges}, errors: {errors}, warnings: {warnings}	اللوحات: {panels}، المفصلات: {hinges}، الأخطاء: {errors}، التحذيرات: {warnings}
+	Fold Preview	معاينة الطي
+	Fold	طيّ
+	Show Fold Lines	إظهار خطوط الطي
+	Three-Quarter	ثلاثة أرباع
+	Open a document to preview its folded shape.	افتح مستنداً لمعاينة شكله المطوي.
+@msg	Check the fold lines first.	افحص خطوط الطي أولاً.
+@msg	Panels: {panels}, hinges: {hinges}	اللوحات: {panels}، المفصلات: {hinges}
+@msg	Other blanks not shown: {count}	فراغات أخرى غير معروضة: {count}
+@msg	A joint does not close by {gap} pt.	المفصل لا يُغلق بفارق {gap} pt.
+@msg	Two panels pass through each other.	لوحتان تخترقان بعضهما.

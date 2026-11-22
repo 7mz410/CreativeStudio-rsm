@@ -260,6 +260,7 @@ EXT_FILES = {
 }
 # Tests that expect the names native saves suggest: their `.vectorcraft` file names become `.rsm`.
 EXT_TESTS = {
+    'crates/engine/src/tests/links.rs',
     'crates/engine/src/cmd/fileio/tests_affinity.rs',
     'crates/engine/src/tests/package.rs',
     'crates/engine/src/tests/save.rs',
@@ -318,6 +319,10 @@ for rel, a in (('crates/mcp/src/resources.rs', '"# VectorCraft command API refer
 SPECIFIC.setdefault('crates/ui-egui/src/tests/home.rs', []).append(('"ArtCraft website", ', ''))
 # The suggested name is `Untitled-1.rsm`, so the other-case test types `.RSM`.
 SPECIFIC.setdefault('crates/ui-egui/src/tests/saveext.rs', []).append(('"/art/Untitled-1.VECTORCRAFT"', '"/art/Untitled-1.RSM"'))
+# RTL catalogs are stored in visual order (i18n/bidi.rs), so the number of `{n} ppi` comes last there.
+SPECIFIC.setdefault('crates/ui-egui/src/dialogs/form.rs', []).append((
+    '        for lang in crate::i18n::Lang::all() {\n            let row = crate::i18n::tr(lang, "{n} ppi");\n',
+    '        for lang in crate::i18n::Lang::all().filter(|l| !crate::i18n::bidi::RTL_CODES.contains(&l.code())) {\n            let row = crate::i18n::tr(lang, "{n} ppi");\n'))
 # The app bar has no Discord button either (chrome.rs above).
 SPECIFIC.setdefault('crates/ui-egui/src/titlebar.rs', []).append((
     '            assert_eq!(has("Discord"), width > 1000.0, "{width}: {texts:?}");\n',
