@@ -9894,7 +9894,7 @@ variable-list-end	{0}, {1}	{0}، {1}
 @msg	EPS doesn't take it (see document.formats)	EPS لا يقبله (انظر document.formats)
 @msg	DXF doesn't take it (see document.formats)	DXF لا يقبله (انظر document.formats)
 @msg	{name} must be {range} (got {v})	يجب أن يكون {name} ضمن {range} (القيمة {v})
-@msg	The graphics processor tried first couldn't show the window, so rsm started again on {summary} (Settings › Performance › Graphics Processor › Automatic uses the one that drives your display)	تعذّر على معالج الرسوميات الذي جُرّب أولاً عرض النافذة، فأعاد rsm التشغيل على {summary} (الإعدادات › الأداء › معالج الرسوميات › تلقائي يستخدم المعالج الذي يشغّل شاشتك)
+@msg	The graphics processor tried first couldn't show the window, so rsm started again on {summary} (Settings › Performance › Graphics Processor › Automatic uses the one that drives your display)	تعذّر على معالج الرسوميات الذي جُرّب أولاً عرض النافذة، فأعاد رسم التشغيل على {summary} (الإعدادات › الأداء › معالج الرسوميات › تلقائي يستخدم المعالج الذي يشغّل شاشتك)
 @msg	Sent “{title}” to {to}	أُرسل “{title}” إلى {to}
 @msg	Sent “{title}” to {to}. The spooler replied: {note}	أُرسل “{title}” إلى {to}. ردّ مدير الطباعة: {note}
 @msg	the default printer	الطابعة الافتراضية
@@ -10051,7 +10051,7 @@ variable-list-end	{0}, {1}	{0}، {1}
 @msg	The 3D shadow is too complex; turn Shadows off or simplify the art	ظل 3D معقد جداً؛ أطفئ الظلال أو بسّط العمل
 @msg	The shape contains invalid coordinates	الشكل يحتوي على إحداثيات غير صالحة
 @msg	Too many Revolve faces for visibility evaluation	أوجه الدوران كثيرة جداً للتقييم المرئي
-@msg	rsm reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}	يقرأ rsm حتى {ASE_MAX_ENTRIES} لوناً ومجموعة من ملف تبادل العينات، وهذه المكتبة تحتوي على {entries}
+@msg	rsm reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}	يقرأ رسم حتى {ASE_MAX_ENTRIES} لوناً ومجموعة من ملف تبادل العينات، وهذه المكتبة تحتوي على {entries}
 @msg	WebP encoding failed: {e}	فشل ترميز WebP: {e}
 @msg	WebP encoding failed: the image is too large for lossy WebP: lower the resolution or choose Lossless	الصورة كبيرة جداً لترميز WebP بالضغط المفقود: خفّض الدقة أو اختر Lossless
 @msg	[{j}] `{_1}`: {why}	[{j}] `{_1}`: {why}
