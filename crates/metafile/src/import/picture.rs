@@ -579,7 +579,7 @@ impl Mapper {
         if skipped > 0 {
             let n = skipped;
             self.warnings.push(format!(
-                "{n} record{} of kinds VectorCraft doesn't read {} skipped",
+                "{n} record{} of kinds rsm doesn't read {} skipped",
                 if n == 1 { "" } else { "s" },
                 if n == 1 { "was" } else { "were" }
             ));

@@ -36,8 +36,9 @@ VISIBLE = [
     'crates/engine/src/tests/prefs_file.rs', 'crates/eps/src/import/tests_native.rs', 'crates/engine/src/tests/saveoptions.rs', 'crates/engine/src/tests/rasterfilters.rs',
     'crates/engine/src/tests/textimport.rs', 'crates/eps/src/import/ai/tests.rs',
     'crates/eps/src/import/tests_generators.rs', 'crates/metafile/src/tests/import.rs',
+    'crates/cad/src/hpgl/tests.rs',
 ]
-VISIBLE_DIRS = ['crates/engine/src/cmd', 'crates/eps/src/import']
+VISIBLE_DIRS = ['crates/engine/src/cmd', 'crates/eps/src/import', 'crates/metafile/src/import', 'crates/cad/src/hpgl']
 # Upstream turned these folders' mod.rs into a file beside them.
 VISIBLE += ['crates/engine/src/cmd.rs', 'crates/eps/src/import.rs']
 # interp.rs answers PostScript's `product` with the upstream name.
