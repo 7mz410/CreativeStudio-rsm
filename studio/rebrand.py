@@ -80,8 +80,7 @@ SPECIFIC = {
     ],
     # No Creative Studio Discord yet: drop the upstream community button and the ArtCraft website link.
     'crates/ui-egui/src/chrome.rs': [
-        ('let (switcher, ws_w, learn, discord) = (fit.switcher, fit.switcher_w, fit.learn, fit.community);',
-         'let (switcher, ws_w, learn, discord) = (fit.switcher, fit.switcher_w, fit.learn, false); // Creative Studio: no community Discord button yet'),
+        ('fit.learn, fit.community);', 'fit.learn, false); // Creative Studio: no community Discord button yet'),
     ],
     'crates/ui-egui/src/community.rs': [
         ('''    link(app, ui, "globe", tl!("ArtCraft website"), "help.website", &s("website"), centered);

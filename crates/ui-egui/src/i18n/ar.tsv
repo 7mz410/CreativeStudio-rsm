@@ -3626,7 +3626,7 @@ axis	Both	كلاهما
 @msg	Sent to {_1}	أُرسل إلى {_1}
 @msg	{_1} files	ملفات {_1}
 @msg	The graphics were lost and have been restarted	فُقدت الرسوميات وأُعيد تشغيلها
-@msg	The graphics processor tried first couldn't show the window, so VectorCraft started again on {summary}	معالج الرسوميات الأول لم يستطع عرض النافذة، فأُعيد تشغيل رسم على {summary}
+@msg	The graphics processor tried first couldn't show the window, so rsm started again on {summary}	معالج الرسوميات الأول لم يستطع عرض النافذة، فأُعيد تشغيل رسم على {summary}
 @msg	Loading rsm…	جارٍ تحميل رسم…
 @msg	VectorCraft failed to start: {e}	فشل تشغيل رسم: {e}
 @msg	A browser with WebGPU or WebGL2 is required.	يلزم متصفح يدعم WebGPU أو WebGL2.
