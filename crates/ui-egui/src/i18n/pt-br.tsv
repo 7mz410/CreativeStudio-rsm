@@ -5545,7 +5545,6 @@ axis	Both	Ambos
 @msg	Copied the script report	Relatório do script copiado
 @msg	This shortcut file is in a form rsm can't read.	Este arquivo de atalhos está em um formato que o rsm não consegue ler.
 @msg	Copied the link info	Informações do link copiadas
-@msg	This shortcut file is in a form rsm can't read.	Este arquivo de atalhos está em um formato que o rsm não consegue ler.
 @msg	axis must be "vertical", "horizontal" or an angle in degrees, not `{v}`	axis deve ser "vertical", "horizontal" ou um ângulo em graus, não `{v}`
 @msg	give corners of the path: anchors where its sides meet at an angle	informe os cantos do caminho: pontos de ancoragem onde os lados se encontram em ângulo
 @msg	give horizontal or vertical	informe horizontal ou vertical
