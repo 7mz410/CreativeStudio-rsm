@@ -37,6 +37,7 @@ VISIBLE = [
     'crates/engine/src/tests/textimport.rs', 'crates/eps/src/import/ai/tests.rs',
     'crates/eps/src/import/tests_generators.rs', 'crates/metafile/src/tests/import.rs',
     'crates/cad/src/hpgl/tests.rs',
+    'crates/engine/src/cmd/fileio/tests_cdr.rs', 'crates/engine/src/cmd/fileio/tests_cmx.rs', 'crates/engine/src/tests/colormgmt.rs',
 ]
 VISIBLE_DIRS = ['crates/engine/src/cmd', 'crates/eps/src/import', 'crates/metafile/src/import', 'crates/cad/src/hpgl']
 # Upstream turned these folders' mod.rs into a file beside them.
