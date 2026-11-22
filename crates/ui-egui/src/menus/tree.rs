@@ -738,13 +738,14 @@ pub fn menu_tree_named(english_names: bool) -> Vec<(&'static str, Vec<Item>)> {
         (
             "Help",
             vec![
+                c("AI Agents…", "help.agents"),
+                c("Search Commands…", "help.commandPalette"),
+                Sep,
                 c("Upstream Community on Discord", "help.discord"),
                 c("Creative Studio Project", "help.website"),
                 c("Creative Studio Website", "help.appPage"),
                 c("rsm on GitHub", "help.github"),
                 Sep,
-                c("AI Agents…", "help.agents"),
-                c("Search Commands…", "help.commandPalette"),
                 todos("rsm Help…", "F1"),
                 c("Safe Mode…", "help.safeMode"),
                 c("Copy Troubleshooting Info", "help.copyTroubleshootingInfo"),

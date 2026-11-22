@@ -80,8 +80,8 @@ SPECIFIC = {
     ],
     # No Creative Studio Discord yet: drop the upstream community button and the ArtCraft website link.
     'crates/ui-egui/src/chrome.rs': [
-        ('let discord = learn && room >= ws_w + 8.0 + 2.0 * (gap + icon) + 10.0 + gap + crate::community::discord_width(ui, false);',
-         'let discord = false; // Creative Studio: no community Discord button yet'),
+        ('let (switcher, ws_w, learn, discord) = (fit.switcher, fit.switcher_w, fit.learn, fit.community);',
+         'let (switcher, ws_w, learn, discord) = (fit.switcher, fit.switcher_w, fit.learn, false); // Creative Studio: no community Discord button yet'),
     ],
     'crates/ui-egui/src/community.rs': [
         ('''    link(app, ui, "globe", tl!("ArtCraft website"), "help.website", &s("website"), centered);
@@ -127,8 +127,12 @@ SPECIFIC = {
          '    ("help.about", "About VectorCraft", "", "{}"),\n    ("help.agents", "AI Agents…", "", "{} opens the AI Agents window: allow agents to control the app, connect agent apps"),\n'),
         ('        "help.about" => {\n            app.ui.about = true;\n            Ok(Value::Null)\n        }\n',
          '        "help.about" => {\n            app.ui.about = true;\n            Ok(Value::Null)\n        }\n        "help.agents" => {\n            crate::agents::open();\n            Ok(Value::Null)\n        }\n'),
-        ('                Sep,\n                c("Search Commands…", "help.commandPalette"),',
-         '                Sep,\n                c("AI Agents…", "help.agents"),\n                c("Search Commands…", "help.commandPalette"),'),
+        ('                c("Search Commands…", "help.commandPalette"),\n                Sep,\n',
+         '                c("AI Agents…", "help.agents"),\n                c("Search Commands…", "help.commandPalette"),\n                Sep,\n'),
+    ],
+    'crates/ui-egui/src/menus/ui_commands.rs': [
+        (f'    ("help.about", "About {NAME}", "", "{{}}"),\n',
+         f'    ("help.about", "About {NAME}", "", "{{}}"),\n    ("help.agents", "AI Agents…", "", "{{}} opens the AI Agents window: allow agents to control the app, connect agent apps"),\n'),
     ],
     'crates/ui-egui/src/toolbar.rs': [
         ('egui::Panel::left("toolbar")', '(if egui::is_rtl() { egui::Panel::right("toolbar") } else { egui::Panel::left("toolbar") })'),
@@ -329,7 +333,7 @@ MOVED = [
     ('crates/ui-egui/src/widgets.rs', '    let bx = Rect::from_min_size', 'crates/ui-egui/src/widgets/toggles.rs'),
     ('crates/ui-egui/src/menus.rs', '    ("help.about"', 'crates/mcp/src/ui_catalog.rs'),
     ('crates/ui-egui/src/menus.rs', '        "help.about" =>', 'crates/ui-egui/src/menus/run.rs'),
-    ('crates/ui-egui/src/menus.rs', '                Sep,\n                c("Search Commands', 'crates/ui-egui/src/menus/tree.rs'),
+    ('crates/ui-egui/src/menus.rs', '                c("Search Commands', 'crates/ui-egui/src/menus/tree.rs'),
 ]
 SPECIFIC.setdefault('crates/ui-egui/src/lib.rs', []).extend(SPECIFIC.pop('crates/ui-egui/src/lib.rs#update'))
 for old, start, new in MOVED:
