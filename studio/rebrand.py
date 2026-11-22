@@ -128,7 +128,7 @@ SPECIFIC = {
         ('        "help.about" => {\n            app.ui.about = true;\n            Ok(Value::Null)\n        }\n',
          '        "help.about" => {\n            app.ui.about = true;\n            Ok(Value::Null)\n        }\n        "help.agents" => {\n            crate::agents::open();\n            Ok(Value::Null)\n        }\n'),
         ('                c("Search Commands…", "help.commandPalette"),\n                Sep,\n',
-         '                c("AI Agents…", "help.agents"),\n                c("Search Commands…", "help.commandPalette"),\n                Sep,\n'),
+         '                c("Search Commands…", "help.commandPalette"),\n                Sep,\n                c("AI Agents…", "help.agents"),\n'),
     ],
     'crates/ui-egui/src/menus/ui_commands.rs': [
         (f'    ("help.about", "About {NAME}", "", "{{}}"),\n',
@@ -319,6 +319,10 @@ for rel, a in (('crates/mcp/src/resources.rs', '"# VectorCraft command API refer
 SPECIFIC.setdefault('crates/ui-egui/src/tests/home.rs', []).append(('"ArtCraft website", ', ''))
 # The suggested name is `Untitled-1.rsm`, so the other-case test types `.RSM`.
 SPECIFIC.setdefault('crates/ui-egui/src/tests/saveext.rs', []).append(('"/art/Untitled-1.VECTORCRAFT"', '"/art/Untitled-1.RSM"'))
+# The app bar has no Discord button either (chrome.rs above).
+SPECIFIC.setdefault('crates/ui-egui/src/titlebar.rs', []).append((
+    '            assert_eq!(has("Discord"), width > 1000.0, "{width}: {texts:?}");\n',
+    '            assert!(!has("Discord"), "{width}: {texts:?}");\n'))
 # Creative Studio's Home has no Discord button, so its test skips that check.
 SPECIFIC['crates/ui-egui/src/tests/home.rs'].append((
     '    let (x, centre) = text_centre_x(&mut app, "Join our Discord").unwrap();\n'
@@ -387,6 +391,9 @@ def rebrand_catalog(path: Path, sources: set) -> bool:
             renamed = rename(cells[1])
             if renamed != cells[1] and renamed in sources:
                 line = '\t'.join([cells[0], renamed, *(rename(c) for c in cells[2:])])
+            # Upstream's "VectorCraft on getartcraft.com" translations name a site we don't link.
+            if line.split('\t')[1] == 'Creative Studio Website' and 'getartcraft.com' in line:
+                line = '\t'.join([cells[0], 'Creative Studio Website', 'Creative Studio'])
         rows.append(line)
     out = '\n'.join(rows)
     if out != src:

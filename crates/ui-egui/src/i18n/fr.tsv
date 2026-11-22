@@ -3163,8 +3163,6 @@ digits	Malayalam	Malayalam
 	Reverse Spine	Inverser la dorsale
 	Revert	Version précédente
 	Revert to the saved version of “{name}”?	Revenir à la version enregistrée de « {name} » ?
-	Opening it left out what rsm can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Son ouverture a laissé de côté ce que rsm ne sait pas encore lire ({what}) : le remplacer le perd définitivement. Enregistrez sous un autre nom pour le conserver.
-	The name in the save panel was “{typed}”; rsm added the file type's extension. Replacing the file overwrites its contents.	Le nom dans la fenêtre d’enregistrement était « {typed} », puis rsm a ajouté l’extension du type de fichier. Remplacer le fichier écrase son contenu.
 	Replace “{name}”, the file this document was opened from?	Remplacer « {name} », le fichier à partir duquel ce document a été ouvert ?
 	Opening it left out what rsm can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Son ouverture a laissé de côté ce que rsm ne sait pas encore lire ({what}) : le remplacer le perd définitivement. Enregistrez sous un autre nom pour le conserver.
 	“{name}” already exists. Replace it?	« {name} » existe déjà. Le remplacer ?
@@ -4220,7 +4218,7 @@ digits	Malayalam	Malayalam
 	Vector illustration — fast, open, scriptable.	Illustration vectorielle — rapide, ouverte, scriptable.
 	rsm didn't quit normally last time. These documents had unsaved changes:	rsm ne s’est pas fermé normalement la dernière fois. Ces documents comportaient des modifications non enregistrées :
 	rsm Help…	Aide de rsm…
-	Creative Studio Website	rsm sur getartcraft.com
+	Creative Studio Website	Creative Studio
 	rsm on GitHub	rsm sur GitHub
 	Vectors	Vecteurs
 	Version {version} — open-source vector illustration in pure Rust.	Version {version} — illustration vectorielle open source en pur Rust.
@@ -7813,7 +7811,6 @@ breakText	Glyphs	Glyphes
 	Disable and Continue	Désactiver et continuer
 	Start Normally	Démarrer normalement
 	Start in Safe Mode	Démarrer en mode sans échec
-	rsm is in Safe Mode: no plug-ins load or run until it starts normally.	rsm est en mode sans échec : aucun module externe n’est chargé ni exécuté avant un démarrage normal.
 	rsm is in Safe Mode: no plug-ins load or run until it starts normally.	rsm est en mode sans échec : aucun module externe n’est chargé ni exécuté avant un démarrage normal.
 	Disabled plug-ins	Modules externes désactivés
 	No plug-ins are disabled.	Aucun module externe n’est désactivé.
@@ -9736,7 +9733,7 @@ breakText	Glyphs	Glyphes
 	Diameter	Diamètre
 	AI Agents…	Agents IA…
 	AI Agents	Agents IA
-	Add this to the agent's MCP settings:	Ajoutez ceci aux réglages MCP de l’agent :
+	Add this to the agent's MCP settings:	Ajoutez ceci aux réglages MCP de l’agent :
 	Agents can connect now.	Les agents peuvent se connecter.
 	Agents need the desktop app.	Les agents nécessitent l’app de bureau.
 	Allow AI agents to control this app	Autoriser les agents IA à contrôler cette app

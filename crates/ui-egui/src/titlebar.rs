@@ -326,7 +326,7 @@ mod tests {
             // community button first, and the search field goes before the search icon.
             let texts: Vec<String> = texts(&out).into_iter().map(|(t, _)| t).collect();
             let has = |s: &str| texts.iter().any(|t| t == s);
-            assert_eq!(has("Discord"), width > 1000.0, "{width}: {texts:?}");
+            assert!(!has("Discord"), "{width}: {texts:?}");
             if width > 1000.0 {
                 assert!(has("Search commands"), "the search field shows at {width}: {texts:?}");
             }
