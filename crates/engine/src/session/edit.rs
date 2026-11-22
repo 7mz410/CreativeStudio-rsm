@@ -323,7 +323,7 @@ impl Session {
         }
         // While the Live Paint Bucket is active, paint previews change only the bucket's colors, so
         // each preview starts from the colors the interaction began with.
-        let bucket = self.tool_id() == cmd::LIVE_PAINT_BUCKET;
+        let bucket = self.bucket_paints();
         let (paint, restore_paint) = {
             let menu = self.menu.clone();
             let st = self.doc_mut()?;
@@ -433,11 +433,12 @@ impl Session {
             let m = cmd::matrix_param(&preview.1, "matrix");
             if let Some(m) = m {
                 // The options are the last preview's params with the values it noted, without the
-                // matrix and the ids.
+                // matrix, the ids and `drawBehind` (Transform Again puts its copies above).
                 let mut options = preview.1.clone();
                 if let Some(o) = options.as_object_mut() {
                     o.remove("matrix");
                     o.remove("ids");
+                    o.remove("drawBehind");
                 }
                 st.last_transform = Some(LastTransform::Matrix(m, options));
                 st.last_perspective = None;
@@ -485,7 +486,7 @@ impl Session {
         self.pending_paint = None;
         // While the Live Paint Bucket is active, a previewed color is the bucket's color, which the
         // cancel puts back as well.
-        let bucket = self.tool_id() == cmd::LIVE_PAINT_BUCKET;
+        let bucket = self.bucket_paints();
         if let Some(paint) = self
             .active()
             .and_then(|st| st.interaction.as_ref())
