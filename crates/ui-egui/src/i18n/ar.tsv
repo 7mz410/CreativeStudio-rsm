@@ -9310,7 +9310,6 @@ breakText	Glyphs	أحرف
 @msg	{kind} files have no transparency, and the file would have {what}: flatten it first (object.flattenTransparency)	ملفات {kind} لا تدعم الشفافية، والملف سيحتوي على {what}: قم بدمجها أولاً (object.flattenTransparency)
 @msg	{kind} images can't be opened (see document.formats)	تعذر فتح صور {kind} (راجع document.formats)
 @msg	{k} `{v}` is not one of the choices	{k} `{v}` ليس أحد الخيارات المتاحة
-@msg	{k} has control characters{_1}	يحتوي {k} على محارف تحكم{_1}
 @msg	{k} is too long (at most {MAX_TEXT} characters)	{k} طويل جداً (بحد أقصى {MAX_TEXT} محرفاً)
 @msg	{k} must be > 0	يجب أن يكون {k} > 0
 @msg	{k} must be a number (pt) or a length such as "210 mm"	يجب أن يكون {k} عدداً (نقطة) أو طولاً مثل "210 mm"
@@ -10190,3 +10189,759 @@ variable-list-end	{0}, {1}	{0}، {1}
 @msg	Other blanks not shown: {count}	فراغات أخرى غير معروضة: {count}
 @msg	A joint does not close by {gap} pt.	المفصل لا يُغلق بفارق {gap} pt.
 @msg	Two panels pass through each other.	لوحتان تخترقان بعضهما.
+	Add Selected Colors	إضافة الألوان المحددة
+	Three-Point Arc Tool	أداة القوس بثلاث نقاط
+	Three-Point Arc	قوس بثلاث نقاط
+	Arc too large	القوس كبير جداً
+	Third Point Sets Direction	النقطة الثالثة تحدد الاتجاه
+	Curvature Circle Tool	أداة دائرة الانحناء
+	Cusp	رأس حاد
+	Straight segment	مقطع مستقيم
+	Show Radii	إظهار أنصاف الأقطار
+	Show Diameter	إظهار القطر
+	Anchors at Standard Positions	نقاط الربط في المواضع القياسية
+	Third Point by Dragging	النقطة الثالثة بالسحب
+	Show Color Vision Preview	إظهار معاينة رؤية الألوان
+	Protanopia	البروتانوبيا
+	Deuteranopia	الديوترانوبيا
+	Tritanopia	التريتانوبيا
+	Achromatopsia	عمى الألوان الكامل
+	Show Out-of-Gamut Colors	إظهار الألوان خارج النطاق
+	Show Document Colors	إظهار ألوان المستند
+	Document Colors	ألوان المستند
+	Selection Colors	ألوان التحديد
+@plural	Used {n} time|Used {n} times	استُخدم {n} مرة|استُخدم {n} مرات
+	Show Harmony	إظهار التناغم
+	Harmony Rule	قاعدة التناغم
+	Harmony color	لون التناغم
+	Bar Actions	إجراءات الشريط
+	Reset Bar Actions	إعادة ضبط إجراءات الشريط
+	Create Object Mosaic	إنشاء فسيفساء كائن
+	Current Size:	الحجم الحالي:
+	New Size:	الحجم الجديد:
+	Tile Spacing:	تباعد البلاط:
+	Number of Tiles:	عدد البلاط:
+	Constrain Ratio:	تقييد النسبة:
+	Result:	النتيجة:
+	Resize Using Percentages	تغيير الحجم بالنسب المئوية
+	Delete Raster	حذف الصورة النقطية
+	Use Ratio	استخدام النسبة
+	Unshift All Colors	إلغاء إزاحة كل الألوان
+	Delete all action sets and their actions?	حذف كل مجموعات الإجراءات وإجراءاتها؟
+	Click to add an artboard on this side; Alt-click to duplicate this artboard with its art	انقر لإضافة لوحة رسم على هذا الجانب؛ وAlt+نقر لنسخ لوحة الرسم هذه مع عملها الفني
+	Click to add an artboard on this side	انقر لإضافة لوحة رسم على هذا الجانب
+	PSD Import Options	خيارات استيراد PSD
+	Place PSD	وضع ملف PSD
+	Convert Layers to Objects	تحويل الطبقات إلى كائنات
+	Import Hidden Layers	استيراد الطبقات المخفية
+	Flatten Layers to a Single Image	دمج الطبقات في صورة واحدة
+	Import Slices	استيراد الشرائح
+	HP-GL Options	خيارات HP-GL
+	HP-GL Options Dialog	نافذة خيارات HP-GL
+	Curve Tolerance:	تفاوت المنحنى:
+	Origin:	الأصل:
+	Pens:	الأقلام:
+	One Pen per Color	قلم واحد لكل لون
+	Pen Table	جدول الأقلام
+	Draw the Nearest Path Next	ارسم أقرب مسار بعد ذلك
+	Draw Inner Paths First	ارسم المسارات الداخلية أولاً
+	Map Art…	ربط العمل بسطح…
+	Map Art	ربط العمل بسطح
+	First Surface	السطح الأول
+	Previous Surface	السطح السابق
+	Next Surface	السطح التالي
+	Last Surface	السطح الأخير
+	Scale to Fit	تحجيم للملاءمة
+	Shade Artwork	تظليل العمل
+	Invisible Geometry	الهندسة غير المرئية
+	Find and Replace	بحث واستبدال
+	Find:	بحث عن:
+	Replace With:	استبدال بـ:
+	Replace & Find	استبدال وبحث
+	Replace All	استبدال الكل
+	Match Case	مطابقة حالة الأحرف
+	Find Whole Word	بحث عن الكلمة كاملة
+	Search Backwards	البحث للخلف
+	Check Hidden Layers	فحص الطبقات المخفية
+	Check Locked Layers	فحص الطبقات المقفلة
+@msg	No matches found	لم يُعثر على نتائج
+@msg	Matches replaced: {n}	النتائج المستبدلة: {n}
+@msg	no match of `find` at bytes {_1}..{_2} of object {_3}	لا تطابق لـ `find` عند البايتات {_1}..{_2} من الكائن {_3}
+	Retype	إعادة الكتابة
+	Find Matching Fonts	البحث عن الخطوط المطابقة
+	Find more font matches	البحث عن مطابقات خطوط أخرى
+	Type your text to preview	اكتب نصك للمعاينة
+	Select outlined text, then Find Matching Fonts.	حدّد النص المحوّل إلى مسارات، ثم ابحث عن الخطوط المطابقة.
+	No font matches the selected shapes.	لا يطابق أي خط الأشكال المحددة.
+	Shapes past the first 2,048, or more than 16 groups deep, were not compared.	لم تُقارَن الأشكال بعد أول 2,048 شكلاً، أو التي تتجاوز 16 مجموعة عمقاً.
+	Reset Retype Panel	إعادة ضبط لوحة إعادة الكتابة
+	List Matching Fonts	عرض قائمة الخطوط المطابقة
+	Retype Preview	معاينة إعادة الكتابة
+@msg	`count` must be a whole number from 1 to 96	يجب أن يكون `count` عدداً صحيحاً من 1 إلى 96
+@msg	`size` must be small, medium or large	يجب أن يكون `size` صغيراً أو متوسطاً أو كبيراً
+@msg	`text` must be a string of at most 100 characters	يجب أن يكون `text` نصاً من 100 حرف كحد أقصى
+@msg	Retype: select outlined text (paths or compound paths)	إعادة الكتابة: حدّد نصاً محوّلاً إلى مسارات (مسارات أو مسارات مركّبة)
+	Edit Flare	تحرير الوهج
+	Tool:	الأداة:
+	Symbol Set Density	كثافة مجموعة الرموز
+	Symbol Sprayer Options	خيارات أداة رش الرموز
+	Scrunch:	الضغط:
+	Spin:	الدوران:
+	Screen:	الشاشة:
+	Stain:	البقعة:
+	Symbol Sizer Options	خيارات أداة تغيير حجم الرموز
+	Proportional Resizing	تغيير الحجم بتناسب
+	Resizing Affects Density	تغيير الحجم يؤثر في الكثافة
+	Show Brush Size and Intensity	إظهار حجم الفرشاة وشدتها
+	Set As Base Color	تعيين كلون أساسي
+	Select Shade	اختيار درجة اللون
+	Add New Color	إضافة لون جديد
+	Set Current Color As Base Color	تعيين اللون الحالي كلون أساسي
+	Hide Shape Widgets	إخفاء أدوات الأشكال
+	Show Shape Widgets	إظهار أدوات الأشكال
+	Tracing Presets…	إعدادات التتبع المسبقة…
+	Import Image Trace Presets	استيراد إعدادات تتبع الصور
+	Export Image Trace Presets	تصدير إعدادات تتبع الصور
+	Replace the saved presets that have these names?	استبدال الإعدادات المحفوظة التي تحمل هذه الأسماء؟
+	OKLCH Sliders	منزلقات OKLCH
+	HSL Sliders	منزلقات HSL
+	Chroma	الكروما
+	The largest chroma sRGB holds at this lightness and hue	أكبر كروما يتسع لها sRGB عند هذه الإضاءة والدرجة
+	OKLCH needs sRGB as the working RGB space	يحتاج OKLCH إلى sRGB كمساحة RGB للعمل
+	Fill Area	منطقة التعبئة
+	Fill Area Tool	أداة تعبئة المنطقة
+	Kinsoku Shori Settings…	إعدادات كينسوكو شوري…
+	Kinsoku Shori Settings	إعدادات كينسوكو شوري
+	Kinsoku Sets	مجموعات كينسوكو
+	Kinsoku Set Base	أساس مجموعة كينسوكو
+	Based on:	مبنية على:
+	Cannot Start Line	لا يبدأ بها السطر
+	Cannot End Line	لا ينتهي بها السطر
+	Hanging Punctuation	علامات الترقيم المعلّقة
+	Inseparable Characters	الأحرف غير القابلة للفصل
+	Attributes Panel Options	خيارات لوحة السمات
+	Number of Recent URLs:	عدد الروابط الأخيرة:
+@msg	`count` must be a whole number from 1 to 30	يجب أن يكون `count` عدداً صحيحاً من 1 إلى 30
+	Stylus Wheel	عجلة القلم
+	unknown type	نوع غير معروف
+	{type}; {uses}	{type}؛ {uses}
+@plural	{n} use|{n} uses	{n} استخدام|{n} استخدامات
+	The PDF preset keeps the flattener preset but not the Custom… settings.	يحتفظ إعداد PDF بإعداد المسطّح، لكن ليس إعدادات «مخصّص…».
+	PDF 1.3 files clip rasterized areas to their regions, and Overprint sets whether overprints are kept.	ملفات PDF 1.3 تقص المناطق النقطية إلى مناطقها، و«الطباعة فوق» يحدد ما إذا كانت التراكبات تُحفظ.
+	Quick Pen Tool	أداة القلم السريع
+	Quick Pen	القلم السريع
+	Quick Pen Toolbar	شريط أدوات القلم السريع
+	Continuous Arc	قوس متصل
+	Sharp Corner Arc	قوس بزاوية حادة
+	Flip Arc	قلب القوس
+	Hide Toolbar	إخفاء شريط الأدوات
+	Pin Toolbar Position	تثبيت موضع شريط الأدوات
+	Reset Toolbar Position	إعادة ضبط موضع شريط الأدوات
+	Clear Actions	مسح الإجراءات
+	Preserve RGB Numbers	الحفاظ على أرقام RGB
+	Device to Simulate:	الجهاز المراد محاكاته:
+	Simulate Paper Color	محاكاة لون الورق
+	Simulate Black Ink	محاكاة حبر الأسود
+	Load…	تحميل…
+	Bevels	الحواف المشطوفة
+	Edit Bevels	تحرير الحواف المشطوفة
+	Edit Bevels…	تحرير الحواف المشطوفة…
+	{name} (document)	{name} (مستند)
+	Reload Bevels	إعادة تحميل الحواف المشطوفة
+	Undo Changes	التراجع عن التغييرات
+	Redo Changes	إعادة التغييرات
+@msg	Recolor Artwork is not open	أداة إعادة تلوين العمل غير مفتوحة
+	Holding a key runs the tool or command in its Hold column in Keyboard Shortcuts; a quick press runs its usual shortcut.	إبقاء المفتاح مضغوطاً يشغّل الأداة أو الأمر الموجود في عمود «الضغط المطوّل» في اختصارات لوحة المفاتيح؛ والضغطة السريعة تشغّل اختصاره المعتاد.
+	How long, in seconds, a key must be held before its hold shortcut runs instead of its usual shortcut.	المدة بالثواني التي يجب أن يُضغط فيها المفتاح قبل أن يشغّل اختصار الضغط المطوّل بدلاً من اختصاره المعتاد.
+	Drawing a rectangle, ellipse, polygon, star or line opens the Transform panel if it is closed.	عند رسم مستطيل أو بيضاوي أو مضلع أو نجمة أو خط، تُفتح لوحة التحويل إن كانت مغلقة.
+	Edit type set in fonts that aren't available?	تحرير النص المكتوب بخطوط غير متوفرة؟
+	Shows each slice's number in a box at its top left on the canvas; off, the slice outlines still show.	يعرض رقم كل شريحة في مربع أعلى يسار مساحة العمل؛ عند الإيقاف تبقى حدود الشرائح ظاهرة.
+	The color of user and object slice outlines and their number boxes; auto slices use a dimmer shade of it.	لون حدود الشرائح اليدوية وشرائح الكائنات ومربعات أرقامها؛ الشرائح التلقائية تستخدم درجة أخف منه.
+	In paragraphs with Hyphenate on, a listed word is hyphenated only at the hyphens typed in it, or never when it has none, whatever its language or case.	في الفقرات التي فيها التقطيع مفعّل، تُقطَّع الكلمة المدرجة عند الشرطات المكتوبة فيها فقط، أو لا تُقطَّع أبداً إن لم تكن فيها شرطات، أياً كانت لغتها أو حالة أحرفها.
+	On the desktop, this folder's .wasm plug-ins load at startup and when OK sets a new folder, except in Safe Mode; one that asks for permissions loads only after you grant them. The web version loads none.	على سطح المكتب، تُحمَّل إضافات .wasm في هذا المجلد عند بدء التشغيل وعند الضغط على «موافق» لتعيين مجلد جديد، عدا وضع الأمان؛ والإضافة التي تطلب أذونات لا تُحمَّل إلا بعد منحها. النسخة للويب لا تحمّل أيّاً منها.
+	Large gives each filter or command plug-in run at least 250 million instructions, with the same time limit; Normal keeps the plug-in's own budget. Live effects, exporters and importers keep theirs.	«كبير» يمنح كل تشغيل لإضافة مرشح أو أمر ما لا يقل عن 250 مليون تعليمة، مع الحد الزمني نفسه؛ «عادي» يُبقي ميزانية الإضافة الخاصة. التأثيرات الحية والمصدّرات والمستوردات تحتفظ بميزانياتها.
+	New type takes this language while Document Setup's language is English: USA; type already in a document keeps its own language.	النص الجديد يأخذ هذه اللغة بينما لغة إعداد المستند هي الإنجليزية: الولايات المتحدة؛ النص الموجود في المستند يحتفظ بلغته.
+	New type takes this language while Document Setup's language is English: USA and [Normal Character Style] sets none; type already in a document keeps its own language.	النص الجديد يأخذ هذه اللغة بينما لغة إعداد المستند هي الإنجليزية: الولايات المتحدة، و[نمط الحروف العادي] لا يحدد لغة؛ النص الموجود في المستند يحتفظ بلغته.
+	In paragraphs with Hyphenate on, a listed word breaks only at the hyphens typed in it, or nowhere when it has none, whatever its language or case.	في الفقرات التي فيها التقطيع مفعّل، تنكسر الكلمة المدرجة عند الشرطات المكتوبة فيها فقط، أو لا تنكسر أبداً إن لم تكن فيها شرطات، أياً كانت لغتها أو حالة أحرفها.
+	On the desktop, the .wasm plug-ins in this folder load at startup and when you click OK with a new folder here, except in Safe Mode; the web version does not load them.	على سطح المكتب، تُحمَّل إضافات .wasm في هذا المجلد عند بدء التشغيل وعند النقر على «موافق» مع مجلد جديد هنا، عدا وضع الأمان؛ النسخة للويب لا تحمّلها.
+	Normal keeps each plug-in's own limits; with Large, a plug-in filter or command may run at least 250 million instructions besides those for its input. The time limit stays the same.	«عادي» يُبقي حدود كل إضافة كما هي؛ ومع «كبير»، قد يعمل مرشح الإضافة أو أمرها بما لا يقل عن 250 مليون تعليمة إضافة إلى ما يلزم لمدخلاتها. الحد الزمني يبقى كما هو.
+	How many instructions each run of a plug-in object filter may use; Large allows more than Normal with the same 60-second limit. Heavy filters keep their own budget.	عدد التعليمات التي يمكن أن يستخدمها كل تشغيل لمرشح كائن إضافة؛ «كبير» يسمح بأكثر من «عادي» مع الحد نفسه البالغ 60 ثانية. المرشحات الثقيلة تحتفظ بميزانيتها.
+	The first scratch disk choice: Startup, None or a folder path; rsm stores it but does not use scratch disks yet.	الخيار الأول لقرص العمل المؤقت: البدء أو لا شيء أو مسار مجلد؛ يحفظه رسم لكنه لا يستخدم أقراص العمل المؤقتة بعد.
+	The second scratch disk choice: Startup, None or a folder path; rsm stores it but does not use scratch disks yet.	الخيار الثاني لقرص العمل المؤقت: البدء أو لا شيء أو مسار مجلد؛ يحفظه رسم لكنه لا يستخدم أقراص العمل المؤقتة بعد.
+	How light or dark the interface is.	مدى فتح الواجهة أو قتامتها.
+	The set of colors the interface is drawn in.	مجموعة الألوان التي تُرسم بها الواجهة.
+	The color of controls that are on, chosen or focused; the menu is dimmed while the Color Scheme has an accent of its own.	لون العناصر المفعّلة أو المختارة أو ذات التركيز؛ تُخفَّض قتامة القائمة عندما يكون لمخطط الألوان لون تمييز خاص به.
+	The color of the canvas around the artboards; Match User Interface Brightness takes it from Brightness. Outline view always shows it white.	لون مساحة العمل المحيطة بلوحات الرسم؛ «مطابقة سطوع الواجهة» يأخذه من السطوع. عرض المخطط يُظهره أبيض دائماً.
+	A panel opened from its icon closes when you press Esc or click outside it; off, it stays open until you click an icon.	تُغلق اللوحة المفتوحة من أيقونتها عند الضغط على Esc أو النقر خارجها؛ عند الإيقاف تبقى مفتوحة حتى تنقر أيقونة.
+	Shows each tool group's name above its tools in the toolbar; off, the groups follow one another with nothing between them.	يعرض اسم كل مجموعة أدوات فوق أدواتها في الشريط؛ عند الإيقاف تتتابع المجموعات دون فاصل بينها.
+	From now on, documents you open or create open as tabs; off, each opens in a floating window. Documents already open stay where they are.	من الآن، تُفتح المستندات التي تفتحها أو تنشئها كعلامات تبويب؛ عند الإيقاف يُفتح كل منها في نافذة عائمة. المستندات المفتوحة تبقى حيث هي.
+	Makes the document tabs taller and their names larger.	يجعل علامات تبويب المستندات أطول وأسماءها أكبر.
+	From the next start, the system draws the window's title bar where rsm would otherwise draw its own.	من بدء التشغيل القادم، يرسم النظام شريط عنوان النافذة حيث كان رسم سيرسم شريطه الخاص.
+	From the next start, rsm draws the window's title bar even where the desktop would draw it, unless System Title Bar is on.	من بدء التشغيل القادم، يرسم رسم شريط عنوان النافذة حتى حيث كان سطح المكتب سيرسمه، ما لم يكن «شريط عنوان النظام» مفعّلاً.
+	From the next start, the system draws the window's title bar where rsm would otherwise draw its own; on Linux and the BSDs, the VECTORCRAFT_TITLEBAR variable takes precedence.	من بدء التشغيل القادم، يرسم النظام شريط عنوان النافذة حيث كان رسم سيرسم شريطه؛ على Linux وBSD يتقدم متغير VECTORCRAFT_TITLEBAR.
+	From the next start, rsm draws the window's title bar even where the desktop would draw it, unless System Title Bar is on or the VECTORCRAFT_TITLEBAR variable chooses it.	من بدء التشغيل القادم، يرسم رسم شريط عنوان النافذة حتى حيث كان سطح المكتب سيرسمه، ما لم يكن «شريط عنوان النظام» مفعّلاً أو يختاره متغير VECTORCRAFT_TITLEBAR.
+	Makes the interface larger or smaller; art on the canvas keeps its size at the same zoom.	يكبّر الواجهة أو يصغّرها؛ العمل على مساحة الرسم يحتفظ بحجمه عند نفس التكبير.
+	The tool pointers rsm draws grow and shrink with UI Scaling; off, they keep their size.	مؤشرات الأدوات التي يرسمها رسم تكبر وتصغر مع «تحجيم الواجهة»؛ عند الإيقاف تحتفظ بحجمها.
+	The language of the interface; Auto uses the system's language. The dialog switches language as soon as you choose one.	لغة الواجهة؛ «تلقائي» يستخدم لغة النظام. تتبدل اللغة في النافذة فور اختيارك لها.
+	Animated Zoom works only while this is on; off, Animated Zoom is dimmed and zooming does not animate.	«التكبير المتحرك» يعمل فقط عند تفعيله؛ عند الإيقاف يصبح معطلاً ولا يتحرك التكبير.
+	The wheel's zoom glides in, and the Zoom tool zooms as you drag sideways or hold it down; off, the Zoom tool zooms to the area you drag across.	يتحرك تكبير العجلة بانسياب، وتكبّر أداة التكبير عند السحب جانبياً أو الإبقاء عليها مضغوطة؛ عند الإيقاف تكبّر أداة التكبير المنطقة التي تسحب عبرها.
+	From the next start, the desktop version shows the canvas through this kind of graphics processor; the artwork is drawn on the CPU either way. Automatic prefers the integrated one on Windows and macOS. The web version does not use it.	من بدء التشغيل القادم، تعرض نسخة سطح المكتب مساحة العمل عبر هذا النوع من معالجات الرسوميات؛ ويُرسم العمل على المعالج في كل الأحوال. «تلقائي» يفضّل المدمج على Windows وmacOS. النسخة للويب لا تستخدمه.
+	From the next start, the window shows each frame without waiting for the display's refresh where the graphics driver allows, at most 240 frames a second.	من بدء التشغيل القادم، تعرض النافذة كل إطار دون انتظار تحديث الشاشة حيث يسمح برنامج تشغيل الرسوميات، بحد أقصى 240 إطاراً في الثانية.
+	From the next start, the desktop version draws with this kind of graphics processor; Automatic prefers the one that drives the display. The web version does not use it.	من بدء التشغيل القادم، ترسم نسخة سطح المكتب بهذا النوع من معالجات الرسوميات؛ «تلقائي» يفضّل المعالج الذي يقود الشاشة. النسخة للويب لا تستخدمه.
+	From the next start, the window shows frames without waiting for the display to refresh, at most 240 a second; off, the display paces them. A present mode set at launch overrides it.	من بدء التشغيل القادم، تعرض النافذة الإطارات دون انتظار تحديث الشاشة، بحد أقصى 240 في الثانية؛ عند الإيقاف تتحكم الشاشة في وتيرتها. وضع العرض المحدد عند الإطلاق يتجاوزه.
+	The most undo steps each document keeps; lowering it drops the oldest steps when you click OK. Steps can also go sooner when they use too much memory.	أكبر عدد من خطوات التراجع يحتفظ به كل مستند؛ خفضه يسقط أقدم الخطوات عند النقر على «موافق». وقد تُحذف الخطوات مبكراً إن استهلكت ذاكرة كبيرة.
+	Shows the artwork changing while you drag; off, outlines follow the drag and the artwork changes when you release. A ruler guide always moves as you drag.	يُظهر تغيّر العمل أثناء السحب؛ عند الإيقاف تتبع الحدود السحب ويتغير العمل عند الإفلات. دليل المسطرة يتحرك دائماً أثناء السحب.
+	How many worker threads draw the artwork; -1 uses one fewer than the cores rsm may use, at most 8, and 0 uses none. The web version always uses none.	عدد خيوط العمل التي ترسم العمل؛ -1 يستخدم نواةً أقل من الأنوية التي يُسمح لرسم باستخدامها، بحد أقصى 8، و0 لا يستخدم أيّاً. النسخة للويب لا تستخدم أيّاً منها أبداً.
+	From the next start on a Wayland desktop, X11 (XWayland) opens the window through XWayland; the other choices do so only when a pen is attached.	من بدء التشغيل القادم على سطح مكتب Wayland، يفتح X11 (XWayland) النافذة عبر XWayland؛ والخيارات الأخرى لا تفعل ذلك إلا عند توصيل قلم.
+	From the next start, the desktop version shows frames without waiting for the display's refresh, at most 240 a second; off, the display paces them.	من بدء التشغيل القادم، تعرض نسخة سطح المكتب الإطارات دون انتظار تحديث الشاشة، بحد أقصى 240 في الثانية؛ عند الإيقاف تتحكم الشاشة في وتيرتها.
+	The larger budget raises each object filter run's base instructions fivefold and keeps the same allowance per input byte; heavy filters, live effects, exporters and importers keep their own limits.	الميزانية الأكبر ترفع التعليمات الأساسية لكل تشغيل لمرشح كائن خمسة أضعاف وتُبقي المخصص نفسه لكل بايت إدخال؛ المرشحات الثقيلة والتأثيرات الحية والمصدّرات والمستوردات تحتفظ بحدودها.
+	Converts the artwork and artboards on the canvas to the display's color profile where the system does not already do so; off, the canvas is drawn in sRGB.	يحوّل العمل ولوحات الرسم على مساحة العمل إلى ملف ألوان الشاشة حيث لا يفعل النظام ذلك أصلاً؛ عند الإيقاف تُرسم مساحة العمل بـ sRGB.
+	On the desktop, a save to a file is written in the background while you keep editing; off, you wait until it is written.	على سطح المكتب، يُكتب الحفظ إلى ملف في الخلفية أثناء متابعتك التحرير؛ عند الإيقاف تنتظر حتى ينتهي الكتابة.
+	On the desktop, exports to files and packages are written in the background while you keep editing, except 3D exports; off, you wait for them.	على سطح المكتب، تُكتب الصادرات إلى الملفات والحزم في الخلفية أثناء متابعتك التحرير، عدا صادرات ثلاثية الأبعاد؛ عند الإيقاف تنتظرها.
+	Every few minutes, keeps a recovery copy of each document with unsaved changes made since its last copy; off, no timed copies are made.	كل بضع دقائق، يحتفظ بنسخة استعادة لكل مستند فيه تغييرات غير محفوظة أُجريت منذ نسخته الأخيرة؛ عند الإيقاف لا تُنشأ نسخ دورية.
+	How many minutes pass between recovery copies while Automatically Save Recovery Data is on.	عدد الدقائق بين نسخ الاستعادة عندما يكون «حفظ بيانات الاستعادة تلقائياً» مفعّلاً.
+	On the desktop, the folder recovery copies are kept in; leave it blank for rsm's own folder. The web version keeps them in the browser.	على سطح المكتب، المجلد الذي تُحفظ فيه نسخ الاستعادة؛ اتركه فارغاً لمجلد رسم الخاص. النسخة للويب تحفظها في المتصفح.
+	No timed recovery copies are made of documents with more than 20,000 objects.	لا تُنشأ نسخ استعادة دورية للمستندات التي تحتوي على أكثر من 20,000 كائن.
+	Open Recent Files and the Home screen list at most this many recent files; 0 lists none, and rsm still remembers up to 30.	تعرض «الملفات الأخيرة» وشاشة البداية هذا العدد من الملفات الأخيرة كحد أقصى؛ 0 لا يعرض أيّاً، ويظل رسم يتذكر حتى 30.
+	When a document opens, a linked EPS image that shows its saved preview keeps it instead of reading the EPS file again; changed files still follow Update Links.	عند فتح المستند، تحتفظ صورة EPS المرتبطة التي تعرض معاينتها المحفوظة بها بدلاً من قراءة ملف EPS من جديد؛ الملفات المتغيرة تظل تتبع «تحديث الروابط».
+	In Pixel Preview, images are drawn smoothed; off, their pixels show with hard edges. Outside Pixel Preview, images are always smoothed.	في «معاينة البكسل» تُرسم الصور ناعمة؛ عند الإيقاف تظهر بكسلاتها بحواف حادة. خارج «معاينة البكسل» تكون الصور ناعمة دائماً.
+	PDF Text	نص PDF
+	The text of a PDF you open or embed comes in as editable type, or as outlines that look the same on a computer without its fonts.	يدخل نص ملف PDF الذي تفتحه أو تضمّنه كنص قابل للتحرير، أو كمخططات تبدو متطابقة على حاسوب بدون خطوطه.
+	Linked pages show the file's own text.	الصفحات المرتبطة تعرض النص الخاص بالملف.
+	When a linked file changes, Automatically reads it again, Ask When Modified asks you first, and Manually leaves it and shows a note in the status bar.	عند تغيّر ملف مرتبط، «تلقائياً» يعيد قراءته، و«السؤال عند التعديل» يسألك أولاً، و«يدوياً» يتركه ويعرض ملاحظة في شريط الحالة.
+	On the desktop, the folder New from Template… and Save as Template… start in; leave it blank for VectorCraft Templates in your documents folder.	على سطح المكتب، يبدأ المجلد الذي تفتح فيه «جديد من قالب…» و«حفظ كقالب…»؛ اتركه فارغاً لقوالب VectorCraft في مجلد مستنداتك.
+	Edit Original opens a linked file in the system's default app for its type; off, a linked raster image opens in PhotoCraft where it is installed.	«تحرير الأصل» يفتح الملف المرتبط بالتطبيق الافتراضي للنظام لنوعه؛ عند الإيقاف تُفتح الصورة النقطية المرتبطة في PhotoCraft حيث يكون مثبتاً.
+	A file saved by an older rsm version opens with [Converted] after its name, and Save asks where to save it; off, Save replaces the file.	الملف المحفوظ بنسخة أقدم من رسم يُفتح مع [محوّل] بعد اسمه، و«حفظ» يسأل أين تحفظه؛ عند الإيقاف يستبدل «حفظ» الملف.
+	rsm files and templates are saved compressed, so they are smaller, unless a save says otherwise; saves for versions that cannot open compressed files stay uncompressed.	تُحفظ ملفات رسم والقوالب مضغوطة فتكون أصغر، ما لم يذكر الحفظ خلاف ذلك؛ الحفظ للنسخ التي لا تفتح الملفات المضغوطة يبقى غير مضغوط.
+	Copy and Cut also give other apps SVG code of the art; on the desktop, the code is not copied as text when the art embeds more than 1 MiB of images.	«نسخ» و«قص» يمنحان تطبيقات أخرى أيضاً كود SVG للعمل؛ على سطح المكتب لا يُنسخ الكود كنص عندما يضمّن العمل أكثر من 1 MiB من الصور.
+	On Windows, Copy and Cut also give other apps a PDF of the art; the other platforms do not copy a PDF yet.	على Windows، «نسخ» و«قص» يمنحان تطبيقات أخرى أيضاً ملف PDF للعمل؛ المنصات الأخرى لا تنسخ PDF بعد.
+	rsm stores this choice, but Copy and Cut do not use a legacy vector clipboard format yet.	يحفظ رسم هذا الخيار، لكن «نسخ» و«قص» لا يستخدمان صيغة الحافظة المتجهة القديمة بعد.
+	Preserve Paths or Preserve Appearance and Overprints for the legacy vector clipboard; rsm stores the choice but does not use it yet.	«الحفاظ على المسارات» أو «الحفاظ على المظهر والتراكبات» للحافظة المتجهة القديمة؛ يحفظ رسم الخيار لكنه لا يستخدمه بعد.
+	Keep Formatting keeps the styles of text copied from rsm type when it is pasted into type; Keep Plain Text gives it the style where it lands.	«الحفاظ على التنسيق» يُبقي أنماط النص المنسوخ من نص رسم عند لصقه في النص؛ «الحفاظ على النص العادي» يعطيه نمط المكان الذي يُلصق فيه.
+	Display All Blacks as Rich Black shows pure CMYK black (black ink alone at 100%) as RGB black on the canvas; Display All Blacks Accurately converts it through the CMYK working space.	«عرض كل الأسود كأسود غني» يُظهر أسود CMYK النقي (حبر أسود وحده بنسبة 100%) كأسود RGB على مساحة العمل؛ «عرض كل الأسود بدقة» يحوّله عبر مساحة عمل CMYK.
+	Output All Blacks as Rich Black draws pure CMYK black as RGB black in RGB and grayscale raster exports and Print as Bitmap; it does not change vector exports, CMYK JPEG, TIFF and PSD, or other printing.	«إخراج كل الأسود كأسود غني» يرسم أسود CMYK النقي كأسود RGB في صادرات RGB والتدرج الرمادي النقطية و«طباعة كصورة نقطية»؛ ولا يغيّر الصادرات المتجهة وJPEG وTIFF وPSD بنظام CMYK، أو الطباعة الأخرى.
+	On a touch screen, switches to the Touch workspace; turning this off, or losing the touch screen, goes back to the workspace it switched from.	على شاشة اللمس، يتحوّل إلى مساحة عمل اللمس؛ عند الإيقاف، أو فقدان شاشة اللمس، يعود إلى مساحة العمل التي تحوّل منها.
+	A two-finger tap on the canvas undoes, or switches between selection and drawing tools in the Touch workspace, and a three-finger tap redoes; neither works in Presentation Mode.	النقر بإصبعين على مساحة العمل يتراجع، أو يتبدل بين أدوات التحديد والرسم في مساحة عمل اللمس، والنقر بثلاثة أصابع يعيد؛ ولا يعمل أيّ منهما في وضع العرض التقديمي.
+	In paragraphs with Hyphenate on, a listed word breaks only at the hyphens typed in it, or nowhere when it has none, whatever its case; Korean words take no hyphen, and Indian-language words do not break inside a character cluster.	في الفقرات التي فيها التقطيع مفعّل، تنكسر الكلمة المدرجة عند الشرطات المكتوبة فيها فقط، أو لا تنكسر أبداً إن لم تكن فيها شرطات، أياً كانت حالة أحرفها؛ الكلمات الكورية لا تأخذ شرطة، والكلمات بالهندية لا تنكسر داخل عنقود الأحرف.
+	Save Summary…	حفظ الملخص…
+	No menu item	لا يوجد عنصر قائمة
+	Toolbar	شريط الأدوات
+	{toolbar}, in the {tool} group	{toolbar}، في مجموعة {tool}
+	In the menu bar: {path}	في شريط القوائم: {path}
+	In the {group} group: press and hold to open it	في مجموعة {group}: اضغط مطولاً لفتحها
+	{home}, not shown now	{home}، غير معروض الآن
+	Type to search commands, tools, panels and effects	اكتب للبحث في الأوامر والأدوات واللوحات والتأثيرات
+	Clear Recent Commands	مسح الأوامر الأخيرة
+	Show in Browser	إظهار في المتصفح
+	Show on Shape Creation	إظهار عند إنشاء الشكل
+	Show Tool Cards	إظهار بطاقات الأدوات
+	Split View	عرض مقسّم
+	Divider	الفاصل
+	Color Group Options	خيارات مجموعة الألوان
+	Color Group Options…	خيارات مجموعة الألوان…
+@msg	`Face` and `Edge` name the faces and edges of a Live Paint group: give the path another name	يسمّي `Face` و`Edge` وجوه وحواف مجموعة Live Paint: أعطِ المسار اسماً آخر
+@msg	Fill Area: no enclosed area under the pointer	منطقة التعبئة: لا توجد منطقة مغلقة تحت المؤشر
+@msg	`sliders` must be none, oklch or hsl	يجب أن تكون `sliders` إما none أو oklch أو hsl
+@msg	OKLCH needs sRGB as the working RGB space	يحتاج OKLCH إلى sRGB كمساحة RGB للعمل
+@msg	a swatch or color group named `{name}` already exists	عينة أو مجموعة ألوان باسم `{name}` موجودة بالفعل
+@msg	colorTable.shifted: `{k}` names a color another key names	colorTable.shifted: `{k}` يسمّي لوناً يسمّيه مفتاح آخر
+@msg	the path is straight there, so no circle matches its curvature	المسار مستقيم هناك، لذا لا توجد دائرة تطابق انحناءه
+@msg	the path has a cusp there, so it has no single curvature	المسار له رأس حاد هناك، لذا ليس له انحناء واحد
+@msg	the path has a corner there, so it has no single curvature	المسار له زاوية هناك، لذا ليس له انحناء واحد
+@msg	a guide has no curvature circle	الدليل ليس له دائرة انحناء
+@msg	the circle that matches the path there would reach past the canvas	الدائرة التي تطابق المسار هناك ستتجاوز القماش
+@msg	`at` must be "start" or "end"	يجب أن تكون `at` إما "start" وإما "end"
+@msg	give exactly one of `through` and `toward`	أعطِ واحدًا فقط من `through` و`toward`
+@msg	no arc fits these points: two are the same or all three lie on one line	لا يتّسع قوس لهذه النقاط: اثنتان منها متطابقتان أو الثلاث على خط مستقيم واحد
+@msg	give `at` only with `toward`	أعطِ `at` مع `toward` فقط
+@msg	Align to Key Object isn't available with the Artboard tool	المحاذاة إلى الكائن المرجعي غير متاحة مع أداة لوحة الرسم
+@msg	art painted with `{name}` can't be its tile	لا يمكن للعمل المرسوم بـ`{name}` أن يكون بلاطته
+@msg	`link` and `independent` cannot both be true	لا يمكن أن تكون `link` و`independent` كلتاهما true
+@msg	`link` places a handle: give `handle`	`link` يضع مقبضًا: أعطِ `handle`
+@msg	`pieces` must be a list of at most 10000 pieces	يجب أن تكون `pieces` قائمة من 10000 قطعة على الأكثر
+@msg	give either `start` for a new path or `id`, not both	أعطِ إما `start` لمسار جديد وإما `id`، لا الاثنين معًا
+@msg	`subpath` and `keep` need `id`	يحتاج `subpath` و`keep` إلى `id`
+@msg	select a flare	اختر التوهّج
+@msg	object {_1} is an image changed by Perspective Distort or Free Distort, which this command does not work on	الكائن {_1} صورة عُدّلت بالتشويه المنظوري أو التشويه الحر، والأمر لا يعمل عليها
+@msg	image {_1} cannot be distorted this way: its corners would not make a convex shape	لا يمكن تشويه الصورة {_1} بهذه الطريقة: زواياها لن تكوّن شكلًا محدّبًا
+@msg	image {_1} cannot be distorted this way: its corners would cross the warp's horizon	لا يمكن تشويه الصورة {_1} بهذه الطريقة: زواياها ستعبر أفق الالتفاف
+@msg	image {_1} cannot be distorted this way: its corners would be too close together for a perspective map	لا يمكن تشويه الصورة {_1} بهذه الطريقة: زواياها ستكون متقاربة أكثر من اللازم لخريطة منظورية
+@msg	the Save PDF dialog is not open	نافذة حفظ PDF غير مفتوحة
+@msgplural	{n} object reaches the trim edge but stops short of the bleed|{n} objects reach the trim edge but stop short of the bleed	{n} كائن يصل إلى حافة التشذيب لكنه يتوقف قبل النزف|{n} كائنات تصل إلى حافة التشذيب لكنها تتوقف قبل النزف
+@msg	give only one of `index`, `indices` and `t`	أعطِ واحدًا فقط من `index` و`indices` و`t`
+	Profile Mismatches:	عدم تطابق ملفات التعريف:
+	Ask When Opening	اسأل عند الفتح
+	Ask When Pasting	اسأل عند اللصق
+	Missing Profiles:	ملفات التعريف المفقودة:
+	Embedded Profile Mismatch	عدم تطابق ملف التعريف المضمّن
+	Missing Profile	ملف التعريف مفقود
+	Paste Profile Mismatch	عدم تطابق ملف التعريف عند اللصق
+	“{name}” is not tagged with a {model} profile.	“{name}” ليس موسومًا بملف تعريف {model}.
+	“{name}” is tagged with the {model} profile “{profile}”, which is not the {model} working space “{working}”.	“{name}” موسوم بملف التعريف {model} “{profile}”، وهو ليس مساحة العمل {model} “{working}”.
+	Use the embedded profile	استخدم ملف التعريف المضمّن
+	Convert the colors to the working space	حوّل الألوان إلى مساحة العمل
+	Discard the embedded profile	تجاهل ملف التعريف المضمّن
+	Leave as is	اتركه كما هو
+	Assign the working space	عيّن مساحة العمل
+	Assign profile:	عيّن ملف التعريف:
+	Preserve the color numbers	احفظ أرقام الألوان
+	Convert to keep the colors' appearance	حوّل للحفاظ على مظهر الألوان
+@msg	`{path}` goes with `{key}`: "assign" only	`{path}` يُستخدم مع `{key}`: "assign" فقط
+	The pasted colors come from a document whose {model} profile is “{from}”; this document's is “{to}”.	الألوان الملصوقة تأتي من مستند ملف تعريفه {model} هو “{from}”؛ وملف هذا المستند هو “{to}”.
+@msg	CDR {version} drawings can't be opened: rsm reads versions 1 to 27	لا يمكن فتح رسومات CDR الإصدار {version}: يقرأ رسم الإصدارات من 1 إلى 27
+@msg	this CDR drawing can't be read ({why})	تعذّرت قراءة رسم CDR هذا ({why})
+@msg	CDR text, bitmaps, blends, contours, brush strokes and other objects rsm doesn't read yet were left out	تم تجاهل نص CDR والصور النقطية والمزج والمحيطات وضربات الفرشاة وكائنات أخرى لا يقرؤها رسم بعد
+@msg	CDR fountain, pattern, texture and PostScript fills were left out	تم تجاهل تعبئات التدرّج والنقش والملمس وPostScript في CDR
+@msg	colors in CDR color models rsm doesn't read were opened as black	فُتحت الألوان في نماذج ألوان CDR التي لا يقرؤها رسم باللون الأسود
+@msg	CDR library colors that the drawing stores only by number were opened as black spot colors	فُتحت ألوان مكتبة CDR التي يخزّنها الرسم بالرقم فقط كألوان بقعية سوداء
+@msg	CDR outline arrowheads were left out	تم تجاهل رؤوس أسهم المخطّط في CDR
+@msg	CDR envelopes were not applied, and the shapes under them keep their outlines	لم تُطبَّق مغلفات CDR، وتحتفظ الأشكال التي تحتها بمخططاتها
+@msg	CDR lenses and object transparency were not applied, and the objects they are on show opaque	لم تُطبَّق عدسات CDR وشفافية الكائنات، وتظهر الكائنات التي عليها معتمة
+@msg	parts of the drawing nested too deeply, or past the import limits, were left out	تم تجاهل أجزاء الرسم المتداخلة بعمق زائد أو التي تتجاوز حدود الاستيراد
+@msg	damaged parts of the drawing were left out	تم تجاهل الأجزاء التالفة من الرسم
+@msg	CDR pages longer than 163,830 pt were opened at that length, and art near their edges lies outside the artboard	فُتحت صفحات CDR الأطول من 163,830 pt بذلك الطول، ويقع الرسم قرب حوافها خارج لوحة الرسم
+@msg	this CMX file can't be read ({why})	تعذّرت قراءة ملف CMX هذا ({why})
+@msg	CMX text, images, rectangles, ellipses, clipping paths and other objects rsm doesn't read yet were left out	تم تجاهل نص CMX والصور والمستطيلات والأهليلجات ومسارات القص وكائنات أخرى لا يقرؤها رسم بعد
+@msg	CMX fills other than uniform colors were left out	تم تجاهل تعبئات CMX غير الألوان المنتظمة
+@msg	colors in CMX color models rsm doesn't read were opened as black	فُتحت الألوان في نماذج ألوان CMX التي لا يقرؤها رسم باللون الأسود
+@msg	CMX library colors that the file stores only by number were opened as black spot colors	فُتحت ألوان مكتبة CMX التي يخزّنها الملف بالرقم فقط كألوان بقعية سوداء
+@msg	CMX outline arrowheads were left out	تم تجاهل رؤوس أسهم المخطط في CMX
+@msg	CMX lenses were not applied	لم تُطبَّق عدسات CMX
+@msg	CMX pages longer than 163,830 pt were opened at that length, and art near their edges lies outside the artboard	فُتحت صفحات CMX الأطول من 163,830 pt بذلك الطول، ويقع الرسم قرب حوافها خارج لوحة الرسم
+@msg	the file is no longer loaded	لم يعد الملف محمّلًا
+@msg	the layers can't be read ({e}): the file was placed as its merged image	تعذّرت قراءة الطبقات ({e}): وُضع الملف كصورته المدمجة
+@msg	1 type layer came in as pixels: the text isn't editable	طبقة نص واحدة دخلت كبكسلات: النص غير قابل للتحرير
+@msg	{n} type layers came in as pixels: the text isn't editable	{n} طبقات نص دخلت كبكسلات: النص غير قابل للتحرير
+@msg	1 adjustment layer was not applied	لم تُطبَّق طبقة تعديل واحدة
+@msg	{n} adjustment layers were not applied	لم تُطبَّق {n} طبقات تعديل
+@msg	1 fill layer was not drawn (a gradient or pattern fill, a color that can't be read, or a shape that stores no pixels)	لم تُرسم طبقة تعبئة واحدة (تعبئة تدرّج أو نقش، أو لون لا يمكن قراءته، أو شكل لا يخزّن بكسلات)
+@msg	{n} fill layers were not drawn (a gradient or pattern fill, a color that can't be read, or a shape that stores no pixels)	لم تُرسم {n} طبقات تعبئة (تعبئة تدرّج أو نقش، أو لون لا يمكن قراءته، أو شكل لا يخزّن بكسلات)
+@msg	the layer effects of 1 layer weren't drawn	لم تُرسم تأثيرات طبقة واحدة
+@msg	the layer effects of {n} layers weren't drawn	لم تُرسم تأثيرات {n} طبقات
+@msg	the vector masks of 1 layer weren't applied	لم تُطبَّق الأقنعة المتجهة لطبقة واحدة
+@msg	the vector masks of {n} layers weren't applied	لم تُطبَّق الأقنعة المتجهة لـ{n} طبقات
+@msg	the knockout of 1 layer wasn't applied	لم تُطبَّق الإزالة لطبقة واحدة
+@msg	the knockout of {n} layers wasn't applied	لم تُطبَّق الإزالة لـ{n} طبقات
+@msg	1 layer was left out (hidden layers and the layers clipped to them)	تم تجاهل طبقة واحدة (الطبقات المخفية والطبقات المقصوصة عليها)
+@msg	{n} layers were left out (hidden layers and the layers clipped to them)	تم تجاهل {n} طبقات (الطبقات المخفية والطبقات المقصوصة عليها)
+@msg	1 layer clipped to a fill layer that wasn't drawn was left out	تم تجاهل طبقة واحدة مقصوصة على طبقة تعبئة لم تُرسم
+@msg	{n} layers clipped to fill layers that weren't drawn were left out	تم تجاهل {n} طبقات مقصوصة على طبقات تعبئة لم تُرسم
+@msg	layers in blend modes rsm doesn't have ({modes}) were merged with the layers below them	دُمجت الطبقات بأنماط المزج غير الموجودة في رسم ({modes}) مع الطبقات التي تحتها
+@msg	1 layer in blend modes rsm doesn't have came in as Normal: the merge needs more memory than allowed	طبقة واحدة بأنماط مزج لا يملكها رسم دخلت كـ Normal: الدمج يحتاج ذاكرة أكثر من المسموح
+@msg	{n} layers in blend modes rsm doesn't have came in as Normal: the merge needs more memory than allowed	{n} طبقات بأنماط مزج لا يملكها رسم دخلت كـ Normal: الدمج يحتاج ذاكرة أكثر من المسموح
+@msg	1 layer clipped to the layer below came in unclipped: the merge needs more memory than allowed	طبقة واحدة مقصوصة على الطبقة أسفلها دخلت بدون قص: الدمج يحتاج ذاكرة أكثر من المسموح
+@msg	{n} layers clipped to the layer below came in unclipped: the merge needs more memory than allowed	{n} طبقات مقصوصة على الطبقة أسفلها دخلت بدون قص: الدمج يحتاج ذاكرة أكثر من المسموح
+@msg	hiddenLayers applies to a PSD file placed with layers: true	`hiddenLayers` ينطبق على ملف PSD الموضوع مع layers: true
+@msg	importSlices: a linked PSD file is placed as its flat image; give link: false to embed it with its slices	`importSlices`: يُوضع ملف PSD المرتبط كصورته المسطّحة؛ أعطِ link: false لتضمينه مع شرائحه
+@msg	layers: a linked PSD file is placed as its flat image; leave link out or give link: false	`layers`: يُوضع ملف PSD المرتبط كصورته المسطّحة؛ اترك link أو أعطِ link: false
+@msg	the slices can't be read ({e}) and were left out	تعذّرت قراءة الشرائح ({e}) وتم تجاهلها
+@msg	1 slice lies outside the canvas or has no size and was left out	تم تجاهل شريحة واحدة تقع خارج القماش أو ليس لها حجم
+@msg	{n} slices lie outside the canvas or have no size and were left out	تم تجاهل {n} شرائح تقع خارج القماش أو ليس لها حجم
+@msg	1 slice would lie outside the canvas and was left out	تم تجاهل شريحة واحدة كانت ستقع خارج القماش
+@msg	{n} slices would lie outside the canvas and were left out	تم تجاهل {n} شرائح كانت ستقع خارج القماش
+@msg	the slices' descriptor holds too many values	الواصف الخاص بالشرائح يحتوي على قيم كثيرة جدًا
+@msg	the slices' descriptor has a version other than 16	الواصف الخاص بالشرائح إصداره ليس 16
+@msg	the slices are stored in version {v}, which isn't read	الشرائح مخزّنة في الإصدار {v}، وهو غير مقروء
+@msg	the file has {count} slices, more than the {MAX_SLICES} read	يحتوي الملف على {count} شريحة، أكثر من الحد المقروء {MAX_SLICES}
+@msg	the slices' descriptor has no list of slices	الواصف الخاص بالشرائح لا يحتوي على قائمة شرائح
+@msg	the slices' descriptor lists something other than a slice	الواصف الخاص بالشرائح يسرد شيئًا غير شريحة
+@msg	a slice in the slices' descriptor has no bounds	شريحة في الواصف الخاص بالشرائح ليس لها حدود
+@msg	a slice's bounds in the slices' descriptor aren't numbers	حدود شريحة في الواصف الخاص بالشرائح ليست أرقامًا
+@msg	a text in the slices has more than the {MAX_TEXT} characters read	نص في الشرائح يتجاوز الحد المقروء {MAX_TEXT} حرفًا
+@msg	the slices' descriptor nests too deep	الواصف الخاص بالشرائح متداخل بعمق زائد
+@msg	the slices' descriptor has a reference of an unknown kind ({_1})	الواصف الخاص بالشرائح يحتوي على مرجع من نوع غير معروف ({_1})
+@msg	the slices' descriptor has a value of an unknown type ({_1})	يحتوي الواصف الخاص بالشرائح على قيمة من نوع غير معروف ({_1})
+@msg	bevel must be none or one of {_1}, or custom with {BEVEL_PROFILE}	يجب أن تكون bevel إما none أو إحدى القيم {_1}، أو custom مع {BEVEL_PROFILE}
+@msg	bevel custom needs {BEVEL_PROFILE}, the bevel's points	تحتاج bevel custom إلى {BEVEL_PROFILE}، أي نقاط الشطف
+@msg	{BEVEL_NAME} must be a string	يجب أن يكون {BEVEL_NAME} نصًا
+@msg	{BEVEL_PROFILE} must be 2 to {most} [x, y] points, each share between 0 and 1, from [0, 0] (the cap's edge) to [1, 1] (the side wall)	يجب أن يكون {BEVEL_PROFILE} من 2 إلى {most} نقطة [x, y]، وكل حصة بين 0 و1، من [0, 0] (حافة الغطاء) إلى [1, 1] (الجدار الجانبي)
+@msg	Graphics map onto the Plane, Extrude, Revolve and Inflate object types	تُسقَط الرسومات على أنواع الكائنات مستوٍ وبثق وتدوير ونفخ
+@msg	Inflate maps graphics onto its front and back, not onto a side	يُسقِط النفخ الرسومات على وجهيه الأمامي والخلفي، لا على جانب
+@msg	object {_1}: Inflate's back takes graphics with Both sides and Cap on	الكائن {_1}: ظهر النفخ يأخذ الرسومات مع Both sides وCap on
+	Cancel Save	إلغاء الحفظ
+@plural	{n} more save waiting|{n} more saves waiting	{n} عملية حفظ أخرى في الانتظار|{n} عمليات حفظ أخرى في الانتظار
+@msg	Save canceled	أُلغي الحفظ
+	Choose Align To at playback	اختر المحاذاة إلى عند التشغيل
+	Align steps use the key object, key anchor or key guide when one is set.	تستخدم خطوات المحاذاة الكائن المرجعي أو مرساة المرجع أو الدليل المرجعي عند تحديد أيّ منها.
+	With one whole object selected and no key, they use the artboard.	عند تحديد كائن كامل واحد دون مرجع، تستخدم لوحة الرسم.
+	Otherwise they use the selection.	وإلا فإنها تستخدم التحديد.
+	Weather Icons	أيقونات الطقس
+	Media Controls	أدوات التحكم بالوسائط
+	Arrows	الأسهم
+	Solid Arrow	سهم مصمت
+	Open Arrow	سهم مفتوح
+	Chevron Arrow	سهم شيفرون
+	Warm Gray	رمادي دافئ
+	Cool Gray	رمادي بارد
+	Neutrals	المحايدة
+	Ivory	العاجي
+	Linen	الكتاني
+	Oat	الشوفان
+	Greige	بيج رمادي
+	Stone	الحجري
+	Taupe	بني رمادي
+	Slate	الأردوازي
+	Clay	الطيني
+	Terracotta	الفخاري
+	Ochre	المغرة
+	Umber	الأمبري
+	Sand	رملي
+	Olive	زيتوني
+	Moss	الطحلبي
+	Rosy	الورديّ
+	Neutral	محايد
+	Golden	ذهبي
+	Pastel	الباستيل
+	Pastel Red	باستيل أحمر
+	Pastel Orange	باستيل برتقالي
+	Pastel Amber	باستيل كهرماني
+	Pastel Yellow	باستيل أصفر
+	Pastel Lime	باستيل ليموني
+	Pastel Green	باستيل أخضر
+	Pastel Teal	باستيل أزرق مخضر
+	Pastel Cyan	باستيل سماوي
+	Pastel Azure	باستيل لازوردي
+	Pastel Blue	باستيل أزرق
+	Pastel Violet	باستيل بنفسجي
+	Pastel Magenta	باستيل أرجواني
+	Soft Red	أحمر ناعم
+	Soft Orange	برتقالي ناعم
+	Soft Amber	كهرماني ناعم
+	Soft Yellow	أصفر ناعم
+	Soft Lime	ليموني ناعم
+	Soft Green	أخضر ناعم
+	Soft Teal	أزرق مخضر ناعم
+	Soft Cyan	سماوي ناعم
+	Soft Azure	لازوردي ناعم
+	Soft Blue	أزرق ناعم
+	Soft Violet	بنفسجي ناعم
+	Soft Magenta	أرجواني ناعم
+	Vivid Red	أحمر زاهٍ
+	Vivid Orange	برتقالي زاهٍ
+	Vivid Amber	كهرماني زاهٍ
+	Vivid Yellow	أصفر زاهٍ
+	Vivid Lime	ليموني زاهٍ
+	Vivid Green	أخضر زاهٍ
+	Vivid Teal	أزرق مخضر زاهٍ
+	Vivid Cyan	سماوي زاهٍ
+	Vivid Azure	لازوردي زاهٍ
+	Vivid Blue	أزرق زاهٍ
+	Vivid Violet	بنفسجي زاهٍ
+	Vivid Magenta	أرجواني زاهٍ
+	Deep	عميق
+	Deep Red	أحمر عميق
+	Deep Orange	برتقالي عميق
+	Deep Amber	كهرماني عميق
+	Deep Yellow	أصفر عميق
+	Deep Lime	ليموني عميق
+	Deep Green	أخضر عميق
+	Deep Teal	أزرق مخضر عميق
+	Deep Cyan	سماوي عميق
+	Deep Azure	لازوردي عميق
+	Deep Blue	أزرق عميق
+	Deep Violet	بنفسجي عميق
+	Deep Magenta	أرجواني عميق
+	Gold	ذهبي
+	Silver	فضي
+	Bronze	برونزي
+	Copper	نحاسي
+	Brass	نحاس أصفر
+	Rose Gold	ذهب وردي
+	Gunmetal	رمادي معدني
+	Platinum	بلاتيني
+	Pewter	قصديري
+	Ember	جمري
+	Lagoon	البحيرة
+	Dusk	الغسق
+	Clay to Teal	من الطين إلى الأزرق المخضر
+	Plum to Olive	من البرقوق إلى الزيتون
+	Complementary Coral	المرجاني المتمم
+	Split Complementary Coral	المرجاني المتمم المنقسم
+	Analogous Coral	المرجاني المتشابه
+	Triad Coral	المرجاني الثلاثي
+	Tetrad Coral	المرجاني الرباعي
+	Pentagram Coral	المرجاني الخماسي
+	Complementary Teal	الأزرق المخضر المتمم
+	Split Complementary Teal	الأزرق المخضر المتمم المنقسم
+	Analogous Teal	الأزرق المخضر المتشابه
+	Triad Teal	الأزرق المخضر الثلاثي
+	Tetrad Teal	الأزرق المخضر الرباعي
+	Pentagram Teal	الأزرق المخضر الخماسي
+	Soft Spectrum	الطيف الناعم
+	Red to Amber	من الأحمر إلى الكهرماني
+	Orange to Yellow	من البرتقالي إلى الأصفر
+	Amber to Lime	من الكهرماني إلى الليموني
+	Yellow to Green	من الأصفر إلى الأخضر
+	Lime to Teal	من الليموني إلى الأزرق المخضر
+	Green to Cyan	من الأخضر إلى السماوي
+	Teal to Azure	من الأزرق المخضر إلى اللازوردي
+	Cyan to Blue	من السماوي إلى الأزرق
+	Azure to Violet	من اللازوردي إلى البنفسجي
+	Blue to Magenta	من الأزرق إلى الأرجواني
+	Violet to Red	من البنفسجي إلى الأحمر
+	Magenta to Orange	من الأرجواني إلى البرتقالي
+	Dawn	الفجر
+	Noon	الظهيرة
+	Sunset	الغروب
+	Night	الليل
+	Overcast	الغائم
+	White to Black	من الأبيض إلى الأسود
+	Light Grays	الرمادي الفاتح
+	Dark Grays	الرمادي الداكن
+	Warm Grays	الرمادي الدافئ
+	Cool Grays	الرمادي البارد
+	Fade to Transparent	تلاشٍ إلى الشفاف
+	White Fade	تلاشٍ أبيض
+	Vignette	الظل الإطاري
+	Mist	الضباب
+	Petal	البتلة
+	Fern	السرخس
+	Smoke	الدخان
+	Honey	العسل
+	Seafoam	زبد البحر
+	Lavender	اللافندر
+	Driftwood	الخشب الطافي
+	Ink Wash	غسيل الحبر
+	Tide	المد
+	Bloom	الإزهار
+	Dew	الندى
+	Pollen	حبوب اللقاح
+	Lichen	الأشنة
+	Prism Veil	حجاب المنشور
+	Opal Ribbon	شريط الأوبال
+	Pearl Flash	ومضة لؤلؤية
+	Aurora Foil	رقائق الشفق
+	Iris Sheen	لمعان القزحية
+	Frost Spectrum	طيف الصقيع
+	Silver Tide	مدّ فضي
+	Rose Quartz Gleam	بريق الكوارتز الوردي
+	Moonstone Shift	تحوّل حجر القمر
+	Violet Edge	حافة بنفسجية
+	Mint Halo	هالة النعناع
+	Amber Corona	هالة العنبر
+	Polar Glint	وميض قطبي
+	Pastel Orbit	مدار الباستيل
+	Coral and Navy	مرجاني وكحلي
+	Plum and Lime	برقوقي وليموني
+	Teal and Gold	أزرق مخضّر وذهبي
+	Indigo and Peach	نيلي وخوخي
+	Forest and Rose	أخضر غابي ووردي
+	Red Glow	توهج أحمر
+	Orange Glow	توهج برتقالي
+	Amber Glow	توهج كهرماني
+	Yellow Glow	توهج أصفر
+	Lime Glow	توهج ليموني
+	Green Glow	توهج أخضر
+	Teal Glow	توهج أزرق مخضّر
+	Cyan Glow	توهج سماوي
+	Azure Glow	توهج لازوردي
+	Blue Glow	توهج أزرق
+	Violet Glow	توهج بنفسجي
+	Magenta Glow	توهج أرجواني
+	Polka Dots	نقاط منقّطة
+	Vertical Stripes	خطوط عمودية
+	Horizontal Stripes	خطوط أفقية
+	Diagonal Stripes	خطوط قطرية
+	Checkerboard	لوحة شطرنج
+	Diamonds	معيّنات
+	Crosses	صلبان
+	Coarse Grit	حبيبات خشنة
+	Stipple	تنقيط
+	Scratches	خدوش
+	Sparse Flecks	نُدف متفرقة
+	Dense Flecks	نُدف كثيفة
+	Sine Bands	نطاقات جيبية
+	Ripple Lines	خطوط تموّج
+	Interference Rings	حلقات تداخل
+	Offset Rings	حلقات مُزاحة
+	Warped Checks	مربعات مشوّهة
+	Pinched Stripes	خطوط مضغوطة
+	Chevron Pulse	نبضة شيفرون
+	Radiating Lenses	عدسات مشعّة
+	Soft Shadow	ظل ناعم
+	Hard Shadow	ظل حاد
+	Lifted Card	بطاقة مرفوعة
+	Neon Tube	أنبوب نيون
+	Inner Light	ضوء داخلي
+	Feathered	منعّم الحواف
+	Haze	ضباب
+	Double Rule	خط مزدوج
+	Triple Rule	خط ثلاثي
+	Dashed Border	إطار متقطع
+	Dotted Border	إطار منقّط
+	Offset Keyline	خط تحديد مُزاح
+	Inset Keyline	خط تحديد داخلي
+	Outside Stroke	حدّ خارجي
+	Pointer	مؤشر
+	Highlighter	قلم التظليل
+	Sketchy Line	خط رسم حر
+	Scribble Fill	تعبئة خربشة
+	Wobble	اهتزاز
+	Zig Zag Edge	حافة متعرجة
+	Wavy Edge	حافة موجية
+	Puffy	منتفخ
+	Starburst	انفجار نجمي
+	Glossy	لامع
+	Brushed Metal	معدن مصقول
+	Spotlight	كشاف ضوء
+	Sunset Band	نطاق الغروب
+	Sea Glass	زجاج البحر
+	Pearl	لؤلؤ
+	Chrome Rim	حافة كروم
+	Glow Orb	كرة متوهجة
+	Pill Badge	شارة كبسولة
+	Round Badge	شارة دائرية
+	Flag Wave	موجة علم
+	Bulge	انتفاخ
+	Twisted	ملتوٍ
+	Echo	صدى
+	Spiral Copies	نسخ لولبية
+	Multiply Tint	صبغة الضرب
+	Darken Veil	حجاب التعتيم
+	Ghosted	شبحي
+	Two Tone	لونان
+	Overlay Glaze	طلاء التراكب
+	Screen Light	ضوء الشاشة
+	Soft Light Wash	غسلة ضوء ناعم
+	Cyan Neon	نيون سماوي
+	Magenta Laser	ليزر أرجواني
+	Amber Tube	أنبوب كهرماني
+	Electric Lime	ليموني كهربائي
+	Pulse Violet	بنفسجي نابض
+	Cobalt Phosphor	فوسفور كوبالت
+	Burst	انفجار
+	Rounded Square	مربع مدوّر
+	Sun	شمس
+	Moon	قمر
+	Cloud	سحابة
+	Rain	مطر
+	Thunder	رعد
+	Snow	ثلج
+	Play	تشغيل
+	Pause	إيقاف مؤقت
+	Skip Next	تخطي التالي
+	Shuffle	خلط
+arrowhead	Feather	ريشة
+	Line Arrow	سهم خطي
+	Replace Pattern Art	استبدال عمل النقش
+@msg	select two or more circles to bridge	حدّد دائرتين أو أكثر لربطهما
+	Constant Gap	فجوة ثابتة
+	Reach:	المدى:
+@msg	the circles are too far apart for this gap: raise the gap	الدوائر بعيدة جداً عن بعضها لهذه الفجوة: ارفع الفجوة
+@msg	the circles are too far apart for this gap	الدوائر بعيدة جداً عن بعضها لهذه الفجوة
+@msg	no two circles are within reach: raise the reach	لا توجد دائرتان ضمن المدى: ارفع المدى
+@msg	select at most 2000 circles to bridge	حدّد 2000 دائرة كحد أقصى لربطها
+@msg	that makes too many bridges (at most 8000): lower the reach	هذا ينشئ جسوراً كثيرة جداً (8000 كحد أقصى): خفّض المدى
+@msg	the bridged circles are too complex to unite	الدوائر المربوطة معقدة جداً لدمجها
+@msg	The point lies inside the path, so it has no tangents	النقطة داخل المسار، لذلك لا توجد لها مماسات
+	Tangent Circle Tool	أداة الدائرة المماسية
+	No tangent circle here	لا توجد دائرة مماسية هنا
+	Add Bounding Rectangle	إضافة مستطيل محيط
+	Add Bounding Circle	إضافة دائرة محيطة
+	Add Bounding Rectangle…	إضافة مستطيل محيط…
+	Add Bounding Circle…	إضافة دائرة محيطة…
+	One per Object	واحد لكل كائن
+@msg	nothing to enclose	لا يوجد ما يُحاط
+@msg	`offset` must be 0 or more	يجب أن تكون `offset` صفراً أو أكبر
+@msg	the shape would have no size	الشكل لن يكون له حجم
+@msg	the shape would reach past the edge of the canvas	الشكل سيتجاوز حافة مساحة العمل
+@msg	a line or other open path that encloses no area contributes no area to the compound shape; to include it, apply Object › Path › Outline Stroke to it first	خط أو مسار مفتوح آخر لا يحيط بمساحة لا يُضيف أي مساحة إلى الشكل المركّب؛ ولتضمينه، طبّق أولاً كائن › مسار › تحويل الحد إلى مسار عليه
+	Shows a card with what a toolbar tool does and what its keys do instead of its tip; it needs Show Tool Tips.	يعرض بطاقة بوظيفة أداة شريط الأدوات ووظائف مفاتيحها بدلاً من تلميحها؛ ويحتاج إلى «إظهار تلميحات الأدوات».
+	Selects whole objects and groups to move, resize or rotate them.	يحدد الكائنات والمجموعات كاملةً لنقلها أو تغيير حجمها أو تدويرها.
+	Selects anchor points and path segments to reshape a path.	يحدد نقاط الربط وأجزاء المسار لإعادة تشكيل المسار.
+	Draws paths point by point, with straight segments and smooth curves.	يرسم المسارات نقطة بنقطة، بقطع مستقيمة ومنحنيات ناعمة.
+	Draws smooth curves through the points you click.	يرسم منحنيات ناعمة تمرّ بالنقاط التي تنقر عليها.
+	Adds text at a point, or in a frame you drag.	يضيف نصاً عند نقطة، أو داخل إطار تسحبه.
+	Draws rectangles and squares.	يرسم المستطيلات والمربعات.
+	Draws rectangles with rounded corners.	يرسم مستطيلات بزوايا مدوّرة.
+	Draws ellipses and circles.	يرسم الأشكال البيضاوية والدوائر.
+	Draws polygons with sides of equal length.	يرسم مضلّعات بأضلاع متساوية الطول.
+	Draws stars.	يرسم النجوم.
+	Turns objects around a reference point.	يدوّر الكائنات حول نقطة مرجعية.
+	Flips objects across an axis through a reference point.	يقلب الكائنات عبر محور يمر بنقطة مرجعية.
+	Resizes objects from a reference point.	يغيّر حجم الكائنات من نقطة مرجعية.
+	Slants objects from a reference point.	يميل الكائنات من نقطة مرجعية.
+	Moves the view of the document.	يحرّك عرض المستند.
+	Magnifies or reduces the view.	يكبّر العرض أو يصغّره.
+	Copies the color and other attributes of one object to the selection.	ينسخ لون كائن وسماته الأخرى إلى التحديد.
+	Sets the direction and length of a gradient.	يحدد اتجاه التدرّج وطوله.
+	Creates, selects and resizes artboards.	ينشئ لوحات الرسم ويحددها ويغيّر حجمها.
+	Changes the width of a stroke along its length.	يغيّر عرض الحد على طوله.
+	Bends art by dragging pins placed on it.	يثني العمل بسحب دبابيس موضوعة عليه.
+	Pushes the outlines of paths in the direction you drag.	يدفع حواف المسارات في اتجاه السحب.
+	Twists the outlines of paths into swirls.	يلوي حواف المسارات إلى دوامات.
+	Pulls the outlines of paths in toward the brush.	يسحب حواف المسارات نحو الفرشاة.
+	Pushes the outlines of paths out from the brush.	يدفع حواف المسارات بعيداً عن الفرشاة.
+	Adds curved details along the outlines of paths.	يضيف تفاصيل منحنية على حواف المسارات.
+	Adds spiky details along the outlines of paths.	يضيف تفاصيل مدبّبة على حواف المسارات.
+	Adds wrinkles along the outlines of paths.	يضيف تجاعيد على حواف المسارات.
+	Moves, copies and resizes objects on the perspective grid.	ينقل الكائنات على شبكة المنظور وينسخها ويغيّر حجمها.
+	Makes a series of steps between two or more objects.	ينشئ سلسلة خطوات بين كائنين أو أكثر.
+	Places dimension lines that show measured lengths.	يضع خطوط أبعاد تُظهر الأطوال المقاسة.
+	Tap	نقرة
+	Clear Hold	مسح الضغط المطوّل
+	Hold Shortcuts	اختصارات الضغط المطوّل
+	Hold Shortcut Delay	تأخير اختصار الضغط المطوّل
+	How hold shortcuts work	كيف تعمل اختصارات الضغط المطوّل
+	Click, then press a key to hold for this (Esc cancels). Holding the key runs this; a quick press runs the key's own shortcut.	انقر، ثم اضغط مفتاحاً لتعيينه للضغط المطوّل لهذا الأمر (Esc للإلغاء). ضغط المفتاح مطولاً يشغّل هذا، أما الضغطة السريعة فتشغّل اختصار المفتاح نفسه.
+	A quick press of a key runs its shortcut. Holding the key for the delay runs the tool or command in its Hold column instead. A hold shortcut is a letter, digit or punctuation key, alone or with Shift.	الضغطة السريعة على مفتاح تشغّل اختصاره. ضغطه مطولاً لمدة التأخير يشغّل الأداة أو الأمر الموجود في عمود الضغط المطوّل بدلاً منه. اختصار الضغط المطوّل هو مفتاح حرف أو رقم أو ترقيم، وحده أو مع Shift.
+@msg	Hold {_1} is already used by {_2}	الضغط المطوّل {_1} مستخدم بالفعل بواسطة {_2}
+@msg	a hold shortcut is a key that types a character, alone or with Shift ({shown} has Cmd, Ctrl or Alt)	اختصار الضغط المطوّل هو مفتاح يكتب حرفاً، وحده أو مع Shift ({shown} يتضمن Cmd أو Ctrl أو Alt)
+@msg	{shown} can't be a hold shortcut: use a letter, a digit or a punctuation key	لا يمكن أن يكون {shown} اختصار ضغط مطوّل: استخدم حرفاً أو رقماً أو مفتاح ترقيم
+	Nature Icons	أيقونات طبيعية
+	Flower	زهرة
+	Tree	شجرة
+	Mountain	جبل
+	Ornamental	تزييني
+	Scrollwork	زخرفة لولبية
+	Filigree Arrow	سهم فيليجري
+	Petal Sweep	انسياب البتلات
+	Twin Curl	انحناءة مزدوجة
+	Vector Packs	حزم متجهة
+	Compass Rose	وردة البوصلة
+	Botanical Sprig	غصين نباتي
+	Facet Diamond	معيّن متعدد الأوجه
+	Tide Crest	قمة المد
+	Leaf Vine	كرمة ورقية
+	Blossom Chain	سلسلة أزهار
+	Pennant Garland	إكليل أعلام
+	Lantern String	سلسلة فوانيس
+	Orbit Lines	خطوط المدار
+	Petal Garland	إكليل البتلات
+	Lattice Braid	ضفيرة شبكية
+	Facet Sweep	انسياب الأوجه
+	Artistic Brushes	فُرش فنية
+	Paint	طلاء
+	Flat Sweep	ضربة مسطحة
+	Dry Drag	سحبة جافة
+	Loaded Stroke	ضربة محمّلة
+	Fan Sweep	ضربة مروحية
+	Engraving	نقش بالحفر
+	Fine Hatching	تظليل دقيق
+	Dense Hatching	تظليل كثيف
+	Tapered Hatching	تظليل متدرّج
+	Broken Hatching	تظليل متقطع
+	Image Brush	فرشاة صورة
+	Soft Bloom	توهج ناعم
+	Halftone Field	حقل نصف التدرّج
+	Solar Grain	حبيبات شمسية
+	Color Flecks	نُدف ألوان
+	Paper Cutouts	قصاصات ورق
+	Coral Layers	طبقات مرجانية
+	Mint Layers	طبقات النعناع
+	Midnight Layers	طبقات منتصف الليل
+	Sunflower Sheet	صفحة عبّاد الشمس
+	Rose Layers	طبقات وردية
+	Monochrome Stack	تكديس أحادي اللون
+	Dashed Arrow	سهم متقطع
+	Fine Stipple	تنقيط دقيق
+	Dense Stipple	تنقيط كثيف
+	Soft Stipple	تنقيط ناعم
+	Bold Stipple	تنقيط عريض
+	Pressure Sensitive	حساس للضغط
+	Flex Ribbon	شريط مرن
+	Pulse Stroke	ضربة نابضة
+	Round Flow	انسياب دائري
+	Chisel Flow	انسياب إزميل
+	Edit Original with:	تحرير الأصل باستخدام:
+file-filter	Applications	التطبيقات

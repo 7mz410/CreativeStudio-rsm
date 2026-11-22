@@ -36,10 +36,10 @@ VISIBLE = [
     'crates/engine/src/tests/prefs_file.rs', 'crates/eps/src/import/tests_native.rs', 'crates/engine/src/tests/saveoptions.rs', 'crates/engine/src/tests/rasterfilters.rs',
     'crates/engine/src/tests/textimport.rs', 'crates/eps/src/import/ai/tests.rs',
     'crates/eps/src/import/tests_generators.rs', 'crates/metafile/src/tests/import.rs',
-    'crates/cad/src/hpgl/tests.rs',
+    'crates/cad/src/hpgl/tests.rs', 'crates/color/src/palette_io/tests.rs',
     'crates/engine/src/cmd/fileio/tests_cdr.rs', 'crates/engine/src/cmd/fileio/tests_cmx.rs', 'crates/engine/src/tests/colormgmt.rs',
 ]
-VISIBLE_DIRS = ['crates/engine/src/cmd', 'crates/eps/src/import', 'crates/metafile/src/import', 'crates/cad/src/hpgl']
+VISIBLE_DIRS = ['crates/color/src/palette_io', 'crates/engine/src/cmd', 'crates/eps/src/import', 'crates/metafile/src/import', 'crates/cad/src/hpgl']
 # Upstream turned these folders' mod.rs into a file beside them.
 VISIBLE += ['crates/engine/src/cmd.rs', 'crates/eps/src/import.rs']
 # interp.rs answers PostScript's `product` with the upstream name.
@@ -324,6 +324,8 @@ SPECIFIC.setdefault('crates/ui-egui/src/tests/saveext.rs', []).append(('"/art/Un
 SPECIFIC.setdefault('crates/ui-egui/src/dialogs/form.rs', []).append((
     '        for lang in crate::i18n::Lang::all() {\n            let row = crate::i18n::tr(lang, "{n} ppi");\n',
     '        for lang in crate::i18n::Lang::all().filter(|l| !crate::i18n::bidi::RTL_CODES.contains(&l.code())) {\n            let row = crate::i18n::tr(lang, "{n} ppi");\n'))
+# The command palette finds Preferences by the app's name.
+SPECIFIC.setdefault('crates/ui-egui/src/palette/search.rs', []).append(('"vectorcraft settings pref"', f'"{NAME} settings pref"'))
 # The app bar has no Discord button either (chrome.rs above).
 SPECIFIC.setdefault('crates/ui-egui/src/titlebar.rs', []).append((
     '            assert_eq!(has("Discord"), width > 1000.0, "{width}: {texts:?}");\n',
