@@ -84,12 +84,12 @@
   <array>
     <dict>
       <key>CFBundleTypeName</key><string>rsm Document</string>
-      <key>LSItemContentTypes</key><array><string>ai.storyteller.vectorcraft.document</string></array>
+      <key>LSItemContentTypes</key><array><string>ps.creative.studio.rsm.document</string></array>
       <key>CFBundleTypeRole</key><string>Editor</string>
       <key>LSHandlerRank</key><string>Owner</string>
     </dict>
     <dict>
-      <key>CFBundleTypeName</key><string>VectorCraft Template</string>
+      <key>CFBundleTypeName</key><string>rsm Template</string>
       <key>CFBundleTypeExtensions</key><array><string>vctemplate</string></array>
       <key>CFBundleTypeRole</key><string>Editor</string>
       <key>LSHandlerRank</key><string>Owner</string>
@@ -153,7 +153,7 @@
   <array>
     <dict>
       <key>UTTypeIdentifier</key>
-      <string>ai.storyteller.vectorcraft.document</string>
+      <string>ps.creative.studio.rsm.document</string>
       <key>UTTypeDescription</key>
       <string>rsm Document</string>
       <key>UTTypeConformsTo</key>
