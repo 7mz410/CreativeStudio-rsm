@@ -95,10 +95,10 @@ SPECIFIC = {
     # Updates: upstream's UPDATE_APP (lib.rs) checks our own repository's releases.
     'crates/ui-egui/src/lib.rs#update': [
         ('    ..craft::update::suite::VECTORCRAFT\n',
-         f'    ..craft::update::app::App::new("{NAME}", "{NAME}", "Vector illustration", "{REPO.removeprefix("https://github.com/")}")\n'),
+         f'    developer: "Creative Studio",\n    ..craft::update::app::App::new("{NAME}", "{NAME}", "Vector illustration", "{REPO.removeprefix("https://github.com/")}")\n'),
     ],
     # shortcut: upstream's panel docking (panel_docking.rs) replaced dock.rs; the docked panels don't flip sides in Arabic yet.
-    'crates/ui-egui/src/dialogs/about.rs': [
+    'crates/ui-egui/src/credits.rs': [
         ('"Part of ArtCraft. MIT OR Apache-2.0.',
          '"Based on VectorCraft by the ArtCraft team. MIT OR Apache-2.0.'),
     ],
