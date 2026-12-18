@@ -13,6 +13,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 NAME = 'rsm'
+# Our release version: the app and its updater report it (CARGO_PKG_VERSION), so it must match the
+# release tag (v<VERSION>). Raise it before tagging; upstream's own version is replaced.
+VERSION = '1.2.2'
 REPO = 'https://github.com/7mz410/CreativeStudio-rsm'
 SITE = 'https://studio.creative.ps'
 # Persisted names that saved preferences and files refer to; renaming them would break those.
@@ -399,7 +402,21 @@ def RUST_FILES():
     return [p for p in sorted(ui) + sorted((engine | visible) - ui) if p.exists() or print(f'GONE: {p.relative_to(ROOT)}')]
 
 
+def set_version() -> bool:
+    toml = ROOT / 'Cargo.toml'
+    src = toml.read_text(encoding='utf-8')
+    out = re.sub(r'(\[workspace\.package\]\nversion = )"[^"]+"', f'\\1"{VERSION}"', src, count=1)
+    if out == src:
+        return False
+    toml.write_text(out, encoding='utf-8')
+    # Cargo.lock lists the workspace crates' versions too (release builds use --locked).
+    subprocess.run(['cargo', 'update', '--workspace', '--offline', '-q'], cwd=ROOT, check=False)
+    return True
+
+
 def main():
+    if set_version():
+        print(f'version {VERSION}')
     changed = []
     for p in RUST_FILES():
         if rebrand_rust(p):
