@@ -64,8 +64,12 @@ pub(crate) fn is_diacritic(c: char) -> bool {
 pub(crate) fn paint_only(a: &CharStyle, b: &CharStyle) -> bool {
     // Exhaustive: a new attribute must explicitly keep or relax this boundary rule.
     let CharStyle {
+        // Export diagnostics do not change shaping or cluster boundaries.
+        fill_source_inks: _,
+        stroke_source_inks: _,
         font_family,
         font_style,
+        file_font_id,
         font_version,
         font_axes,
         size,
@@ -127,6 +131,7 @@ pub(crate) fn paint_only(a: &CharStyle, b: &CharStyle) -> bool {
     original_paint == normalized_paint
         && font_family == &b.font_family
         && font_style == &b.font_style
+        && file_font_id == &b.file_font_id
         && font_version == &b.font_version
         && font_axes == &b.font_axes
         && size == &b.size

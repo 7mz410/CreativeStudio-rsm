@@ -22,12 +22,15 @@ pub const TOOL_GROUPS: &[&[ToolInfo]] = &[
     &[
         t("directSelection", "Direct Selection Tool", Some("A"), "tool-direct"),
         t("groupSelection", "Group Selection Tool", None, "tool-group-select"),
+        t("selectByPath", "Select by Path Tool", None, "tool-select-by-path"),
     ],
     &[t("magicWand", "Magic Wand Tool", Some("Y"), "tool-magic-wand")],
     &[
         t("lasso", "Lasso Tool", Some("Q"), "tool-lasso"),
-        // Enclosing Lasso's tool, kept out of `addons::GROUPS` so that `all_tools` lists it once.
-        t(crate::addons::enclosing_lasso::ID, "Enclosing Lasso Tool", None, "tool-lasso"),
+        // Enclosing Lasso's and Polygonal Lasso's tools, kept out of `addons::GROUPS` so that
+        // `all_tools` lists each once.
+        t(crate::addons::enclosing_lasso::ID, "Enclosing Lasso Tool", None, "tool-lasso-enclosing"),
+        t(crate::addons::polygonal_lasso::ID, "Polygonal Lasso Tool", None, "dc-lasso-polygonal"),
     ],
     &[
         t("pen", "Pen Tool", Some("P"), "tool-pen"),
@@ -35,6 +38,8 @@ pub const TOOL_GROUPS: &[&[ToolInfo]] = &[
         t("deleteAnchor", "Delete Anchor Point Tool", Some("-"), "tool-pen-delete"),
         t("anchorPoint", "Anchor Point Tool", Some("Shift+C"), "tool-anchor"),
         t(crate::quickpen::ID, "Quick Pen Tool", Some("Alt+P"), "tool-quick-pen"),
+        // Smart Pen's tool, kept out of `addons::GROUPS` so that `all_tools` lists it once.
+        t(crate::addons::smart_pen::ID, "Smart Pen Tool", None, "spline-pointer"),
     ],
     &[t("curvature", "Curvature Tool", Some("Shift+~"), "tool-curvature")],
     &[
@@ -58,11 +63,13 @@ pub const TOOL_GROUPS: &[&[ToolInfo]] = &[
         t("rectangle", "Rectangle Tool", Some("M"), "tool-rect"),
         t("roundedRectangle", "Rounded Rectangle Tool", None, "tool-rounded-rect"),
         t("ellipse", "Ellipse Tool", Some("L"), "tool-ellipse"),
-        t(crate::circle::ID, "Circle Tool", None, "tool-circle"),
-        t(crate::curvature_circle::ID, "Curvature Circle Tool", None, "tool-curvature-circle"),
         t("polygon", "Polygon Tool", None, "tool-polygon"),
         t("star", "Star Tool", None, "tool-star"),
         t("flare", "Flare Tool", None, "tool-flare"),
+    ],
+    &[
+        t(crate::circle::ID, "Circle Tool", None, "tool-circle"),
+        t(crate::curvature_circle::ID, "Curvature Circle Tool", None, "tool-curvature-circle"),
     ],
     &[t("paintbrush", "Paintbrush Tool", Some("B"), "tool-brush"), t("blobBrush", "Blob Brush Tool", Some("Shift+B"), "tool-blob-brush")],
     &[
@@ -114,32 +121,32 @@ pub const TOOL_GROUPS: &[&[ToolInfo]] = &[
     &[t("gradient", "Gradient Tool", Some("G"), "tool-gradient")],
     &[t("eyedropper", "Eyedropper Tool", Some("I"), "tool-eyedropper"), t("measure", "Measure Tool", None, "tool-measure")],
     &[t("blend", "Blend Tool", Some("W"), "tool-blend"), t("objectsOnPath", "Objects on Path Tool", None, "tool-objects-on-path")],
-    &[t("dimension", "Dimension Tool", None, "tool-dimension")],
+    &[t("dimension", "Dimension Tool", None, "tool-dimension"), t(crate::connector::ID, "Smart Connector Tool", None, "tool-connector")],
     &[
         t("symbolSprayer", "Symbol Sprayer Tool", Some("Shift+S"), "tool-symbol"),
-        t("symbolShifter", "Symbol Shifter Tool", None, "tool-symbol"),
-        t("symbolScruncher", "Symbol Scruncher Tool", None, "tool-symbol"),
-        t("symbolSizer", "Symbol Sizer Tool", None, "tool-symbol"),
-        t("symbolSpinner", "Symbol Spinner Tool", None, "tool-symbol"),
-        t("symbolStainer", "Symbol Stainer Tool", None, "tool-symbol"),
-        t("symbolScreener", "Symbol Screener Tool", None, "tool-symbol"),
-        t("symbolStyler", "Symbol Styler Tool", None, "tool-symbol"),
+        t("symbolShifter", "Symbol Shifter Tool", None, "tool-symbol-shifter"),
+        t("symbolScruncher", "Symbol Scruncher Tool", None, "tool-symbol-scruncher"),
+        t("symbolSizer", "Symbol Sizer Tool", None, "tool-symbol-sizer"),
+        t("symbolSpinner", "Symbol Spinner Tool", None, "tool-symbol-spinner"),
+        t("symbolStainer", "Symbol Stainer Tool", None, "tool-symbol-stainer"),
+        t("symbolScreener", "Symbol Screener Tool", None, "tool-symbol-screener"),
+        t("symbolStyler", "Symbol Styler Tool", None, "tool-symbol-styler"),
     ],
     &[
         t("columnGraph", "Column Graph Tool", Some("J"), "tool-graph"),
-        t("stackedColumnGraph", "Stacked Column Graph Tool", None, "tool-graph"),
-        t("barGraph", "Bar Graph Tool", None, "tool-graph"),
-        t("stackedBarGraph", "Stacked Bar Graph Tool", None, "tool-graph"),
-        t("lineGraph", "Line Graph Tool", None, "tool-graph"),
-        t("areaGraph", "Area Graph Tool", None, "tool-graph"),
-        t("scatterGraph", "Scatter Graph Tool", None, "tool-graph"),
-        t("pieGraph", "Pie Graph Tool", None, "tool-graph"),
-        t("radarGraph", "Radar Graph Tool", None, "tool-graph"),
+        t("stackedColumnGraph", "Stacked Column Graph Tool", None, "tool-graph-stacked-column"),
+        t("barGraph", "Bar Graph Tool", None, "tool-graph-bar"),
+        t("stackedBarGraph", "Stacked Bar Graph Tool", None, "tool-graph-stacked-bar"),
+        t("lineGraph", "Line Graph Tool", None, "tool-graph-line"),
+        t("areaGraph", "Area Graph Tool", None, "tool-graph-area"),
+        t("scatterGraph", "Scatter Graph Tool", None, "tool-graph-scatter"),
+        t("pieGraph", "Pie Graph Tool", None, "tool-graph-pie"),
+        t("radarGraph", "Radar Graph Tool", None, "tool-graph-radar"),
     ],
     &[
         t("artboard", "Artboard Tool", Some("Shift+O"), "tool-artboard"),
         t("slice", "Slice Tool", Some("Shift+K"), "tool-slice"),
-        t("sliceSelection", "Slice Selection Tool", None, "tool-slice"),
+        t("sliceSelection", "Slice Selection Tool", None, "tool-slice-select"),
     ],
     &[
         t("hand", "Hand Tool", Some("H"), "tool-hand"),
@@ -162,6 +169,7 @@ pub fn tool_info(id: &str) -> Option<&'static ToolInfo> {
 /// shows on hover.
 const DESCRIPTIONS: &[(&str, &str)] = &[
     ("selection", "Selects whole objects and groups to move, resize or rotate them."),
+    ("selectByPath", "Selects objects touched along a path you drag across them."),
     ("directSelection", "Selects anchor points and path segments to reshape a path."),
     ("pen", "Draws paths point by point, with straight segments and smooth curves."),
     ("curvature", "Draws smooth curves through the points you click."),

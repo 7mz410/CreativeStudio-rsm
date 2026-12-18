@@ -303,7 +303,7 @@ impl LogLevel {
         }
     }
 
-    fn log_level(self) -> log::Level {
+    pub(crate) fn log_level(self) -> log::Level {
         match self {
             LogLevel::Error => log::Level::Error,
             LogLevel::Warn => log::Level::Warn,
@@ -336,7 +336,10 @@ pub struct Report {
 }
 
 /// The limit a run past its wall-clock deadline exceeded ([`Error::Limit`]).
-pub(crate) const TIME_BUDGET: &str = "time budget";
+pub const TIME_BUDGET: &str = "time budget";
+
+/// The limit a run that used up its instructions (fuel) exceeded ([`Error::Limit`]).
+pub const INSTRUCTION_BUDGET: &str = "instruction budget";
 
 /// When a run must stop: a deadline on the monotonic clock (`web_time::Instant`, the page's
 /// `performance.now()` in the web build).
@@ -599,7 +602,7 @@ impl Run {
             self.storage_stop = Some(match meter.stopped() {
                 Some(storage::Gate::Cancel) => Error::Cancelled,
                 Some(storage::Gate::Deadline) => Error::Limit(TIME_BUDGET.into()),
-                None => Error::Limit("instruction budget".into()),
+                None => Error::Limit(INSTRUCTION_BUDGET.into()),
             });
         }
         done.map_err(|e| storage_code(&e))
@@ -688,7 +691,7 @@ impl Run {
         }
     }
 
-    fn progress(&mut self, done: i64, total: i64) {
+    pub(crate) fn progress(&mut self, done: i64, total: i64) {
         let total = u64::try_from(total).unwrap_or(0);
         let done = u64::try_from(done).unwrap_or(0);
         let done = if total > 0 { done.min(total) } else { done };
@@ -710,12 +713,12 @@ impl Run {
         vectorcraft_doc::cancel::progress(done, total, PROGRESS_STEP);
     }
 
-    fn cancelled(&self) -> i32 {
+    pub(crate) fn cancelled(&self) -> i32 {
         i32::from(vectorcraft_doc::cancel::is_cancelled() || self.deadline.passed())
     }
 
     /// Writes the `len` bytes at `ptr` in `memory` as a line of `level` → what `vc_log` returns.
-    fn log(&mut self, level: i32, memory: &[u8], ptr: usize, len: usize) -> i32 {
+    pub(crate) fn log(&mut self, level: i32, memory: &[u8], ptr: usize, len: usize) -> i32 {
         let Some(level) = LogLevel::from_code(level) else { return LOG_BAD_LEVEL };
         let Some(bytes) = ptr.checked_add(len).and_then(|end| memory.get(ptr..end)) else { return LOG_OUTSIDE_MEMORY };
         if self.report.truncated {
@@ -781,7 +784,7 @@ fn pay_storage(caller: &mut Caller<'_, Host>, held: u64) -> std::result::Result<
     let owed = std::mem::take(&mut run.fuel_owed);
     if run.storage_stop.is_none() {
         run.storage_stop = if owed > held.saturating_add(run.fuel_left) {
-            Some(Error::Limit("instruction budget".into()))
+            Some(Error::Limit(INSTRUCTION_BUDGET.into()))
         } else if run.deadline.passed() {
             Some(Error::Limit(TIME_BUDGET.into()))
         } else if vectorcraft_doc::cancel::is_cancelled() {

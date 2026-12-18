@@ -346,7 +346,7 @@ jobs:
           # manifest.json and server/<cli>.
           mcpb() {
             d="$RUNNER_TEMP/mcpb-$1"; rm -rf "$d"; mkdir -p "$d/server" "$RUNNER_TEMP/x-$1"
-            unzip -q -o "$4" -d "$RUNNER_TEMP/x-$1"
+            case "$4" in *.tar.gz) tar -xzf "$4" -C "$RUNNER_TEMP/x-$1" ;; *) unzip -q -o "$4" -d "$RUNNER_TEMP/x-$1" ;; esac
             bin=$(find "$RUNNER_TEMP/x-$1" -type f -name "$3" | head -1)
             test -n "$bin" || { echo "::error::$3 not in $4"; exit 1; }
             install -m 755 "$bin" "$d/server/$3"
@@ -356,6 +356,7 @@ jobs:
           }
           mcpb macos-aarch64 darwin "$CLI" cli/*-macos-aarch64.zip
           mcpb windows-x64 win32 "$CLI.exe" artifacts/*-windows-x64-portable.zip
+          mcpb linux-x86_64 linux "$CLI" artifacts/*-linux-x86_64.tar.gz
           ls -l artifacts/*.mcpb
       - name: Checksums
         working-directory: artifacts

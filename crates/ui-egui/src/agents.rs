@@ -1,137 +1,269 @@
-//! Creative Studio: Help › AI Agents. AI agents (Claude, Gemini and other MCP clients) drive the app
-//! through the localhost control channel and `vectorcraft-cli mcp`. This window turns the channel
-//! on (it then also starts with the app) and adds the app's MCP server to an agent's settings.
-//! The desktop app provides the work through [`AgentsService`]; without it (the web) the window
-//! says agents need the desktop app.
+//! Agents in the open window: while the person lets agents use VectorCraft, the window serves its
+//! control channel to agents on loopback. Without the suite's `AI-MCP` flag that is VectorCraft's
+//! own consent, “Let AI agents use this window” in Preferences › AI Integrations ([`CONNECT_AGENTS`]); with the flag,
+//! the ArtCraft Launcher's *Settings › AI agents* switch naming VectorCraft. Allow Agent Control off
+//! refuses agents either way.
+//!
+//! The switch, the control server, its token and the connection file `vectorcraft-cli mcp` finds
+//! the window by are the framework's (`craft::automation::agents::AgentSwitch` and `AgentLink`).
+//! VectorCraft supplies its agent settings (saved by `prefs.agents`), answers the requests with its
+//! own control methods ([`crate::control`]) and confines every file they open or save to the agent
+//! folders: those set in Preferences › AI Integrations, or `Documents/ArtCraft/Agents/VectorCraft`
+//! for an empty one. Without a folder of a kind, that kind of access is refused.
 
-use egui::{Context, RichText};
+use std::path::PathBuf;
+use std::sync::Arc;
 
-use crate::theme::Tokens;
-use crate::{VectorcraftApp, widgets};
+use craft::automation::ControlChannel;
+use craft::automation::agents::{AgentLink, AgentLinkStatus, AgentSettings, AgentSwitch, LinkProblem};
+use craft::control::agents::{AgentFolders, folders_answer};
+use craft::ui::runtime::windows::WindowHost;
+use serde_json::{Value, json};
+use vectorcraft_engine::file_access::{self, Access, AutomationRoots};
 
-/// An agent app whose settings can list our MCP server.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum AgentApp {
-    ClaudeDesktop,
-    ClaudeCode,
-    GeminiCli,
+use crate::VectorcraftApp;
+
+/// The id the ArtCraft Launcher's app list names VectorCraft by (its catalog id).
+pub const LAUNCHER_APP_ID: &str = "vectorcraft";
+/// The app's name in messages and its default agent folder (`Documents/ArtCraft/Agents/VectorCraft`).
+pub const APP_NAME: &str = "rsm";
+/// The Preferences page of the agent settings, and the key they sit under in its draft.
+pub const PAGE: &str = "integrations";
+/// The page's title in Preferences, as PhotoCraft names it.
+pub const PAGE_TITLE: &str = "AI Integrations";
+
+/// The key of “Let AI agents use this window” in the saved agent settings and in `prefs.agents`: without the suite's
+/// `AI-MCP` flag, agents may use the open window (off by default). With the flag the launcher's
+/// switch decides instead. `vectorcraft-cli mcp` reads the same key, so both agree.
+pub const CONNECT_AGENTS: &str = "connectAgents";
+
+/// Saves the agent settings and “Let AI agents use this window” ([`CONNECT_AGENTS`]) where `vectorcraft-cli mcp`
+/// reads them; `Err` says why it couldn't.
+pub type SaveFn = Box<dyn Fn(&AgentSettings, bool) -> Result<(), String>>;
+
+/// Reads the saved agent settings and “Let AI agents use this window” again when they changed
+/// since the last read (another VectorCraft window on the same settings folder may have saved
+/// them); `None` when nothing changed.
+pub type ReloadFn = Box<dyn Fn() -> Option<(AgentSettings, bool)>>;
+
+/// The agents link of the open window.
+pub struct Agents {
+    /// The link; `None` while the launch options (`--control`) manage the control channel.
+    link: Option<AgentLink>,
+    /// The status shown while the launch options manage the control channel.
+    launch: AgentLinkStatus,
+    switch: AgentSwitch,
+    settings: AgentSettings,
+    /// “Let AI agents use this window” ([`CONNECT_AGENTS`]).
+    connect_agents: bool,
+    save: SaveFn,
+    /// Follows what another window saves ([`Self::with_reload`]).
+    reload: Option<ReloadFn>,
+    default_folder: Option<PathBuf>,
 }
 
-impl AgentApp {
-    pub const ALL: [AgentApp; 3] = [AgentApp::ClaudeDesktop, AgentApp::ClaudeCode, AgentApp::GeminiCli];
-
-    pub fn label(self) -> &'static str {
-        match self {
-            AgentApp::ClaudeDesktop => "Claude Desktop",
-            AgentApp::ClaudeCode => "Claude Code",
-            AgentApp::GeminiCli => "Gemini CLI",
+impl Agents {
+    /// The link for the window, keeping its token and connection file in `settings_dir` and naming
+    /// `app` (the version string) in the connection file, following `switch` with the saved
+    /// `settings`; `save` stores the settings when `prefs.agents` changes them.
+    pub fn new(settings_dir: Option<PathBuf>, app: String, switch: AgentSwitch, settings: AgentSettings, save: SaveFn) -> Self {
+        Self {
+            link: Some(AgentLink::new(settings_dir, app)),
+            launch: AgentLinkStatus::default(),
+            switch,
+            settings,
+            connect_agents: false,
+            save,
+            reload: None,
+            default_folder: craft::control::agents::default_folder(APP_NAME),
         }
+    }
+
+    /// `on` is the saved “Let AI agents use this window” ([`CONNECT_AGENTS`]).
+    pub fn with_connect_agents(mut self, on: bool) -> Self {
+        self.connect_agents = on;
+        self
+    }
+
+    /// Each pass first takes the settings `reload` read when they were saved elsewhere, so turning
+    /// agents off in one window stops them in every window on the same settings folder.
+    pub fn with_reload(mut self, reload: ReloadFn) -> Self {
+        self.reload = Some(reload);
+        self
+    }
+
+    /// The window was started with `--control`, listening on `port` (none when it couldn't): that
+    /// channel serves the whole run, the link stays off and Preferences says the launch options
+    /// manage it.
+    pub fn launched_with_control(mut self, port: Option<u16>) -> Self {
+        self.link = None;
+        self.launch.port = port;
+        self.launch.launch_flags = true;
+        self
+    }
+
+    /// `default` replaces the default agent folder (tests).
+    pub fn with_default_folder(mut self, default: Option<PathBuf>) -> Self {
+        self.default_folder = default;
+        self
+    }
+
+    /// The saved agent settings.
+    pub fn settings(&self) -> &AgentSettings {
+        &self.settings
+    }
+
+    /// Where the link stands, for Preferences and `ui.inspect`.
+    pub fn status(&self) -> &AgentLinkStatus {
+        self.link.as_ref().map_or(&self.launch, AgentLink::status)
+    }
+
+    /// The suite's `AI-MCP` flag: the launcher's switch decides, and Preferences shows its state.
+    pub fn mcp_flag(&self) -> bool {
+        self.switch.mcp_flag()
+    }
+
+    /// Whether agents may use VectorCraft now: with the `AI-MCP` flag the launcher's switch,
+    /// without it “Let AI agents use this window” ([`CONNECT_AGENTS`]). Allow Agent Control off still refuses them
+    /// either way.
+    pub fn allowed(&self) -> bool {
+        self.switch.allows(self.connect_agents)
+    }
+
+    /// The saved settings with “Let AI agents use this window”, as `prefs.agents` answers and Preferences edits them.
+    fn saved(&self) -> Value {
+        let mut value = serde_json::to_value(&self.settings).unwrap_or_else(|_| json!({}));
+        if let Some(o) = value.as_object_mut() {
+            o.insert(CONNECT_AGENTS.into(), json!(self.connect_agents));
+        }
+        value
+    }
+
+    /// Saves `settings` and “Let AI agents use this window”; the link applies them on the next pass.
+    fn set(&mut self, settings: AgentSettings, connect_agents: bool) -> Result<(), String> {
+        (self.save)(&settings, connect_agents)?;
+        self.settings = settings;
+        self.connect_agents = connect_agents;
+        Ok(())
     }
 }
 
-/// What the desktop app does for this window.
-pub trait AgentsService {
-    /// Is the control channel allowed (it then starts with the app)?
-    fn enabled(&self) -> bool;
-    /// Allow or stop agents: saves the choice and starts the channel now when allowing it.
-    /// Returns the requests of a channel it started.
-    fn set_enabled(&mut self, on: bool) -> Result<Option<std::sync::mpsc::Receiver<crate::control::ControlRequest>>, String>;
-    /// Is our MCP server in this agent app's settings?
-    fn connected_to(&self, app: AgentApp) -> bool;
-    /// Add our MCP server to this agent app's settings.
-    fn connect(&mut self, app: AgentApp) -> Result<(), String>;
-    /// The settings snippet for other MCP clients.
-    fn snippet(&self) -> String;
+/// What agent requests may open and save with `settings`: the agent folders (`default` for an empty
+/// setting), or nothing. `Err` says why a folder can't be used.
+fn roots_for(settings: &AgentSettings, default: Option<&std::path::Path>) -> Result<Arc<AutomationRoots>, String> {
+    let folders = settings.folders_with(default);
+    let read: Vec<&std::path::Path> = folders.read.as_deref().into_iter().collect();
+    let write: Vec<&std::path::Path> = folders.write.as_deref().into_iter().collect();
+    Ok(AutomationRoots::new(&read, &write)?.unwrap_or_else(AutomationRoots::none))
 }
 
-fn open_id() -> egui::Id {
-    egui::Id::unique("studio_agents_open")
+/// `agent.folders`: the folders the request's own automation roots let it open and save in, as the
+/// `agent_folders` tool shows them, with `read_folders` / `write_folders` listing every folder of a
+/// kind that has several (`--automation-read-root` given twice). Roots that grant nothing (a saved
+/// folder the window can't use) list no folder; a request that isn't confined says so.
+pub(crate) fn folders(roots: Option<&AutomationRoots>) -> Value {
+    let Some(roots) = roots else {
+        return json!({"read_folder": null, "write_folder": null, "unrestricted": true});
+    };
+    let (read, write): (Vec<&std::path::Path>, Vec<&std::path::Path>) =
+        (roots.folders(Access::Read).collect(), roots.folders(Access::Write).collect());
+    let mut folders = AgentFolders::default();
+    folders.read = read.first().map(|p| p.to_path_buf());
+    folders.write = write.first().map(|p| p.to_path_buf());
+    let mut answer = folders_answer(&folders);
+    for (key, all) in [("read_folders", &read), ("write_folders", &write)] {
+        if all.len() > 1
+            && let Some(o) = answer.as_object_mut()
+        {
+            o.insert(key.into(), json!(all.iter().map(|p| p.to_string_lossy()).collect::<Vec<_>>()));
+        }
+    }
+    answer
 }
 
-/// Help › AI Agents… asked for the window (commands have no egui context; the next frame opens it).
-static OPEN: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
-
-/// Help › AI Agents…
-pub fn open() {
-    OPEN.store(true, std::sync::atomic::Ordering::Relaxed);
-}
-
-/// The window, while it is open.
-pub fn show(app: &mut VectorcraftApp, ctx: &Context) {
-    let asked = OPEN.swap(false, std::sync::atomic::Ordering::Relaxed);
-    let mut open = asked || ctx.data(|d| d.get_temp::<bool>(open_id())).unwrap_or(false);
-    if !open {
+/// Once per pass: brings the link in line with the agents' consent and the saved settings. The
+/// control server starts, moves or stops; while it runs, its requests are the app's control channel
+/// and run inside the agent folders ([`VectorcraftApp::run_control`]).
+pub(crate) fn sync(app: &mut VectorcraftApp, ctx: &egui::Context) {
+    let Some(agents) = app.agents.as_mut() else { return };
+    if let Some((settings, connect_agents)) = agents.reload.as_ref().and_then(|reload| reload()) {
+        agents.settings = settings;
+        agents.connect_agents = connect_agents;
+    }
+    let allowed = agents.allowed();
+    let Some(link) = agents.link.as_mut() else { return };
+    let update = link.sync(allowed.then_some(&agents.settings), &WindowHost::of(ctx));
+    if update.stopped {
+        app.channel = None;
+        app.deferred_control = None;
+    }
+    if let Some(requests) = update.requests {
+        app.channel = Some(ControlChannel::new(requests));
+    }
+    if !update.changed {
         return;
     }
-    let t = Tokens::get(ctx);
-    let mut started = None;
-    let mut error: Option<String> = ctx.data(|d| d.get_temp(egui::Id::unique("studio_agents_error")));
-    egui::Window::new(tl!("AI Agents"))
-        .id(egui::Id::unique("studio_agents"))
-        .open(&mut open)
-        .resizable(false)
-        .collapsible(false)
-        .default_width(420.0)
-        .show(ctx, |ui| {
-            ui.set_width(420.0);
-            // One short line each: wrapped Arabic lines would show in the wrong order (bidi.rs).
-            ui.label(tl!("AI agents such as Claude and Gemini can work in this app while you watch."));
-            ui.label(tl!("They connect on this computer only."));
-            ui.add_space(10.0);
-            let Some(svc) = app.services.agents.as_mut() else {
-                ui.label(RichText::new(tl!("Agents need the desktop app.")).color(t.text_dim));
-                return;
-            };
-            let on = !svc.enabled();
-            if widgets::check(ui, tl!("Allow AI agents to control this app"), !on, true) {
-                match svc.set_enabled(on) {
-                    Ok(rx) => {
-                        started = rx;
-                        error = None;
-                    }
-                    Err(e) => error = Some(e),
-                }
-            }
-            if svc.enabled() {
-                ui.label(RichText::new(tl!("Agents can connect now.")).color(t.accent));
-            }
-            ui.add_space(12.0);
-            ui.label(RichText::new(tl!("Connect an agent app")).strong());
-            ui.label(RichText::new(tl!("Adds this app to the agent's settings.")).color(t.text_dim));
-            ui.label(RichText::new(tl!("Restart the agent app afterwards.")).color(t.text_dim));
-            ui.add_space(4.0);
-            for a in AgentApp::ALL {
-                ui.horizontal(|ui| {
-                    ui.label(a.label());
-                    if svc.connected_to(a) {
-                        ui.label(RichText::new(tl!("Connected")).color(t.accent));
-                    } else if ui.button(tl!("Connect")).clicked() {
-                        error = svc.connect(a).err();
-                    }
-                });
-            }
-            ui.add_space(8.0);
-            ui.label(RichText::new(tl!("Other agents")).strong());
-            ui.label(RichText::new(tl!("Add this to the agent's MCP settings:")).color(t.text_dim));
-            let mut s = svc.snippet();
-            ui.add(egui::TextEdit::multiline(&mut s).code_editor().desired_rows(4).desired_width(f32::INFINITY));
-            if let Some(e) = &error {
-                ui.add_space(6.0);
-                ui.label(RichText::new(e).color(t.error));
-            }
-        });
-    ctx.data_mut(|d| {
-        d.insert_temp(open_id(), open);
-        match &error {
-            Some(e) => {
-                d.insert_temp(egui::Id::unique("studio_agents_error"), e.clone());
-            }
-            None => {
-                d.remove::<String>(egui::Id::unique("studio_agents_error"));
-            }
-        }
+    app.automation_roots = Some(if link.status().port.is_none() {
+        AutomationRoots::none()
+    } else {
+        // Opened only when something changed: the default folder is created on the way.
+        roots_for(&agents.settings, agents.default_folder.as_deref()).unwrap_or_else(|e| {
+            link.note(LinkProblem::App(format!("Agents can't open or save files: {e}")));
+            AutomationRoots::none()
+        })
     });
-    if let Some(rx) = started {
-        app.set_control(rx);
-    }
 }
+
+/// The keys `prefs.agents` takes.
+const KEYS: [&str; 6] = [CONNECT_AGENTS, "allowAgentControl", "controlPort", "readRoot", "writeRoot", "whenAppClosed"];
+
+/// `prefs.agents`: the agent settings of Preferences › AI Integrations, the link's status and the
+/// launcher's switch. `{connectAgents?, allowAgentControl?, controlPort?, readRoot?, writeRoot?, whenAppClosed?}` changes and saves those
+/// settings first. Agents can't change them: their requests run confined to the agent folders, and
+/// widening those is the person's choice. A control client started without automation roots can't
+/// change them either.
+pub(crate) fn command(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
+    let automated = app.automation_is_acting() || file_access::current().is_some();
+    let Some(agents) = app.agents.as_mut() else {
+        return Err("agents can't use this window: it keeps no preferences (VECTORCRAFT_NO_PREFS), or it is a nightly".into());
+    };
+    let given = p.as_object().filter(|o| !o.is_empty());
+    if let Some(given) = given {
+        if let Some(unknown) = given.keys().find(|k| !KEYS.contains(&k.as_str())) {
+            return Err(format!("unknown agent setting `{unknown}` ({})", KEYS.join(", ")));
+        }
+        if automated {
+            return Err("agents can't change the agent settings: the person sets them in Preferences › AI Integrations".into());
+        }
+        let mut given = given.clone();
+        let connect = match given.remove(CONNECT_AGENTS) {
+            None => agents.connect_agents,
+            Some(Value::Bool(on)) => on,
+            Some(other) => return Err(format!("{CONNECT_AGENTS} must be true or false, not {other}")),
+        };
+        let mut next = serde_json::to_value(agents.settings()).map_err(|e| e.to_string())?;
+        if let Some(next) = next.as_object_mut() {
+            next.extend(given);
+        }
+        let next: AgentSettings = serde_json::from_value(next).map_err(|e| format!("bad agent setting: {e}"))?;
+        if next.control_port > u32::from(u16::MAX) {
+            return Err(format!("controlPort must be 0 to {}, not {}", u16::MAX, next.control_port));
+        }
+        agents.set(next, connect)?;
+    }
+    Ok(json!({"settings": agents.saved(), "status": agents.status(), "allowed": agents.allowed(), "mcpFlag": agents.mcp_flag()}))
+}
+
+/// The agent settings as Preferences shows them: under [`PAGE`] in its draft.
+pub(crate) fn draft_value(app: &VectorcraftApp) -> Option<Value> {
+    Some(app.agents.as_ref()?.saved())
+}
+
+/// What Preferences' Agents page needs each pass: the link's status and the suite's `AI-MCP` flag.
+pub(crate) fn page_state(app: &VectorcraftApp) -> Option<(AgentLinkStatus, bool)> {
+    let agents = app.agents.as_ref()?;
+    Some((agents.status().clone(), agents.mcp_flag()))
+}
+
+#[cfg(test)]
+mod tests;

@@ -2,7 +2,8 @@
 
 use serde_json::{Value, json};
 
-use super::pdf::DEFAULT_PRESET;
+use vectorcraft_pdf::{APP, default_preset_name};
+
 use super::*;
 
 fn session(artboards: usize) -> Session {
@@ -33,6 +34,28 @@ fn as_export(p: &Value) -> Value {
     let mut o = p.as_object().cloned().unwrap_or_default();
     o.insert("format".into(), json!("pdf"));
     Value::Object(o)
+}
+
+#[test]
+fn pdf_preparation_reports_lobe_fallbacks_only_on_exported_pages() {
+    use craft_geom::{Rect, shapes};
+    use vectorcraft_doc::{Appearance, Document, Effect, Node};
+    use vectorcraft_render::effects::stroke::{STROKE_OUTLINE_LOBES, with_trim_inner_lobes};
+
+    for (x, on_page) in [(30.0, true), (700.0, false)] {
+        let mut doc = Document::new(100.0, 100.0);
+        doc.raster_effects_ppi = 72.0;
+        let mut art = Node::path(doc.alloc_id(), shapes::rectangle(Rect::new(x, 30.0, x + 12.0, 42.0)), Appearance::default_art());
+        // Simulate a fallback from Outline Stroke on art that still needs raster preparation.
+        art.extras_mut().baked_stroke_lobes = true;
+        art.appearance.effects.push(Effect { id: "blur.radial".into(), params: json!({"amount": 4, "quality": "draft"}), visible: true });
+        doc.insert(Some(doc.layers[0].id), 0, art).unwrap();
+        for p in [json!({"preserveEditing": false, "thumbnails": false, "range": "all"}), json!({"preserveEditing": false, "thumbnails": false})] {
+            let (bytes, notes) = with_trim_inner_lobes(true, || super::pdf::encode("document.exportPdf", &doc, &p)).unwrap();
+            assert_eq!(pages(&bytes), 1);
+            assert_eq!(notes.iter().any(|n| n.text == STROKE_OUTLINE_LOBES), on_page, "source x={x}, {p}");
+        }
+    }
 }
 
 #[test]
@@ -310,7 +333,7 @@ fn bad_options_are_refused() {
 #[test]
 fn options_apply_over_the_preset() {
     let mut s = session(1);
-    let a = b64(&export(&mut s, json!({"preset": DEFAULT_PRESET, "compression": {"compressText": false}})));
+    let a = b64(&export(&mut s, json!({"preset": default_preset_name(APP), "compression": {"compressText": false}})));
     let b = b64(&export(&mut s, json!({"preset": "default"})));
     assert!(a.len() > b.len(), "content streams left uncompressed");
     assert!(String::from_utf8_lossy(&a).contains(" re") || String::from_utf8_lossy(&a).contains(" l"));
@@ -499,7 +522,7 @@ fn pdf_settings_summarise_changes_and_warnings() {
     let mut s = Session::new();
     let v = s.execute("document.pdfSettings", &json!({})).unwrap();
     assert_eq!(v["settings"]["compatibility"], "1.7");
-    assert_eq!(v["presets"][0], DEFAULT_PRESET);
+    assert_eq!(v["presets"][0], default_preset_name(APP));
     assert_eq!(v["changed"], json!([]));
     assert_eq!(v["warnings"], json!([]));
     let p = json!({"compatibility": "1.5", "compression": {"compressText": false}, "createLayers": true, "security": {"copy": false, "openPassword": ""}});
@@ -536,6 +559,50 @@ fn pdf_settings_summarise_changes_and_warnings() {
 }
 
 #[test]
+fn document_check_refuses_unknown_pdf_options() {
+    let s = Session::new();
+    let params = json!({"compatiblity": "1.5"});
+    let error = pdf::document_check(&s, "document.pdfSettings", &params).err().expect("the misspelled option is refused");
+    assert!(error.to_string().contains("`compatiblity`"), "{error}");
+}
+
+#[test]
+fn a_canceled_pdf_draws_no_page_thumbnail() {
+    use vectorcraft_doc::cancel;
+
+    let s = session(2);
+    let doc = &s.doc().unwrap().doc;
+    let token = cancel::CancelToken::new();
+    let opts = vectorcraft_pdf::PdfOptions::default();
+    let thumbnails = || cancel::scope(&token, None, || pdf::thumbnails(doc, &opts));
+    assert_eq!(thumbnails().unwrap().len(), 2);
+    token.cancel();
+    assert!(matches!(thumbnails(), Err(vectorcraft_pdf::PdfError::Cancelled)));
+}
+
+#[test]
+fn a_canceled_pdf_does_not_write_its_editing_data() {
+    use vectorcraft_doc::cancel;
+
+    let s = session(2);
+    let doc = &s.doc().unwrap().doc;
+    let token = cancel::CancelToken::new();
+    let wrote = std::cell::Cell::new(false);
+    let encode = || {
+        let native = || {
+            wrote.set(true);
+            Ok(vectorcraft_format::save(doc, false))
+        };
+        cancel::scope(&token, None, || pdf::encode_carrying("document.exportPdf", doc, &json!({}), native, || Ok(None)))
+    };
+    encode().unwrap();
+    assert!(wrote.replace(false), "the default preset embeds the editing data");
+    token.cancel();
+    assert!(matches!(encode(), Err(EngineError::Cancelled)));
+    assert!(!wrote.get(), "the editing data is not written");
+}
+
+#[test]
 fn formats_list_the_pdf_options() {
     let mut s = Session::new();
     let v = s.execute("document.formats", &json!({})).unwrap();
@@ -544,5 +611,5 @@ fn formats_list_the_pdf_options() {
         assert!(pdf["options"].get(k).is_some(), "{k}");
     }
     assert_eq!(pdf["options"]["compatibility"]["default"], "1.7");
-    assert_eq!(pdf["options"]["preset"]["default"], DEFAULT_PRESET);
+    assert_eq!(pdf["options"]["preset"]["default"], default_preset_name(APP));
 }

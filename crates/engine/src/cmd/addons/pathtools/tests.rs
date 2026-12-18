@@ -1,12 +1,12 @@
 //! Path Precision Tools' commands: each one undo step, bad params refused, and the tools' gestures
 //! through the session.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
+use craft_geom::shapes::CornerKind;
+use craft_geom::{AnchorKind, PathData, Point, SubPath};
 use serde_json::{Value, json};
 use vectorcraft_doc::{LiveCorners, LiveShape, NodeId};
-use vectorcraft_geom::shapes::CornerKind;
-use vectorcraft_geom::{AnchorKind, PathData, Point, SubPath};
 use vectorcraft_tools::{Action, Overlay, PointerEvent, PointerKind};
 
 use crate::{Session, ViewInfo};
@@ -237,6 +237,7 @@ fn add_points_splits_selected_segments_evenly() {
     let n = steps(&s);
     assert_eq!(s.execute("addon.pathtools.addPoints", &json!({"count": 3})).unwrap()["added"], json!(3));
     let xs: Vec<f64> = path(&s, l).anchors().map(|(_, _, a)| a.p.x).collect();
+    assert_eq!(xs.len(), 5, "{xs:?}");
     assert!(xs.iter().zip([0.0, 25.0, 50.0, 75.0, 100.0]).all(|(x, w)| (x - w).abs() < 1e-3), "{xs:?}");
     assert_eq!(steps(&s), n + 1);
     refuses(&mut s, "addon.pathtools.addPoints", &[json!({"count": 0}), json!({"count": 101}), json!({"count": 1.5})]);
@@ -424,7 +425,7 @@ fn crossings_add_anchors_on_each_subpath_of_a_compound_path() {
 // ---------- Parametric Shape Tool ----------
 
 /// The parametric shape object `id` is now, as the tool reads it.
-fn shape_of(s: &Session, id: NodeId) -> Option<vectorcraft_pathops::addons::pathtools::shapes::ParametricShape> {
+fn shape_of(s: &Session, id: NodeId) -> Option<craft_pathops::addons::pathtools::shapes::ParametricShape> {
     vectorcraft_tools::addons::parametric_shape::read(s.doc().unwrap().doc.node(id).unwrap())
 }
 
@@ -474,6 +475,171 @@ fn set_changes_the_numbers_in_one_step_and_nothing_without_a_change() {
     assert_eq!(path(&s, id).anchor_count(), 7);
     s.execute("edit.undo", &json!({})).unwrap();
     assert_eq!(path(&s, id).anchor_count(), 16);
+}
+
+#[test]
+fn set_keeps_the_reference_point_of_the_bounding_box_in_place() {
+    let mut s = session();
+    let corner = |s: &Session, id: NodeId, i: usize| s.transform_box(&[id]).unwrap().reference_point(i);
+    // (kind, its own rotation, a turn with object.rotate, which turns its bounding box too)
+    for (kind, rotation, turn) in [
+        ("rectangle", 0.0, 0.0),
+        ("rectangle", 30.0, 0.0),
+        ("rectangle", 180.0, 0.0),
+        ("rectangle", 0.0, 30.0),
+        ("star", 0.0, 0.0),
+        ("heart", 0.0, 0.0),
+    ] {
+        let r = s.execute("addon.pathtools.shape.create", &json!({"kind": kind, "center": [200, 150], "rotation": rotation})).unwrap();
+        let id = id_of(&r);
+        if turn != 0.0 {
+            s.execute("object.rotate", &json!({"angle": turn, "origin": [200, 150]})).unwrap();
+        }
+        assert!((s.transform_box(&[id]).unwrap().angle - turn).abs() < 1e-9, "the box follows its stored angle");
+        // Each of the box's nine references stays fixed while its width and height change.
+        for refi in 0..9 {
+            for key in ["width", "height"] {
+                let (before, was) = (shape_of(&s, id).unwrap(), corner(&s, id, refi));
+                let grown = if key == "width" { before.width } else { before.height } + 10.0;
+                s.execute("addon.pathtools.shape.set", &json!({"id": id.0, key: grown, "reference": refi})).unwrap();
+                let moved = corner(&s, id, refi).distance(was);
+                assert!(moved < 1e-6, "{kind} at {rotation}°, reference {refi}, {key}: the point moved {moved} pt");
+                let after = shape_of(&s, id).unwrap();
+                assert!((if key == "width" { after.width } else { after.height } - grown).abs() < 1e-9, "{kind}, {key}: the new size");
+            }
+        }
+        // Without a reference point, and with an explicit center, the old rules hold.
+        s.execute("addon.pathtools.shape.set", &json!({"id": id.0, "width": 80})).unwrap();
+        let c = shape_of(&s, id).unwrap().center;
+        s.execute("addon.pathtools.shape.set", &json!({"id": id.0, "width": 120})).unwrap();
+        assert!(shape_of(&s, id).unwrap().center.distance(c) < 1e-9, "the center stays by default");
+        s.execute("addon.pathtools.shape.set", &json!({"id": id.0, "width": 60, "center": [10, 20], "reference": 0})).unwrap();
+        assert!(shape_of(&s, id).unwrap().center.distance(Point::new(10.0, 20.0)) < 1e-9, "a center given wins");
+    }
+    let id = star(&mut s);
+    refuses(
+        &mut s,
+        "addon.pathtools.shape.set",
+        &[
+            json!({"id": id.0, "width": 50, "reference": -1}),
+            json!({"id": id.0, "width": 50, "reference": 1.5}),
+            json!({"id": id.0, "width": 50, "reference": 9}),
+            json!({"id": id.0, "width": 50, "reference": 9.0}),
+        ],
+    );
+    // A whole number written with a decimal point picks the same point.
+    s.execute("addon.pathtools.shape.set", &json!({"id": id.0, "width": 50, "reference": 8.0})).unwrap();
+    let written_whole = shape_of(&s, id).unwrap();
+    s.execute("edit.undo", &json!({})).unwrap();
+    s.execute("addon.pathtools.shape.set", &json!({"id": id.0, "width": 50, "reference": 8})).unwrap();
+    assert!(shape_of(&s, id).unwrap().center.distance(written_whole.center) < 1e-9, "`8.0` and `8` pick the same point");
+    s.execute("edit.undo", &json!({})).unwrap();
+    // With Use Preview Bounds the point is on the box as drawn: a star's stroked tips reach past
+    // its anchors by more as the star is stretched, so the drawn box and the anchors' box move apart.
+    s.prefs.use_preview_bounds = true;
+    let stroked = id_of(&s.execute("addon.pathtools.shape.create", &json!({"kind": "star", "center": [300, 300], "count": 5})).unwrap());
+    s.execute("paint.setStroke", &json!({"ids": [stroked.0], "color": "#000000"})).unwrap();
+    s.execute("stroke.set", &json!({"ids": [stroked.0], "weight": 12})).unwrap();
+    let geometric = |s: &Session, i: usize| s.doc().unwrap().doc.oriented_bounds(&[stroked], false).unwrap().reference_point(i);
+    for refi in [0, 2, 6, 8] {
+        let (was, anchors_were) = (corner(&s, stroked, refi), geometric(&s, refi));
+        let wide = shape_of(&s, stroked).unwrap().width * 2.5;
+        s.execute("addon.pathtools.shape.set", &json!({"id": stroked.0, "width": wide, "reference": refi})).unwrap();
+        let moved = corner(&s, stroked, refi).distance(was);
+        assert!(moved < 1e-6, "stroked star, reference {refi}: the drawn box's point moved {moved} pt");
+        assert!(geometric(&s, refi).distance(anchors_were) > 1e-3, "reference {refi}: the anchors' box is not the one kept");
+        s.execute("edit.undo", &json!({})).unwrap();
+    }
+    s.prefs.use_preview_bounds = false;
+    // A shape set by id, not selected, that the edit would take past the coordinate limit.
+    let edge = id_of(&s.execute("addon.pathtools.shape.create", &json!({"kind": "rectangle", "center": [3_999_900, 100]})).unwrap());
+    select(&mut s, &[]);
+    refuses(
+        &mut s,
+        "addon.pathtools.shape.set",
+        &[json!({"id": edge.0, "width": 180, "reference": 0}), json!({"id": edge.0, "center": [3_999_990, 100]})],
+    );
+    s.execute("addon.pathtools.shape.set", &json!({"id": edge.0, "width": 180, "reference": 2})).unwrap();
+}
+
+#[test]
+fn set_takes_a_linked_mask_and_placed_gradient_with_the_shape() {
+    let mut s = session();
+    let id =
+        id_of(&s.execute("addon.pathtools.shape.create", &json!({"kind": "rectangle", "center": [200, 150], "width": 100, "height": 60})).unwrap());
+    s.execute("paint.setFill", &json!({"ids": [id.0], "gradient": {"kind": "linear"}})).unwrap();
+    s.execute("paint.setGradientGeom", &json!({"ids": [id.0], "start": [170, 150], "end": [230, 150]})).unwrap();
+    let m = id_of(&s.execute("shape.rectangle", &json!({"x": 160, "y": 130, "width": 40, "height": 40})).unwrap());
+    s.execute("transparency.makeOpacityMask", &json!({"ids": [id.0, m.0]})).unwrap();
+    // Where the mask art and the gradient's vector sit in the shape's own frame: the same before and after.
+    let local = |s: &Session| {
+        let n = s.doc().unwrap().doc.node(id).unwrap().clone();
+        let frame = shape_of(s, id).unwrap();
+        let to_local = craft_geom::Affine::scale_non_uniform(1.0 / frame.width, 1.0 / frame.height) * frame.frame().inverse();
+        let mask = n.extras().mask.as_deref().unwrap().art.geometric_bounds().unwrap();
+        let vectorcraft_color::Paint::Gradient(g) = n.appearance.fill_paint() else { panic!("a gradient fill") };
+        let geom = g.geom.unwrap();
+        [to_local * mask.center(), to_local * geom.start, to_local * geom.end]
+    };
+    let was = local(&s);
+    for edit in [
+        json!({"center": [320, 260]}),
+        json!({"width": 180}),
+        json!({"rotation": 90}),
+        json!({"height": 90, "reference": 0}),
+        json!({"count": 6, "kind": "polygon"}),
+    ] {
+        let mut p = edit.clone();
+        p["id"] = json!(id.0);
+        s.execute("addon.pathtools.shape.set", &p).unwrap();
+        for (now, then) in local(&s).iter().zip(&was) {
+            assert!(now.distance(*then) < 1e-9, "{edit}: moved off the shape to {now:?} from {then:?}");
+        }
+    }
+    // With Scale Strokes & Effects on, a new size scales the stroke as a transform does; off, it keeps its weight.
+    let weight = |s: &Session| s.doc().unwrap().doc.node(id).unwrap().appearance.stroke_width();
+    s.execute("stroke.set", &json!({"ids": [id.0], "weight": 4})).unwrap();
+    s.execute("addon.pathtools.shape.set", &json!({"id": id.0, "width": 360, "height": 180, "strokes": false})).unwrap();
+    assert!((weight(&s) - 4.0).abs() < 1e-9);
+    s.execute("addon.pathtools.shape.set", &json!({"id": id.0, "width": 720, "height": 360, "strokes": true})).unwrap();
+    assert!(weight(&s) > 4.0 + 1.0, "the stroke scaled with the shape");
+    refuses(&mut s, "addon.pathtools.shape.set", &[json!({"id": id.0, "width": 50, "strokes": "yes"})]);
+}
+
+#[test]
+fn a_slice_cuts_the_shape_through_its_center_in_one_step() {
+    let mut s = session();
+    let n = steps(&s);
+    let r = s
+        .execute(
+            "addon.pathtools.shape.create",
+            &json!({"kind": "ellipse", "center": [200, 150], "width": 100, "height": 60, "sliceStart": 0, "sliceEnd": 90}),
+        )
+        .unwrap();
+    let id = id_of(&r);
+    assert_eq!(steps(&s), n + 1, "one undo step");
+    assert_eq!((r["shape"]["sliceStart"].clone(), r["shape"]["sliceEnd"].clone()), (json!(0.0), json!(90.0)));
+    // The top right quarter, from the center.
+    let b = path(&s, id).bounds().unwrap();
+    assert!((b.x0 - 200.0).abs() < 1e-9 && (b.x1 - 250.0).abs() < 1e-9 && (b.y0 - 120.0).abs() < 1e-9 && (b.y1 - 150.0).abs() < 1e-9, "{b:?}");
+    assert_eq!(path(&s, id).subpaths[0].anchors[0].p, Point::new(200.0, 150.0));
+    // Turned the other way round: the three quarters left, one more step; moving keeps the slice.
+    s.execute("addon.pathtools.shape.set", &json!({"id": id.0, "sliceStart": 90, "sliceEnd": 0})).unwrap();
+    assert_eq!(steps(&s), n + 2);
+    let b = path(&s, id).bounds().unwrap();
+    assert!((b.x0 - 150.0).abs() < 1e-9 && (b.y1 - 180.0).abs() < 1e-9, "{b:?}");
+    s.execute("object.move", &json!({"dx": 10, "dy": 0})).unwrap();
+    assert_eq!(shape_of(&s, id).map(|g| (g.slice_start, g.slice_end)), Some((90.0, 0.0)));
+    // The same start and end: the whole ellipse again.
+    s.execute("addon.pathtools.shape.set", &json!({"id": id.0, "sliceEnd": 90})).unwrap();
+    assert_eq!(path(&s, id).anchor_count(), 4);
+    s.execute("edit.undo", &json!({})).unwrap();
+    assert!(path(&s, id).anchor_count() > 4, "undo brings the slice back");
+    refuses(
+        &mut s,
+        "addon.pathtools.shape.set",
+        &[json!({"id": id.0, "sliceStart": -10}), json!({"id": id.0, "sliceEnd": 361}), json!({"id": id.0, "sliceEnd": "90"})],
+    );
 }
 
 #[test]
@@ -750,8 +916,10 @@ fn corner_items_take_their_documented_keys() {
     assert_eq!(drawn(&s, id, 2), 6.0);
     let r = s.execute("addon.pathtools.cornerRemove", &json!({"items": [{"id": i, "anchors": [0]}]})).unwrap();
     assert_eq!((r["corners"].clone(), drawn(&s, id, 0), drawn(&s, id, 2)), (json!(1), 0.0, 6.0));
-    // A null `ids` beside `items` counts as not given.
-    s.execute("addon.pathtools.cornerRemove", &json!({"items": [{"id": i}], "ids": null})).unwrap();
+    // A null `ids` beside `items` is refused and changes nothing.
+    assert!(s.execute("addon.pathtools.cornerRemove", &json!({"items": [{"id": i}], "ids": null})).is_err());
+    assert_eq!(drawn(&s, id, 2), 6.0);
+    s.execute("addon.pathtools.cornerRemove", &json!({"items": [{"id": i}]})).unwrap();
     assert_eq!(drawn(&s, id, 2), 0.0);
 }
 
@@ -1084,6 +1252,159 @@ fn the_tangent_circle_tool_keeps_its_first_segment_when_drawing_fails() {
     at(&mut s, PointerKind::Up, 200.0, 139.0).unwrap();
     assert_eq!(steps(&s), n + 1, "one undo step");
     assert!(!shown(&mut s), "the first segment is forgotten once the circle is drawn");
+}
+
+/// With Add Points to Existing Paths on, the Tangent Circle tool's circle and an anchor point where
+/// it touches each line are one undo step; the lines keep their shape, and one Undo takes all of it
+/// back.
+#[test]
+fn the_tangent_circle_tool_adds_points_where_the_circle_touches_in_one_step() {
+    let mut s = session();
+    let a = line(&mut s, &[(100.0, 100.0), (300.0, 100.0)], false);
+    let b = line(&mut s, &[(100.0, 140.0), (300.0, 140.0)], false);
+    let view = ViewInfo { smart_guides: false, ..ViewInfo::default() };
+    s.select_tool("tangentCircle", view).unwrap();
+    s.set_tool_option("addPoints", &json!(true));
+    let n = steps(&s);
+    for (kind, x, y) in
+        [(PointerKind::Down, 150.0, 101.0), (PointerKind::Up, 150.0, 101.0), (PointerKind::Down, 200.0, 139.0), (PointerKind::Up, 200.0, 139.0)]
+    {
+        s.pointer(&PointerEvent::new(kind, x, y), view).unwrap();
+    }
+    assert_eq!(steps(&s), n + 1, "one undo step");
+    let points = |s: &Session, id| path(s, id).subpaths[0].anchors.iter().map(|a| (a.p.x, a.p.y)).collect::<Vec<_>>();
+    let near = |got: Vec<(f64, f64)>, want: &[(f64, f64)]| {
+        got.len() == want.len() && got.iter().zip(want).all(|(g, w)| (g.0 - w.0).abs() < 1e-6 && (g.1 - w.1).abs() < 1e-6)
+    };
+    assert!(near(points(&s, a), &[(100.0, 100.0), (150.0, 100.0), (300.0, 100.0)]), "{:?}", points(&s, a));
+    assert!(near(points(&s, b), &[(100.0, 140.0), (150.0, 140.0), (300.0, 140.0)]), "{:?}", points(&s, b));
+    let st = s.doc().unwrap();
+    let [circle] = st.selection.objects[..] else { panic!("{:?}", st.selection.objects) };
+    let r = st.doc.node(circle).and_then(|c| c.path_data()).and_then(|pd| pd.bounds()).unwrap();
+    assert!((r.x0 - 130.0).abs() < 1e-6 && (r.y0 - 100.0).abs() < 1e-6 && (r.width() - 40.0).abs() < 1e-6, "{r:?}");
+    s.execute("edit.undo", &json!({})).unwrap();
+    assert_eq!((steps(&s), points(&s, a).len(), points(&s, b).len()), (n, 2, 2));
+    assert!(s.doc().unwrap().doc.node(circle).is_none(), "the circle is gone too");
+}
+
+#[test]
+fn tangent_circle_with_added_points_follows_select_newly_drawn_objects() {
+    use PointerKind::{Down, Up};
+    for select_new in [true, false] {
+        for both_selected in [true, false] {
+            let mut s = session();
+            s.execute("prefs.set", &json!({"key": "selectNewlyDrawnObjects", "value": select_new})).unwrap();
+            let a = line(&mut s, &[(100.0, 100.0), (300.0, 100.0)], false);
+            let b = line(&mut s, &[(100.0, 140.0), (300.0, 140.0)], false);
+            let other = line(&mut s, &[(100.0, 240.0), (300.0, 240.0)], false);
+            let before = if both_selected { vec![a, b, other] } else { vec![a, other] };
+            s.select(|_, sel| {
+                sel.set(before.iter().copied());
+                sel.anchors.insert(a, BTreeSet::from([(0, 0)]));
+                sel.anchors.insert(other, BTreeSet::from([(0, 0)]));
+            })
+            .unwrap();
+            let before_anchors = s.doc().unwrap().selection.anchors.clone();
+            let mut after_anchors = before_anchors.clone();
+            after_anchors.remove(&a);
+            if select_new {
+                after_anchors.clear();
+            }
+            let view = ViewInfo { smart_guides: false, ..ViewInfo::default() };
+            s.select_tool("tangentCircle", view).unwrap();
+            s.set_tool_option("addPoints", &json!(true));
+            let n = steps(&s);
+            for (kind, x, y) in [(Down, 150.0, 101.0), (Up, 150.0, 101.0), (Down, 200.0, 139.0), (Up, 200.0, 139.0)] {
+                s.pointer(&PointerEvent::new(kind, x, y), view).unwrap();
+            }
+
+            let st = s.doc().unwrap();
+            let children = st.doc.layers[0].children().unwrap();
+            assert_eq!(children.len(), 4);
+            let circle = children.last().unwrap().id;
+            let after = if select_new { vec![circle] } else { before.clone() };
+            assert_eq!(st.selection.objects, after);
+            assert_eq!(st.selection.anchors, after_anchors);
+            let anchor_counts = |s: &Session| [a, b].map(|id| path(s, id).subpaths[0].anchors.len());
+            assert_eq!(anchor_counts(&s), [3, 3]);
+            assert_eq!(steps(&s), n + 1);
+
+            s.execute("edit.undo", &json!({})).unwrap();
+            assert_eq!(steps(&s), n);
+            assert_eq!(s.doc().unwrap().selection.objects, before);
+            assert_eq!(s.doc().unwrap().selection.anchors, before_anchors);
+            assert_eq!(anchor_counts(&s), [2, 2]);
+            assert!(s.doc().unwrap().doc.node(circle).is_none());
+
+            s.execute("edit.redo", &json!({})).unwrap();
+            assert_eq!(s.doc().unwrap().selection.objects, after);
+            assert_eq!(s.doc().unwrap().selection.anchors, after_anchors);
+            assert_eq!(anchor_counts(&s), [3, 3]);
+            assert!(s.doc().unwrap().doc.node(circle).is_some());
+        }
+    }
+}
+
+#[test]
+fn tangent_circle_clears_picks_on_paths_changed_by_global_edit() {
+    use PointerKind::{Down, Up};
+    let mut s = session();
+    s.execute("prefs.set", &json!({"key": "selectNewlyDrawnObjects", "value": false})).unwrap();
+    let a = line(&mut s, &[(100.0, 100.0), (300.0, 100.0)], false);
+    line(&mut s, &[(100.0, 140.0), (250.0, 140.0)], false);
+    let copy = line(&mut s, &[(100.0, 200.0), (300.0, 200.0)], false);
+    let other = line(&mut s, &[(100.0, 240.0), (200.0, 240.0)], false);
+    select(&mut s, &[a]);
+    let global_edit = s.execute("select.globalEdit", &json!({"size": true})).unwrap();
+    assert_eq!(global_edit["ids"], json!([a.0, copy.0]));
+
+    let anchors = BTreeSet::from([(0, 0), (0, 1)]);
+    let segments = BTreeSet::from([(0, 0)]);
+    s.select(|_, sel| {
+        sel.set([a, copy, other]);
+        for id in [copy, other] {
+            sel.anchors.insert(id, anchors.clone());
+            sel.segments.insert(id, segments.clone());
+        }
+    })
+    .unwrap();
+    let view = ViewInfo { smart_guides: false, ..ViewInfo::default() };
+    s.select_tool("tangentCircle", view).unwrap();
+    s.set_tool_option("addPoints", &json!(true));
+    for (kind, x, y) in [(Down, 150.0, 101.0), (Up, 150.0, 101.0), (Down, 200.0, 139.0), (Up, 200.0, 139.0)] {
+        s.pointer(&PointerEvent::new(kind, x, y), view).unwrap();
+    }
+
+    assert_eq!(path(&s, copy).subpaths[0].anchors.len(), 3);
+    let selection = &s.doc().unwrap().selection;
+    assert_eq!(selection.objects, [a, copy, other]);
+    assert_eq!(selection.anchors, BTreeMap::from([(other, anchors)]));
+    assert_eq!(selection.segments, BTreeMap::from([(other, segments)]));
+}
+
+/// In Draw Behind, the Tangent Circle tool's circle goes behind the object selected before the
+/// clicks, also when Add Points to Existing Paths adds anchors to lines that were not selected.
+#[test]
+fn the_tangent_circle_tool_adding_points_draws_behind_the_selection() {
+    let mut s = session();
+    line(&mut s, &[(100.0, 100.0), (300.0, 100.0)], false);
+    line(&mut s, &[(100.0, 140.0), (300.0, 140.0)], false);
+    let other = line(&mut s, &[(100.0, 400.0), (300.0, 400.0)], false);
+    select(&mut s, &[other]);
+    s.execute("view.drawMode", &json!({"mode": "behind"})).unwrap();
+    let view = ViewInfo { smart_guides: false, ..ViewInfo::default() };
+    s.select_tool("tangentCircle", view).unwrap();
+    s.set_tool_option("addPoints", &json!(true));
+    for (kind, x, y) in
+        [(PointerKind::Down, 150.0, 101.0), (PointerKind::Up, 150.0, 101.0), (PointerKind::Down, 200.0, 139.0), (PointerKind::Up, 200.0, 139.0)]
+    {
+        s.pointer(&PointerEvent::new(kind, x, y), view).unwrap();
+    }
+    let st = s.doc().unwrap();
+    let [circle] = st.selection.objects[..] else { panic!("{:?}", st.selection.objects) };
+    let at = |id| st.doc.position(id).map(|(parent, index, _)| (parent, index));
+    let (Some((p, c)), Some((q, o))) = (at(circle), at(other)) else { panic!("not placed") };
+    assert!(p == q && c + 1 == o, "the circle is right behind the selected line: {c} and {o}");
 }
 
 fn ids(v: &Value) -> Vec<NodeId> {

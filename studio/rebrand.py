@@ -79,13 +79,11 @@ SPECIFIC = {
         ('const TEMPLATE_EXTS: &[&str] = &["vctemplate", "ait", "vectorcraft", "drawcraft"];',
          'const TEMPLATE_EXTS: &[&str] = &["vctemplate", "ait", "rsm", "vectorcraft", "drawcraft"];'),
     ],
-    # No Creative Studio Discord yet: drop the upstream community button and the ArtCraft website link.
-    'crates/ui-egui/src/chrome.rs': [
-        ('fit.learn, fit.community);', 'fit.learn, false); // Creative Studio: no community Discord button yet'),
-    ],
     'crates/ui-egui/src/community.rs': [
-        ('''    link(app, ui, "globe", tl!("ArtCraft website"), "help.website", &s("website"), centered);
-''', ''),
+        # No separate ArtCraft website link: website and app page both lead to the Studio site.
+        ("pub fn link_urls(app: &mut VectorcraftApp) -> [(&'static str, String); 3] {", "pub fn link_urls(app: &mut VectorcraftApp) -> [(&'static str, String); 2] {"),
+        ('[(tl!("ArtCraft website"), url("website")), (tl!("Creative Studio Website"), url("appPage"))', '[(tl!("Creative Studio Website"), url("appPage"))'),
+        ('["ArtCraft website", "Creative Studio Website", "Source code on GitHub"]', '["Creative Studio Website", "Source code on GitHub"]'),
         ('''                "https://getartcraft.com",
                 "https://getartcraft.com/apps/vectorcraft",
                 "https://github.com/storytold/vectorcraft"''',
@@ -93,49 +91,11 @@ SPECIFIC = {
                 "{SITE}",
                 "{REPO}"'''),
     ],
-    # Right to left (studio/RTL.md): the Arabic interface flips through egui's switch, and the
-    # tool bar and the dock change sides.
-    'crates/ui-egui/src/lib.rs': [
-        ('pub mod background;\n',
-         'pub mod agents;\npub mod background;\n'),
-        ('    /// The macOS menu bar, when the desktop app installed one: the in-window menus are hidden then.\n    pub native_menu: Option<native_menu::NativeMenu>,\n',
-         '    /// The macOS menu bar, when the desktop app installed one: the in-window menus are hidden then.\n    pub native_menu: Option<native_menu::NativeMenu>,\n    /// Creative Studio: Help › AI Agents (desktop): the control channel for agents and their settings.\n    pub agents: Option<Box<dyn crate::agents::AgentsService>>,\n'),
-        ('    pub fn with_control(mut self, rx: Receiver<ControlRequest>) -> Self {\n        self.control_rx = Some(rx);\n        self\n    }\n',
-         '    pub fn with_control(mut self, rx: Receiver<ControlRequest>) -> Self {\n        self.control_rx = Some(rx);\n        self\n    }\n\n    /// Creative Studio: take requests from a control channel started while the app runs (Help › AI Agents).\n    pub fn set_control(&mut self, rx: Receiver<ControlRequest>) {\n        self.control_rx = Some(rx);\n    }\n'),
-        ('        dialogs::show(self, &ctx);\n',
-         '        dialogs::show(self, &ctx);\n        crate::agents::show(self, &ctx);\n'),
-        ('        i18n::set_current(lang);\n',
-         '        i18n::set_current(lang);\n'
-         '        // Creative Studio: Arabic lays the interface out right to left (vendor/egui). The switch is\n'
-         '        // process-wide, so unit tests, which run in parallel, leave it off (tests/rtl.rs covers it).\n'
-         '        #[cfg(not(test))]\n'
-         '        egui::set_rtl(crate::i18n::bidi::RTL_CODES.contains(&lang.code()));\n'),
-    ],
-    'crates/ui-egui/src/widgets.rs': [
-        ('    let bx = Rect::from_min_size(pos2(rect.left(), rect.center().y - 6.5), Vec2::splat(13.0));\n    ui.painter().galley(pos2(bx.right() + 5.0, rect.center().y - galley.size().y / 2.0), galley, t.text);',
-         '    // Creative Studio: right to left, the box sits on the right and its label to its left.\n    let (bx, text_x) = if egui::is_rtl() {\n        let bx = Rect::from_min_size(pos2(rect.right() - 13.0, rect.center().y - 6.5), Vec2::splat(13.0));\n        (bx, bx.left() - 5.0 - galley.size().x)\n    } else {\n        let bx = Rect::from_min_size(pos2(rect.left(), rect.center().y - 6.5), Vec2::splat(13.0));\n        (bx, bx.right() + 5.0)\n    };\n    ui.painter().galley(pos2(text_x, rect.center().y - galley.size().y / 2.0), galley, t.text);'),
-    ],
     # Updates come from our own releases: upstream's would offer VectorCraft in place of rsm.
     # Updates: upstream's UPDATE_APP (lib.rs) checks our own repository's releases.
     'crates/ui-egui/src/lib.rs#update': [
-        ('    ..craft_update::suite::VECTORCRAFT\n',
-         f'    ..craft_update::app::App::new("{NAME}", "{NAME}", "Vector illustration", "{REPO.removeprefix("https://github.com/")}")\n'),
-    ],
-    # Help › AI Agents (crates/ui-egui/src/agents.rs).
-    'crates/ui-egui/src/menus.rs': [
-        ('    ("help.about", "About VectorCraft", "", "{}"),\n',
-         '    ("help.about", "About VectorCraft", "", "{}"),\n    ("help.agents", "AI Agents…", "", "{} opens the AI Agents window: allow agents to control the app, connect agent apps"),\n'),
-        ('        "help.about" => {\n            app.ui.about = true;\n            Ok(Value::Null)\n        }\n',
-         '        "help.about" => {\n            app.ui.about = true;\n            Ok(Value::Null)\n        }\n        "help.agents" => {\n            crate::agents::open();\n            Ok(Value::Null)\n        }\n'),
-        ('                c("Search Commands…", "help.commandPalette"),\n                Sep,\n',
-         '                c("Search Commands…", "help.commandPalette"),\n                Sep,\n                c("AI Agents…", "help.agents"),\n'),
-    ],
-    'crates/ui-egui/src/menus/ui_commands.rs': [
-        (f'    ("help.about", "About {NAME}", "", "{{}}"),\n',
-         f'    ("help.about", "About {NAME}", "", "{{}}"),\n    ("help.agents", "AI Agents…", "", "{{}} opens the AI Agents window: allow agents to control the app, connect agent apps"),\n'),
-    ],
-    'crates/ui-egui/src/toolbar.rs': [
-        ('egui::Panel::left("toolbar")', '(if egui::is_rtl() { egui::Panel::right("toolbar") } else { egui::Panel::left("toolbar") })'),
+        ('    ..craft::update::suite::VECTORCRAFT\n',
+         f'    ..craft::update::app::App::new("{NAME}", "{NAME}", "Vector illustration", "{REPO.removeprefix("https://github.com/")}")\n'),
     ],
     # shortcut: upstream's panel docking (panel_docking.rs) replaced dock.rs; the docked panels don't flip sides in Arabic yet.
     'crates/ui-egui/src/dialogs/about.rs': [
@@ -147,8 +107,8 @@ SPECIFIC = {
 # its own document icon in Finder. Applied as is, without the general rename.
 EXT_FILES = {
     'crates/format/src/lib.rs': [
-        ('    sniff,\n};\n',
-         '    sniff,\n};\n'
+        (' sniff,\n};\n',
+         ' sniff,\n};\n'
          '/// rsm saves documents as `.rsm` (the same contents as `.vectorcraft`).\n'
          'pub const STUDIO_EXTENSION: &str = "rsm";\n'),
         ('    ext.eq_ignore_ascii_case(EXTENSION) || ext.eq_ignore_ascii_case(LEGACY_EXTENSION)',
@@ -185,9 +145,6 @@ EXT_FILES = {
         ('"<array><string>vectorcraft</string><string>drawcraft</string></array>"',
          '"<array><string>rsm</string><string>vectorcraft</string><string>drawcraft</string></array>"'),
     ],
-    'apps/vectorcraft/src/mac_save_format.rs': [
-        ('&["vectorcraft"][..]', '&["rsm"][..]'),
-    ],
     'apps/vectorcraft-cli/src/perf.rs': [
         ('outln!("VectorCraft performance budgets', f'outln!("{NAME} performance budgets'),
     ],
@@ -202,24 +159,11 @@ EXT_FILES = {
         ('const INSTRUCTIONS: &str = "VectorCraft is', f'const INSTRUCTIONS: &str = "{NAME} is'),
         ('"title": "VectorCraft"', f'"title": "{NAME}"'),
     ],
-    'Cargo.toml': [
-        # Upstream patches egui from its git fork; ours swaps that one line for the local copy.
-        ('egui = { git = "https://github.com/storytold/egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }\n',
-         '# Creative Studio: egui with a right-to-left switch for the Arabic interface (studio/RTL.md).\negui = { path = "vendor/egui" }\n'),
-        # The egui family from the git fork (egui_extras…) depends on egui by that source too.
-        ('[patch.crates-io]\n',
-         '[patch."https://github.com/storytold/egui.git"]\negui = { path = "vendor/egui" }\n\n[patch.crates-io]\n'),
-    ],
     'apps/vectorcraft/src/main.rs': [
-        ('mod single_instance;\n',
-         'mod single_instance;\nmod studio_agents;\n'),
-        ('                        log::info!("control channel confined to the automation roots: {}", roots.describe());\n                    }\n                }\n',
-         '                        log::info!("control channel confined to the automation roots: {}", roots.describe());\n                    }\n                }\n                // Creative Studio: Help › AI Agents; allowed agents connect from the start.\n                let mut agents = studio_agents::Agents::new(prefs_path().and_then(|p| Some(p.parent()?.to_path_buf())), cc.egui_ctx.clone());\n                if control_port.is_some() {\n                    // `--control` already serves agents on its own port.\n                    agents.mark_started();\n                } else if let Some(rx) = agents.start_if_enabled() {\n                    app = app.with_control(rx);\n                }\n                app.services.agents = Some(Box::new(agents));\n'),
         # The prefs folder and eframe's app id keep "VectorCraft"; the window title and messages don't.
         ('restart VectorCraft"', f'restart {NAME}"'),
         ('so VectorCraft started again', f'so {NAME} started again'),
         ('The last start of VectorCraft ended', f'The last start of {NAME} ended'),
-        ('.with_title("VectorCraft")', f'.with_title("{NAME}")'),
         ('Opens the VectorCraft desktop app', f'Opens the {NAME} desktop app'),
         ('use vectorcraft-cli:\n  vectorcraft-cli --help', f'use {NAME}-cli:\n  {NAME}-cli --help'),
     ],
@@ -309,31 +253,58 @@ SPECIFIC.setdefault('apps/vectorcraft/tests/it/help.rs', []).append(
     ('assert!(stdout.contains("vectorcraft-cli"),', f'assert!(stdout.contains("{NAME}-cli"),'))
 SPECIFIC.setdefault('apps/vectorcraft/src/tests.rs', []).append(
     ('    ("vectorcraft", "application/x-vectorcraft"),\n', '    ("rsm", "application/x-vectorcraft"),\n    ("vectorcraft", "application/x-vectorcraft"),\n'))
-# help.agents is listed in both catalogs: the UI's and the MCP server's copy.
-SPECIFIC.setdefault('crates/ui-egui/src/menus/ui_commands.rs', []).extend(
-    (rename(a), rename(b)) for a, b in SPECIFIC.get('crates/ui-egui/src/menus.rs', []) if a.startswith('    ("help.about"'))
+# Agent first: "Let AI agents use this window" is on until the person turns it off (loopback only).
+SPECIFIC.setdefault('apps/vectorcraft/src/agent_settings.rs', []).extend([
+    ('let Some(saved) = read_saved(dir) else { return (AgentSettings::default(), false) };',
+     'let Some(saved) = read_saved(dir) else { return (AgentSettings::default(), true) };'),
+    ('let connect_agents = saved.get(CONNECT_AGENTS).and_then(Value::as_bool).unwrap_or(false);',
+     'let connect_agents = saved.get(CONNECT_AGENTS).and_then(Value::as_bool).unwrap_or(true);'),
+])
+# Help › AI Agents… opens Preferences › AI Integrations (upstream's agent switch and folders).
+SPECIFIC.setdefault('crates/ui-egui/src/menus/run.rs', []).append((
+    '        "help.about" => {\n            crate::credits::open(app);\n            Ok(Value::Null)\n        }\n',
+    '        "help.about" => {\n            crate::credits::open(app);\n            Ok(Value::Null)\n        }\n'
+    '        "help.agents" => {\n            crate::prefs_dialog::open(app, Some(crate::agents::PAGE));\n            Ok(Value::Null)\n        }\n'))
+SPECIFIC.setdefault('crates/ui-egui/src/menus/tree.rs', []).append((
+    '                c("Search Commands…", "help.commandPalette"),\n                Sep,\n',
+    '                c("Search Commands…", "help.commandPalette"),\n                Sep,\n                c("AI Agents…", "help.agents"),\n'))
+SPECIFIC.setdefault('crates/mcp/src/ui_catalog.rs', []).append((
+    f'    ("help.about", "About {NAME}", "", "{{}}"),\n',
+    f'    ("help.about", "About {NAME}", "", "{{}}"),\n    ("help.agents", "AI Agents…", "", "{{}} opens Preferences › AI Integrations: let AI agents use this window, their folders and port"),\n'))
+# Its tests: nothing saved, or a file from before the setting, reads as on.
+SPECIFIC['apps/vectorcraft/src/agent_settings.rs'].extend([
+    ('        assert_eq!(read_agents(dir.path()), (AgentSettings::default(), false));\n        let mut settings',
+     '        assert_eq!(read_agents(dir.path()), (AgentSettings::default(), true));\n        let mut settings'),
+    ('        assert_eq!(read_agents(dir.path()), (AgentSettings::default(), false));\n        std::fs::write(dir.path().join(SETTINGS_FILE), r#"{"whenAppClosed"',
+     '        assert_eq!(read_agents(dir.path()), (AgentSettings::default(), true));\n        std::fs::write(dir.path().join(SETTINGS_FILE), r#"{"whenAppClosed"'),
+    ('            (r#"{"controlPort": 7979}"#, false),', '            (r#"{"controlPort": 7979}"#, true),'),
+    ('            (r#"{"controlPort": 7979, "connectAgents": "yes"}"#, false),', '            (r#"{"controlPort": 7979, "connectAgents": "yes"}"#, true),'),
+])
+# Applied as is (no general rename): the prefs folder names there keep "VectorCraft".
+EXT_FILES.setdefault('apps/vectorcraft/src/profile_root.rs', []).append(
+    ('assert_eq!(spec.display_name, "VectorCraft");', f'assert_eq!(spec.display_name, "{NAME}");'))
+# help.agents is a UI command too (menus/ui_commands.rs), as in the MCP catalog.
+SPECIFIC.setdefault('crates/ui-egui/src/menus/ui_commands.rs', []).append(SPECIFIC['crates/mcp/src/ui_catalog.rs'][-1])
+# About lists two links (community.rs above).
+SPECIFIC.setdefault('crates/ui-egui/src/chrome/tests.rs', []).append(
+    ('for name in ["ArtCraft website", "Creative Studio Website", "Source code on GitHub"] {', 'for name in ["Creative Studio Website", "Source code on GitHub"] {'))
+# Our releases name their installers rsm-<version>-…; the updater's test reads those names.
+EXT_FILES.setdefault('crates/ui-egui/src/updates_ui.rs', []).extend([
+    ('let universal = "vectorcraft-99.0.0-macos-universal.dmg";', f'let universal = "{NAME}-99.0.0-macos-universal.dmg";'),
+    ('let intel = "vectorcraft-99.0.0-macos-x86_64.dmg";', f'let intel = "{NAME}-99.0.0-macos-x86_64.dmg";'),
+    ('let silicon = "vectorcraft-99.0.0-macos-aarch64.dmg";', f'let silicon = "{NAME}-99.0.0-macos-aarch64.dmg";'),
+])
+SPECIFIC.setdefault('crates/ui-egui/src/chrome/tests.rs', []).append(
+    ('["https://getartcraft.com", "https://getartcraft.com/apps/vectorcraft", "https://github.com/storytold/vectorcraft"]', f'["{SITE}", "{REPO}"]'))
 # Tests upstream added that read the renamed name.
 for rel, a in (('crates/mcp/src/resources.rs', '"# VectorCraft command API reference\\n"'),
                ('crates/svg/tests/it/image_orientation.rs', '"is not an image VectorCraft reads"'),
                ('crates/ui-egui/tests/safe_mode.rs', '"VectorCraft");')):
     SPECIFIC.setdefault(rel, []).append((a, a.replace('VectorCraft', NAME)))
-SPECIFIC.setdefault('crates/ui-egui/src/tests/home.rs', []).append(('"ArtCraft website", ', ''))
 # The suggested name is `Untitled-1.rsm`, so the other-case test types `.RSM`.
 SPECIFIC.setdefault('crates/ui-egui/src/tests/saveext.rs', []).append(('"/art/Untitled-1.VECTORCRAFT"', '"/art/Untitled-1.RSM"'))
-# RTL catalogs are stored in visual order (i18n/bidi.rs), so the number of `{n} ppi` comes last there.
-SPECIFIC.setdefault('crates/ui-egui/src/dialogs/form.rs', []).append((
-    '        for lang in crate::i18n::Lang::all() {\n            let row = crate::i18n::tr(lang, "{n} ppi");\n',
-    '        for lang in crate::i18n::Lang::all().filter(|l| !crate::i18n::bidi::RTL_CODES.contains(&l.code())) {\n            let row = crate::i18n::tr(lang, "{n} ppi");\n'))
 # The command palette finds Preferences by the app's name.
 SPECIFIC.setdefault('crates/ui-egui/src/palette/search.rs', []).append(('"vectorcraft settings pref"', f'"{NAME} settings pref"'))
-# The app bar has no Discord button either (chrome.rs above).
-SPECIFIC.setdefault('crates/ui-egui/src/titlebar.rs', []).append((
-    '            assert_eq!(has("Discord"), width > 1000.0, "{width}: {texts:?}");\n',
-    '            assert!(!has("Discord"), "{width}: {texts:?}");\n'))
-# Creative Studio's Home has no Discord button, so its test skips that check.
-SPECIFIC['crates/ui-egui/src/tests/home.rs'].append((
-    '    let (x, centre) = text_centre_x(&mut app, "Join our Discord").unwrap();\n'
-    '    assert!((x - centre - 0.375 * 36.0).abs() < 2.0, "the Discord button is centred: label at {x} about {centre}");\n', ''))
 # Upstream split some files (sync 2026-11-14): rules move with the text they match.
 MOVED = [
     ('crates/ui-egui/src/io.rs', 'const TEMPLATE_EXTS', 'crates/ui-egui/src/io/open.rs'),
@@ -355,7 +326,7 @@ for old, start, new in MOVED:
     SPECIFIC.setdefault(new, []).extend(move)
 
 
-for start, new in (('restart VectorCraft"', 'apps/vectorcraft/src/app.rs'), ('.with_title("VectorCraft")', 'apps/vectorcraft/src/titlebar.rs')):
+for start, new in (('restart VectorCraft"', 'apps/vectorcraft/src/app.rs'),):
     old = 'apps/vectorcraft/src/main.rs'
     EXT_FILES.setdefault(new, []).extend(p for p in EXT_FILES[old] if p[0].startswith(start))
     EXT_FILES[old] = [p for p in EXT_FILES[old] if not p[0].startswith(start)]
@@ -380,7 +351,7 @@ def rebrand_rust(path: Path) -> bool:
 def source_strings() -> set:
     """Every string literal in the rebranded sources, without quotes."""
     found = set()
-    for p in RUST_FILES() + [ROOT / r for r in EXT_FILES if r.endswith('.rs') and 'test' not in r]:
+    for p in RUST_FILES() + [ROOT / r for r in EXT_FILES if r.endswith('.rs') and 'test' not in r and (ROOT / r).exists()]:
         found.update(m.group(0)[1:-1] for m in STRING.finditer(p.read_text(encoding='utf-8')))
     return found
 
@@ -396,7 +367,8 @@ def rebrand_catalog(path: Path, sources: set) -> bool:
             continue
         if len(cells) >= 3 and not line.startswith('#'):
             renamed = rename(cells[1])
-            if renamed != cells[1] and renamed in sources:
+            # Plural rows hold every English form, `|`-separated: each must be a source string.
+            if renamed != cells[1] and all(form in sources for form in renamed.split('|')):
                 line = '\t'.join([cells[0], renamed, *(rename(c) for c in cells[2:])])
             # Upstream's "VectorCraft on getartcraft.com" translations name a site we don't link.
             if line.split('\t')[1] == 'Creative Studio Website' and 'getartcraft.com' in line:
@@ -424,7 +396,7 @@ def RUST_FILES():
                        if 'test' not in p.name and p.relative_to(ROOT).as_posix() not in NOT_VISIBLE)
     ui = set((ROOT / 'crates/ui-egui/src').rglob('*.rs'))
     engine = {ROOT / p for p in SPECIFIC if p.startswith(('crates/', 'apps/')) and p.endswith('.rs') and (ROOT / p).exists()}
-    return sorted(ui) + sorted((engine | visible) - ui)
+    return [p for p in sorted(ui) + sorted((engine | visible) - ui) if p.exists() or print(f'GONE: {p.relative_to(ROOT)}')]
 
 
 def main():
@@ -456,6 +428,9 @@ def main():
         changed.append(ROOT / 'packaging/macos/Info.plist.in')
     for rel, pairs in EXT_FILES.items():
         path = ROOT / rel
+        if not path.exists():
+            print(f'GONE (extension rules): {rel}')
+            continue
         src = path.read_text(encoding='utf-8')
         out = src
         for a, b in pairs:

@@ -17,20 +17,46 @@
 //! reach past the canvas, the tool shows none and the release draws nothing; for three different
 //! points on one line, or a circle past the canvas, the pointer shows "Circle too large".
 //!
+//! With the option From Center (`fromCenter`, in the Control bar) on, the first point is the
+//! circle's center and the outline passes through the second: a drag from the center, or a click
+//! on the center and then on a point of the outline, draws the circle whose radius is the distance
+//! between them (`shape.circleThroughPoints` with `center`). The second point snaps to anchors and
+//! Smart Guides as the others do, so the outline can pass exactly through another object's anchor.
+//! Shift keeps the second point at 45° steps from the center, and Alt rounds the diameter to the
+//! rulers' ticks. The option in force when the first point is placed applies to that circle, and
+//! `dragThird` does not apply to it, since it has only two points. With `standardAnchors` off, its
+//! one anchor on the outline is the second point.
+//!
+//! From the first point until the second, the value box ([`ValueBox`]) shows the circle's Diameter
+//! and the Angle of the line from the first point. It follows the pointer until a value is typed
+//! in it: a typed Diameter keeps the circle at that size in the pointer's direction, a typed Angle
+//! keeps the direction while the pointer's distance gives the size, and with both the circle no
+//! longer depends on the pointer. A typed size wins over snapping and over Alt's rounding. A click,
+//! or Enter, draws the circle; text that gives no circle (`30+`, 0, past the canvas) draws nothing
+//! and keeps the first point. Escape first empties the box, then drops the first point; during a
+//! held press it cancels the gesture at once. With a value typed, a press on a second point dragged
+//! on moves that point: there is no third point.
+//! From Center, the box shows the Radius or the Diameter (`centerSize`). Before the first point the
+//! pointer shows its position from the rulers' zero point. With `roundSizes` on, the diameter
+//! steps to the rulers' ticks without Alt, except where the second point snaps to something.
+//!
 //! The tool's options (Circle Tool Options, `tool.setOption`; kept with the preferences):
 //! `center`, `radii` and `diameter` show or hide the center cross, the radius lines and the
-//! diameter label; `color` is the color of the cross and the lines (one of [`COLORS`]);
+//! diameter (its label, and the value box while nothing is typed); `color` is the color of the
+//! cross and the lines (one of [`COLORS`]);
 //! `standardAnchors` off puts the circle's anchors at the points it was drawn through instead of
 //! at 0°, 90°, 180° and 270° (`anchors: "points"`); `dragThird` off places the second point with
 //! a click and draws the circle through three points with a third click, and a click on the second
 //! point again (as a double-click there does) draws the circle on the two points. Every option is
-//! on by default, and `color` is blue.
+//! on by default except `fromCenter` and `roundSizes`, which are off, `color` is blue and
+//! `centerSize` is `"radius"`.
 
+use craft_geom::{Point, Rect, Vec2, shapes};
 use serde_json::{Map, Value, json};
 use vectorcraft_doc::MAX_COORD;
-use vectorcraft_geom::{Point, Rect, Vec2, shapes};
 
 use crate::guides::{DrawSnap, Leave};
+use crate::value_box::{Typed, ValueBox, ValueKind, direction};
 use crate::{Action, Cursor, Mods, Overlay, PointerEvent, PointerKind, Tool, ToolContext, ToolKey};
 
 pub const ID: &str = "circle";
@@ -56,7 +82,14 @@ pub const COLORS: &[(&str, [u8; 3])] = &[
 ];
 
 /// The option keys that are true or false.
-const SWITCHES: &[&str] = &["center", "radii", "diameter", "standardAnchors", "dragThird"];
+const SWITCHES: &[&str] = &["center", "radii", "diameter", "standardAnchors", "dragThird", "fromCenter", "roundSizes"];
+
+/// The values of `centerSize`: the size the value box shows for a circle drawn from its center.
+pub const CENTER_SIZES: [&str; 2] = ["radius", "diameter"];
+
+/// The value box's cells: the size, then the angle.
+const SIZE: usize = 0;
+const ANGLE: usize = 1;
 
 /// The tool's options (see the module comment).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -68,11 +101,27 @@ struct Options {
     color: usize,
     standard_anchors: bool,
     drag_third: bool,
+    /// The option From Center: the first point is the center.
+    from_center: bool,
+    /// From a center, the value box shows the radius rather than the diameter.
+    center_radius: bool,
+    /// Round Sizes: the diameter steps to the rulers' ticks without Alt.
+    round_sizes: bool,
 }
 
 impl Default for Options {
     fn default() -> Self {
-        Options { center: true, radii: true, diameter: true, color: 1, standard_anchors: true, drag_third: true }
+        Options {
+            center: true,
+            radii: true,
+            diameter: true,
+            color: 1,
+            standard_anchors: true,
+            drag_third: true,
+            from_center: false,
+            center_radius: true,
+            round_sizes: false,
+        }
     }
 }
 
@@ -84,6 +133,8 @@ impl Options {
             "diameter" => &mut self.diameter,
             "standardAnchors" => &mut self.standard_anchors,
             "dragThird" => &mut self.drag_third,
+            "fromCenter" => &mut self.from_center,
+            "roundSizes" => &mut self.round_sizes,
             _ => return None,
         })
     }
@@ -97,9 +148,12 @@ pub fn check_options(values: &Map<String, Value>) -> Result<(), String> {
             if !v.is_boolean() {
                 return Err(format!("`{key}` must be true or false"));
             }
-        } else if key == "color" {
-            if !v.as_str().is_some_and(|s| COLORS.iter().any(|(name, _)| *name == s)) {
-                let names: Vec<&str> = COLORS.iter().map(|(name, _)| *name).collect();
+        } else if let Some(names) = match key.as_str() {
+            "color" => Some(COLORS.iter().map(|(name, _)| *name).collect::<Vec<_>>()),
+            "centerSize" => Some(CENTER_SIZES.to_vec()),
+            _ => None,
+        } {
+            if !v.as_str().is_some_and(|s| names.contains(&s)) {
                 return Err(format!("`{key}` must be one of {}", names.join(", ")));
             }
         } else {
@@ -116,20 +170,32 @@ enum Press {
     /// a drag draws the circle on that diameter.
     First { at: Point, from: Point, dragged: bool },
     /// The second press, after a click placed the first point, with the pointer at `from` (before
-    /// snapping). `snapped` is the point it snapped to, and `at` that point with Alt's rounding of
-    /// the diameter. A release without a drag draws the circle on the diameter to `at`; a drag
+    /// snapping). `snapped` is the point before size rules; `at` applies typed values and diameter
+    /// rounding. `aim` keeps its direction and snapping state for a release back at the press.
+    /// A release without a drag draws the circle on the diameter to `at`; a drag
     /// places the third point and the circle passes through `snapped`. A press within
     /// [`REACH_PX`] of the first point, or one that snaps to it (`on_first`), is a press on it: let
     /// go there it places nothing, and dragged out it draws the circle on the diameter it drags out.
+    /// `on_first` keeps where it was pressed; a typed value overrides that behavior while typed.
     /// With `dragThird` off, a drag moves the second point and the release places it.
-    Second { at: Point, snapped: Point, from: Point, on_first: bool, dragged: bool },
+    Second { at: Point, snapped: Point, aim: Aim, from: Point, on_first: bool, dragged: bool },
     /// With `dragThird` off, the press after the second point was placed, at `at` (snapped). Let go
     /// on the second point (`on_second`), it draws the circle on the two points; let go on the
     /// first point it places nothing; otherwise it draws the circle through the three points.
     Third { at: Point, from: Point, on_first: bool, on_second: bool, dragged: bool },
 }
 
-#[derive(Default)]
+/// Where the pointer puts the second point, before typed values and the rounding of the diameter.
+#[derive(Clone, Copy, Debug, PartialEq)]
+struct Aim {
+    /// The point, snapped.
+    at: Point,
+    /// It snapped to something, which Round Sizes leaves alone.
+    snapped: bool,
+    /// Alt is held, which rounds the diameter also there.
+    alt: bool,
+}
+
 pub struct CircleTool {
     snap: DrawSnap,
     options: Options,
@@ -143,48 +209,109 @@ pub struct CircleTool {
     press: Option<Press>,
     /// Where the pointer is, snapped: the point the next press or release places.
     pointer: Option<Point>,
+    /// Is the circle being drawn drawn from its center (From Center when its first point was
+    /// placed)?
+    centered: bool,
+    /// Where the pointer last put the second point.
+    aim: Option<Aim>,
+    /// The size and angle typed for the circle being drawn.
+    values: ValueBox,
+    /// Round Sizes changed, or a change of `centerSize` emptied the typed size, since the pointer
+    /// last moved: the circle shown comes from `aim` again.
+    reaim: bool,
 }
 
-/// The command the tool runs for `points`; with `standard_anchors` off, the circle's anchors are
-/// at the points.
-fn command(points: &[Point], standard_anchors: bool) -> (String, Value) {
-    let pairs: Vec<Value> = points.iter().map(|p| json!([p.x, p.y])).collect();
-    let params = if standard_anchors { json!({ "points": pairs }) } else { json!({ "points": pairs, "anchors": "points" }) };
+impl Default for CircleTool {
+    fn default() -> Self {
+        CircleTool {
+            snap: DrawSnap::default(),
+            options: Options::default(),
+            first: None,
+            second: None,
+            press: None,
+            pointer: None,
+            centered: false,
+            aim: None,
+            values: ValueBox::new(&[("Diameter", ValueKind::Length), ("Angle", ValueKind::Angle)]),
+            reaim: false,
+        }
+    }
+}
+
+/// The command the tool runs for `points`: with `centered`, the first point is the center and
+/// the second is on the outline. With `standard_anchors` off, the circle's anchors are at the
+/// points (from a center, the one point on the outline).
+fn command(points: &[Point], centered: bool, standard_anchors: bool) -> (String, Value) {
+    let pair = |p: &Point| json!([p.x, p.y]);
+    let mut params = match points {
+        [c, p] if centered => json!({ "center": pair(c), "points": [pair(p)] }),
+        _ => json!({ "points": points.iter().map(pair).collect::<Vec<_>>() }),
+    };
+    if !standard_anchors {
+        params["anchors"] = json!("points");
+    }
     ("shape.circleThroughPoints".into(), params)
+}
+
+/// Is the circle at `c` with radius `r` inside the canvas, with its opposite edges on different
+/// numbers (as `shape.circleThroughPoints` requires)?
+fn on_canvas(c: Point, r: f64) -> bool {
+    [c.x - r, c.y - r, c.x + r, c.y + r].iter().all(|v| v.abs() <= MAX_COORD) && c.x - r < c.x + r && c.y - r < c.y + r
 }
 
 /// The circle through two points (the ends of a diameter) or three, as `shape.circleThroughPoints`
 /// draws it: none where no circle passes through them or it would reach past the canvas.
 pub fn circle_of(points: &[Point]) -> Option<(Point, f64)> {
-    let on_canvas = |(c, r): &(Point, f64)| [c.x - r, c.y - r, c.x + r, c.y + r].iter().all(|v| v.abs() <= MAX_COORD);
-    shapes::circle_through_points(points).filter(on_canvas)
+    shapes::circle_through_points(points).filter(|(c, r)| on_canvas(*c, *r))
 }
 
-/// [`circle_of`], as the tool draws it: with `standard_anchors` off, also none where the path with
-/// an anchor at each point ([`shapes::circle_with_anchors_at`]) reaches past the canvas, since its
-/// curves can reach slightly outside the circle.
-fn drawn_circle(points: &[Point], standard_anchors: bool) -> Option<(Point, f64)> {
+/// The circle `points` give: with `centered`, the circle at the first point whose outline passes
+/// through the second, as `shape.circleThroughPoints` with `center` draws it (none for a second
+/// point on the center or a circle past the canvas); otherwise [`circle_of`].
+fn circle_for(points: &[Point], centered: bool) -> Option<(Point, f64)> {
+    match *points {
+        [c, p] if centered => {
+            let r = c.distance(p);
+            (c.is_finite() && r.is_finite() && r > 0.0 && on_canvas(c, r)).then_some((c, r))
+        }
+        _ if centered => None,
+        _ => circle_of(points),
+    }
+}
+
+/// [`circle_for`], as the tool draws it: with `standard_anchors` off, also none where the path with
+/// an anchor at each point ([`shapes::circle_with_anchors_at`]; from a center, the one point on the
+/// outline) reaches past the canvas, since its curves can reach slightly outside the circle.
+fn drawn_circle(points: &[Point], centered: bool, standard_anchors: bool) -> Option<(Point, f64)> {
+    let anchors = if centered { points.get(1..).unwrap_or(&[]) } else { points };
     let fits = |(c, r): &(Point, f64)| {
-        let b = vectorcraft_geom::Shape::bounding_box(&shapes::circle_with_anchors_at(*c, *r, points).to_bezpath());
+        let b = craft_geom::Shape::bounding_box(&shapes::circle_with_anchors_at(*c, *r, anchors).to_bezpath());
         [b.x0, b.y0, b.x1, b.y1].iter().all(|v| v.is_finite() && v.abs() <= MAX_COORD)
     };
-    circle_of(points).filter(|c| standard_anchors || fits(c))
+    circle_for(points, centered).filter(|c| standard_anchors || fits(c))
 }
 
-/// With Alt, `p` moved along the line from `first` so that their distance (the diameter) is on
-/// the nearest ruler tick at the current zoom, in the General unit; `p` itself without Alt, and
-/// when that rounding leaves no distance.
-fn round_diameter(cx: &ToolContext, first: Point, p: Point, mods: Mods) -> Point {
-    let d = first.distance(p);
+/// `p` moved along the line from `first` so that the diameter (their distance, or twice it from a
+/// center) is on the nearest ruler tick at the current zoom, in the General unit; `p` itself when
+/// that rounding leaves no distance.
+fn round_diameter(cx: &ToolContext, first: Point, p: Point, centered: bool) -> Point {
+    let per = if centered { 2.0 } else { 1.0 };
+    let d = first.distance(p) * per;
     let rounded = cx.unit.snap_to_ruler_tick(d, cx.zoom);
-    if mods.alt && d > 0.0 && rounded > 0.0 && rounded.is_finite() { first + (p - first) * (rounded / d) } else { p }
+    if d > 0.0 && rounded > 0.0 && rounded.is_finite() { first + (p - first) * (rounded / d) } else { p }
+}
+
+/// Whether a circle preview of radius `r` is drawn dashed. The canvas draws a dashed outline dash by
+/// dash along its whole length, so a circle longer than [`DASHED_PX`] on screen is drawn solid.
+pub(crate) fn preview_dashed(cx: &ToolContext, r: f64) -> bool {
+    std::f64::consts::TAU * r <= cx.tol(DASHED_PX)
 }
 
 /// Are the points two or more different points through which no circle is drawn: three on one
 /// line, or a circle that would reach past the canvas?
-fn too_large(points: &[Point], standard_anchors: bool) -> bool {
+fn too_large(points: &[Point], centered: bool, standard_anchors: bool) -> bool {
     let distinct = points.iter().enumerate().all(|(i, p)| !points.iter().take(i).any(|q| q == p));
-    points.len() >= 2 && distinct && drawn_circle(points, standard_anchors).is_none()
+    points.len() >= 2 && distinct && drawn_circle(points, centered, standard_anchors).is_none()
 }
 
 impl CircleTool {
@@ -193,7 +320,134 @@ impl CircleTool {
         self.second = None;
         self.press = None;
         self.pointer = None;
+        self.centered = false;
+        self.aim = None;
+        self.values.reset();
+        self.reaim = false;
         self.snap.clear();
+    }
+
+    /// The second point with current typed units or an option change since the pointer last moved (`reaim`), from the
+    /// pointer's aim or, during a second press not yet dragged, the press's own: the one Enter and
+    /// the release draw. None where no circle is shown on two points.
+    fn reaimed(&self, cx: &ToolContext) -> Option<Point> {
+        let ready = (self.reaim || self.values.is_typed()) && self.value_box_open() && self.pointer.is_some();
+        let aim = match self.press {
+            Some(Press::Second { on_first: true, dragged: false, .. }) if !self.values.is_typed() => None,
+            Some(Press::Second { aim, dragged: false, .. }) => Some(aim),
+            _ => self.aim,
+        };
+        self.first.zip(aim).filter(|_| ready).map(|(a, aim)| self.second_at(cx, a, aim))
+    }
+
+    /// Where the last snap at `at` puts the second point. A construction guide through
+    /// the first point sets only the direction, so a point on one alone is not snapped.
+    fn aim_at(&self, at: Point, mods: Mods) -> Aim {
+        let snapped = self.snap.lands_on_snap_target();
+        Aim { at, snapped, alt: mods.alt }
+    }
+
+    /// The second point `aim` gives a circle from `first`: at the typed diameter or angle, else at
+    /// `aim` with the diameter rounded where Alt or Round Sizes rounds it. Typed text that gives no
+    /// size or angle gives `first` itself, through which no circle is drawn.
+    fn second_at(&self, cx: &ToolContext, first: Point, aim: Aim) -> Point {
+        let toward = aim.at - first;
+        let distance = toward.hypot();
+        let (size, angle) = (self.values.typed(cx, SIZE), self.values.typed(cx, ANGLE));
+        let rounds = aim.alt || (self.options.round_sizes && !aim.snapped);
+        let unit = match angle {
+            Typed::Value(degrees) => direction(degrees),
+            Typed::Unreadable => return first,
+            Typed::Nothing if size == Typed::Nothing => return if rounds { round_diameter(cx, first, aim.at, self.centered) } else { aim.at },
+            // The pointer is still on the first point: the circle goes to the right.
+            Typed::Nothing if distance == 0.0 => direction(0.0),
+            Typed::Nothing => toward / distance,
+        };
+        match size {
+            // A diameter typed for a circle drawn from its center is twice the distance.
+            Typed::Value(v) if v > 0.0 => first + unit * if self.centered && !self.options.center_radius { v / 2.0 } else { v },
+            Typed::Value(_) | Typed::Unreadable => first,
+            Typed::Nothing => {
+                let p = first + unit * distance;
+                // An angle can keep the snapped endpoint, including an equivalent full turn.
+                // Allow only floating-point noise from constructing the direction again.
+                let keeps_snap = aim.snapped && p.distance(aim.at) <= 16.0 * f64::EPSILON * distance.max(1.0);
+                if aim.alt || (self.options.round_sizes && !keeps_snap) { round_diameter(cx, first, p, self.centered) } else { p }
+            }
+        }
+    }
+
+    /// Follow a change of the typed values: the second point moves where they put it.
+    fn retype(&mut self, cx: &ToolContext) {
+        let (Some(a), Some(aim)) = (self.first, self.aim) else { return };
+        let p = self.second_at(cx, a, aim);
+        // Returning to untyped second-point placement transfers the current aim and snap together.
+        if !self.options.drag_third
+            && !self.on_two_points()
+            && let Some(Press::Second { aim: pressed_aim, snapped, on_first: false, dragged: true, .. }) = &mut self.press
+        {
+            *pressed_aim = aim;
+            *snapped = aim.at;
+        }
+        // A release back at the press uses its saved aim with the current values.
+        let pressed = match self.press {
+            Some(Press::Second { aim, .. }) => Some(self.second_at(cx, a, aim)),
+            _ => None,
+        };
+        if let Some(Press::Second { at, .. }) = &mut self.press {
+            *at = pressed.unwrap_or(p);
+        }
+        self.pointer = Some(p);
+    }
+
+    /// Is the circle drawn on two points whatever the press does: from its center, or with a size or
+    /// an angle typed? The second point then follows the pointer, and there is no third.
+    fn on_two_points(&self) -> bool {
+        self.centered || self.values.is_typed()
+    }
+
+    /// Does a drag place the third point? A circle drawn on two points in every case has none, so
+    /// `dragThird` does not apply to it.
+    fn drag_third(&self) -> bool {
+        self.options.drag_third || self.on_two_points()
+    }
+
+    /// Enter, or a release with a value typed: draws the circle on the first point and `second`.
+    /// Where there is none, the tool's state stays.
+    fn draw_shown(&mut self, second: Option<Point>) -> Vec<Action> {
+        let (Some(a), Some(b)) = (self.first, second) else { return vec![] };
+        if drawn_circle(&[a, b], self.centered, self.options.standard_anchors).is_none() {
+            return vec![];
+        }
+        self.draw(&[a, b])
+    }
+
+    /// The value box over the circle `circle` on the first point and the second: none once the
+    /// second point is placed, and with nothing typed only while the diameter shows.
+    fn value_box(&self, cx: &ToolContext, circle: Option<(Point, f64)>) -> Option<Overlay> {
+        let from = self.first?;
+        let shown = self.values.is_typed() || (cx.measurement_labels && self.options.diameter);
+        if !shown || !self.value_box_open() {
+            return None;
+        }
+        // The second point the preview shows, so the values measure the circle Enter draws.
+        let to = self.shown_points(cx).get(1).copied().unwrap_or(from);
+        let radius = self.centered && self.options.center_radius;
+        let (distance, angle, ..) = crate::xform::measure(from, to);
+        let mut cells = self.values.shown(|cell| {
+            let readable = matches!(self.values.typed(cx, cell), Typed::Value(_));
+            if cell == SIZE {
+                let size = distance * if self.centered && !radius { 2.0 } else { 1.0 };
+                // A readable size that draws nothing is 0, negative or past the canvas.
+                (cx.len(size), !readable || (circle.is_none() && self.values.typed(cx, ANGLE) != Typed::Unreadable))
+            } else {
+                (format!("{angle:.1}°"), !readable || (circle.is_none() && self.values.typed(cx, SIZE) != Typed::Unreadable))
+            }
+        });
+        if radius && let Some(cell) = cells.get_mut(SIZE) {
+            cell.name = "Radius";
+        }
+        Some(Overlay::ValueBox { cells, from, to, room: circle })
     }
 
     /// How the second point keeps to the first: Shift's 45° steps and the construction guides. A
@@ -221,10 +475,13 @@ impl CircleTool {
         match self.press {
             Some(Press::First { .. }) | None => out.extend(self.pointer.filter(|_| self.first.is_some())),
             // A press on the first point adds no point: a drag from it drags out a diameter.
-            Some(Press::Second { on_first: true, dragged, .. }) => out.extend(self.pointer.filter(|_| dragged)),
+            Some(Press::Second { on_first: true, dragged, .. }) if !self.values.is_typed() => out.extend(self.pointer.filter(|_| dragged)),
+            // On two points, the second follows the pointer once the press has been dragged; until
+            // then it is the pressed point, which a release within DRAG_PX draws through.
+            Some(Press::Second { dragged: true, .. }) if self.on_two_points() => out.extend(self.pointer),
             Some(Press::Second { at, dragged: false, .. }) => out.push(at),
             // With `dragThird` off, a drag moves the second point.
-            Some(Press::Second { at, .. }) if !self.options.drag_third => out.push(at),
+            Some(Press::Second { at, .. }) if !self.drag_third() => out.push(at),
             Some(Press::Second { snapped, dragged: true, .. }) => {
                 out.push(snapped);
                 out.extend(self.pointer);
@@ -234,13 +491,25 @@ impl CircleTool {
         out
     }
 
-    /// The second point as the tool shows it: none for a press on the first point.
+    /// The preview's points, using the current units and options without requiring pointer movement.
+    fn shown_points(&self, cx: &ToolContext) -> Vec<Point> {
+        match self.reaimed(cx) {
+            Some(second) => self.first.into_iter().chain([second]).collect(),
+            None => self.points(),
+        }
+    }
+
+    /// The second point as the tool shows it: none for a press on the first point, nor for a
+    /// circle drawn from its center or with a value typed, whose second point follows the pointer.
     fn second(&self) -> Option<Point> {
+        if self.on_two_points() {
+            return None;
+        }
         if let Some((b, _)) = self.second {
             return Some(b);
         }
         match self.press {
-            Some(Press::Second { on_first: false, at, .. }) if !self.options.drag_third => Some(at),
+            Some(Press::Second { on_first: false, at, .. }) if !self.drag_third() => Some(at),
             Some(Press::Second { on_first: false, dragged: false, at, .. }) => Some(at),
             Some(Press::Second { on_first: false, dragged: true, snapped, .. }) => Some(snapped),
             _ => None,
@@ -250,11 +519,12 @@ impl CircleTool {
     /// Runs the circle through `points` and starts afresh; where no circle is drawn through them
     /// (the tool showed none), it only starts afresh.
     fn draw(&mut self, points: &[Point]) -> Vec<Action> {
+        let centered = self.centered;
         self.clear();
-        if drawn_circle(points, self.options.standard_anchors).is_none() {
+        if drawn_circle(points, centered, self.options.standard_anchors).is_none() {
             return vec![];
         }
-        let (c, v) = command(points, self.options.standard_anchors);
+        let (c, v) = command(points, centered, self.options.standard_anchors);
         vec![Action::Exec(c, v)]
     }
 
@@ -267,7 +537,7 @@ impl CircleTool {
         if on_second && !dragged {
             return self.draw(&[a, b]);
         }
-        if (on_first && !dragged) || drawn_circle(&[a, b, at], self.options.standard_anchors).is_none() {
+        if (on_first && !dragged) || drawn_circle(&[a, b, at], false, self.options.standard_anchors).is_none() {
             self.snap.clear();
             return vec![];
         }
@@ -293,6 +563,11 @@ impl Tool for CircleTool {
         if !ev.pos.is_finite() {
             return vec![];
         }
+        if self.reaimed(cx).is_some() {
+            self.retype(cx);
+        }
+        // Every pointer event sets the second point again.
+        self.reaim = false;
         // A drag ends where it is let go: the release moves the points as a drag to it would. A
         // click, or a release within DRAG_PX of the press (also after a drag), keeps the points of
         // the press.
@@ -300,26 +575,27 @@ impl Tool for CircleTool {
             if self.drags(cx, ev) {
                 self.pointer(cx, &PointerEvent { kind: PointerKind::Drag, ..*ev });
             } else if let Some(press) = &mut self.press {
-                let (at, on_first) = match press {
+                let (at, on_first, aim) = match press {
                     Press::First { at, dragged, .. } => {
                         *dragged = false;
-                        (*at, false)
+                        (*at, false, Aim { at: *at, snapped: false, alt: false })
                     }
-                    Press::Second { at, on_first, dragged, .. } => {
+                    Press::Second { at, aim, on_first, dragged, .. } => {
                         *dragged = false;
-                        (*at, *on_first)
+                        (*at, *on_first && !self.values.is_typed(), *aim)
                     }
                     // With `dragThird` off, a click on the third point's press: the point goes back
                     // to where it was pressed.
                     Press::Third { at, from, dragged, .. } => {
                         *dragged = false;
                         *at = self.snap.press(cx, *from, &[], None);
-                        (*at, false)
+                        (*at, false, Aim { at: *at, snapped: true, alt: false })
                     }
                 };
                 // A click on the first point places nothing: the pointer goes back to that point, so
                 // the tool shows no circle.
                 self.pointer = if on_first { self.first } else { Some(at) };
+                self.aim = if on_first { self.first.map(|at| Aim { at, snapped: false, alt: false }) } else { Some(aim) };
                 self.snap.clear();
             }
         }
@@ -327,9 +603,15 @@ impl Tool for CircleTool {
             PointerKind::Move => {
                 let leave = self.leave(cx, ev.mods);
                 let p = self.snap.hover(cx, ev.pos, &[], leave.as_ref());
-                // Alt's rounding of the diameter is for the second point only.
-                let rounds = self.first.filter(|_| self.second.is_none());
-                self.pointer = Some(rounds.map_or(p, |a| round_diameter(cx, a, p, ev.mods)));
+                // The typed values and the rounding of the diameter are for the second point only.
+                self.pointer = match self.first.filter(|_| self.second.is_none()) {
+                    Some(a) => {
+                        let aim = self.aim_at(p, ev.mods);
+                        self.aim = Some(aim);
+                        Some(self.second_at(cx, a, aim))
+                    }
+                    None => Some(p),
+                };
                 vec![]
             }
             PointerKind::Down => {
@@ -352,33 +634,41 @@ impl Tool for CircleTool {
                     None => {
                         let at = self.snap.press(cx, ev.pos, &[], None);
                         self.first = Some(at);
+                        self.centered = self.options.from_center;
                         self.press = Some(Press::First { at, from: ev.pos, dragged: false });
                         self.pointer = Some(at);
+                        self.aim = Some(Aim { at, snapped: false, alt: false });
                     }
                     Some(a) => {
                         let leave = self.leave(cx, ev.mods);
                         let snapped = self.snap.press(cx, ev.pos, &[], leave.as_ref());
-                        let at = round_diameter(cx, a, snapped, ev.mods);
+                        let aim = self.aim_at(snapped, ev.mods);
+                        self.aim = Some(aim);
+                        let at = self.second_at(cx, a, aim);
                         let on_first = snapped == a || ev.pos.distance(a) <= cx.tol(REACH_PX);
-                        self.press = Some(Press::Second { at, snapped, from: ev.pos, on_first, dragged: false });
+                        self.press = Some(Press::Second { at, snapped, aim, from: ev.pos, on_first, dragged: false });
                         self.pointer = Some(at);
                     }
                 }
                 vec![]
             }
             PointerKind::Drag => {
-                let drag_third = self.options.drag_third;
+                let (on_two_points, drag_third) = (self.on_two_points(), self.drag_third());
                 let first = self.first;
-                match &mut self.press {
+                let mut press = self.press.take();
+                match &mut press {
                     // With `dragThird` off, the second point follows the pointer as it does before
                     // the press.
                     // The point stays where it was pressed until the press is a drag.
-                    Some(Press::Second { at, snapped, from, on_first: false, dragged }) if !drag_third => {
+                    Some(Press::Second { at, snapped, aim: press_aim, from, on_first: false, dragged }) if !drag_third => {
                         *dragged |= ev.pos.distance(*from) >= cx.tol(DRAG_PX);
                         if *dragged {
                             let leave = first.map(|a| Leave::segment(cx, a, ev.mods.shift));
                             *snapped = self.snap.drag(cx, ev.pos, leave.as_ref());
-                            *at = first.map_or(*snapped, |a| round_diameter(cx, a, *snapped, ev.mods));
+                            let aim = self.aim_at(*snapped, ev.mods);
+                            self.aim = Some(aim);
+                            *press_aim = aim;
+                            *at = first.map_or(*snapped, |a| self.second_at(cx, a, aim));
                             self.pointer = Some(*at);
                         }
                     }
@@ -392,15 +682,21 @@ impl Tool for CircleTool {
                     Some(Press::First { at, from, dragged }) => {
                         *dragged |= ev.pos.distance(*from) >= cx.tol(DRAG_PX);
                         let leave = Leave::segment(cx, *at, ev.mods.shift);
-                        self.pointer = Some(round_diameter(cx, *at, self.snap.drag(cx, ev.pos, Some(&leave)), ev.mods));
+                        let p = self.snap.drag(cx, ev.pos, Some(&leave));
+                        let aim = self.aim_at(p, ev.mods);
+                        self.aim = Some(aim);
+                        self.pointer = Some(self.second_at(cx, *at, aim));
                     }
                     // Dragged from the first point, the pointer is the other end of a diameter, as
-                    // for a drag from a first press.
-                    Some(Press::Second { from, on_first: true, dragged, .. }) => {
+                    // for a drag from a first press; on two points, the second point is always the
+                    // pointer.
+                    Some(Press::Second { from, dragged, on_first, .. }) if *on_first || on_two_points => {
                         *dragged |= ev.pos.distance(*from) >= cx.tol(DRAG_PX);
-                        let leave = self.first.map(|a| Leave::segment(cx, a, ev.mods.shift));
+                        let leave = first.map(|a| Leave::segment(cx, a, ev.mods.shift));
                         let p = self.snap.drag(cx, ev.pos, leave.as_ref());
-                        self.pointer = Some(self.first.map_or(p, |a| round_diameter(cx, a, p, ev.mods)));
+                        let aim = self.aim_at(p, ev.mods);
+                        self.aim = Some(aim);
+                        self.pointer = Some(first.map_or(p, |a| self.second_at(cx, a, aim)));
                     }
                     Some(Press::Second { from, dragged, .. }) => {
                         *dragged |= ev.pos.distance(*from) >= cx.tol(DRAG_PX);
@@ -408,21 +704,43 @@ impl Tool for CircleTool {
                     }
                     None => {}
                 }
+                self.press = press;
                 vec![]
+            }
+            // With a value typed, the release draws the circle the box gives, except the release of
+            // the click that places the first point.
+            PointerKind::Up if self.press.is_some() && self.value_box_open() && self.values.is_typed() => {
+                if matches!(self.press, Some(Press::First { dragged: false, .. })) {
+                    self.press = None;
+                    self.snap.clear();
+                    self.retype(cx);
+                    return vec![];
+                }
+                let second = self.pointer;
+                self.press = None;
+                self.snap.clear();
+                self.draw_shown(second)
             }
             PointerKind::Up => match (self.press.take(), self.first, self.pointer) {
                 (Some(Press::Third { at, on_first, on_second, dragged, .. }), ..) => self.third_up(at, on_first, on_second, dragged),
                 // With `dragThird` off, the release places the second point; let go on the first
                 // point, as a press there is, it places nothing.
-                (Some(Press::Second { at, snapped, on_first: false, .. }), Some(a), _) if !self.options.drag_third => {
+                (Some(Press::Second { at, snapped, on_first: false, .. }), Some(a), _) if !self.drag_third() => {
                     if !(at == a || snapped == a || ev.pos.distance(a) <= cx.tol(REACH_PX)) {
                         self.second = Some((at, ev.pos));
                     }
                     self.snap.clear();
                     vec![]
                 }
-                (Some(Press::First { at, dragged: true, .. }), _, Some(b)) if b.distance(at) >= cx.tol(DRAG_PX) => self.draw(&[at, b]),
-                // A click places the first point; the guides of the press go.
+                // A release DRAG_PX or more from the press draws the circle the tool shows; where it
+                // shows none, the release draws nothing and starts afresh.
+                (Some(Press::First { at, dragged: true, .. }), _, Some(b))
+                    if b.distance(at) >= cx.tol(DRAG_PX) || circle_for(&[at, b], self.centered).is_some() =>
+                {
+                    self.draw(&[at, b])
+                }
+                // A click, or a drag back onto the press, places the first point; the guides of the
+                // press go.
                 (Some(Press::First { .. }), ..) => {
                     self.snap.clear();
                     vec![]
@@ -431,6 +749,9 @@ impl Tool for CircleTool {
                 // a drag from there draws the circle on the diameter it drags out.
                 (Some(Press::Second { on_first: true, dragged: false, .. }), ..) => vec![],
                 (Some(Press::Second { on_first: true, dragged: true, .. }), Some(a), Some(c)) => self.draw(&[a, c]),
+                // From a center: the outline passes through the point the tool shows it on, where
+                // the drag ends or, within DRAG_PX of the press, the pressed point.
+                (Some(Press::Second { .. }), Some(a), Some(c)) if self.centered => self.draw(&[a, c]),
                 (Some(Press::Second { at, dragged: false, .. }), Some(a), _) => self.draw(&[a, at]),
                 // Three points: Alt's rounding of the diameter does not apply.
                 (Some(Press::Second { snapped, dragged: true, .. }), Some(a), Some(c)) => self.draw(&[a, snapped, c]),
@@ -440,18 +761,58 @@ impl Tool for CircleTool {
         }
     }
 
-    fn key(&mut self, _cx: &ToolContext, key: ToolKey, _mods: Mods) -> Vec<Action> {
-        if key == ToolKey::Escape {
-            self.clear();
+    fn key(&mut self, cx: &ToolContext, key: ToolKey, mods: Mods) -> Vec<Action> {
+        let open = self.value_box_open();
+        match key {
+            // Escape first empties the value box. During a press it drops the press, and the points
+            // with it.
+            ToolKey::Escape if open && self.press.is_none() && self.values.is_typed() => {
+                self.values.reset();
+                self.retype(cx);
+            }
+            ToolKey::Escape => self.clear(),
+            // The circle shown, with an option set since the pointer moved. None shows once the
+            // pointer left the canvas with nothing typed.
+            ToolKey::Enter if open => {
+                let second = self.shown_points(cx).get(1).copied();
+                return self.draw_shown(second);
+            }
+            ToolKey::Tab if open => self.values.next(mods.shift),
+            ToolKey::Backspace | ToolKey::Delete if open => {
+                self.values.erase();
+                self.retype(cx);
+            }
+            _ => {}
         }
         vec![]
     }
 
-    fn claims_key(&self, _cx: &ToolContext, key: ToolKey) -> bool {
-        key == ToolKey::Escape && self.first.is_some()
+    fn text_input(&mut self, cx: &ToolContext, s: &str) -> Vec<Action> {
+        if self.value_box_open() && self.values.type_text(s) {
+            self.retype(cx);
+        }
+        vec![]
     }
 
-    /// A first point placed: Escape drops it.
+    /// Open from the first point until a second one is placed, or dragged on to a third.
+    fn value_box_open(&self) -> bool {
+        let to_third = matches!(self.press, Some(Press::Second { on_first: false, dragged: true, .. })) && !self.on_two_points();
+        self.first.is_some() && self.second.is_none() && (!to_third || !self.options.drag_third)
+    }
+
+    fn value_box_takes(&self, text: &str) -> bool {
+        self.value_box_open() && self.values.takes(text)
+    }
+
+    fn claims_key(&self, _cx: &ToolContext, key: ToolKey) -> bool {
+        match key {
+            ToolKey::Escape => self.first.is_some(),
+            ToolKey::Enter | ToolKey::Tab | ToolKey::Backspace | ToolKey::Delete => self.value_box_open(),
+            _ => false,
+        }
+    }
+
+    /// A first point placed: Escape empties the value box or drops the point.
     fn ends_on_escape(&self, _cx: &ToolContext) -> bool {
         self.first.is_some()
     }
@@ -473,7 +834,10 @@ impl Tool for CircleTool {
 
     fn hover_ended(&mut self, _cx: &ToolContext) {
         if self.press.is_none() {
-            self.pointer = None;
+            // A circle with a value typed stays shown, so Enter draws what is seen.
+            if !self.values.is_typed() {
+                self.pointer = None;
+            }
             self.snap.clear();
         }
     }
@@ -484,24 +848,37 @@ impl Tool for CircleTool {
     }
 
     fn overlays(&self, cx: &ToolContext) -> Vec<Overlay> {
-        let mut o = self.snap.guides().to_vec();
-        let points = self.points();
+        // With an angle typed, what the pointer lines up with does not set the second point.
+        let guides = if self.values.typed(cx, ANGLE) == Typed::Nothing { self.snap.guides() } else { &[] };
+        let mut o = guides.to_vec();
+        let points = self.shown_points(cx);
+        if let [first, endpoint] = points.as_slice() {
+            // On two points, typed units or Alt can move the endpoint after snapping the pointer.
+            // On three points, the snap guides already follow the active third point.
+            o.retain(|overlay| !matches!(overlay, Overlay::GridSnapGuide { .. }));
+            if first != endpoint {
+                o.extend(crate::guides::grid_snap_guides(cx, [*endpoint]));
+            }
+        }
         let color = crate::draw2::FEEDBACK;
-        if let Some((c, r)) = drawn_circle(&points, self.options.standard_anchors) {
-            // The path the release draws: with `standardAnchors` off, the one with an anchor at each point.
+        let circle = drawn_circle(&points, self.centered, self.options.standard_anchors);
+        let label = |p: Point, text: String| Overlay::Measure { p: p + Vec2::new(cx.tol(12.0), cx.tol(12.0)), text };
+        let values = self.value_box(cx, circle);
+        if let Some((c, r)) = circle {
+            // The path the release draws: with `standardAnchors` off, the one with an anchor at each
+            // point (from a center, at the one point on the outline).
             let path = if self.options.standard_anchors {
                 shapes::ellipse(Rect::new(c.x - r, c.y - r, c.x + r, c.y + r)).to_bezpath()
             } else {
-                shapes::circle_with_anchors_at(c, r, &points).to_bezpath()
+                let on_outline = if self.centered { points.get(1..).unwrap_or(&[]) } else { &points[..] };
+                shapes::circle_with_anchors_at(c, r, on_outline).to_bezpath()
             };
-            // The canvas draws a dashed outline dash by dash along its whole length: a circle longer
-            // than DASHED_PX on screen is drawn solid instead.
-            let dashed = std::f64::consts::TAU * r <= cx.tol(DASHED_PX);
-            o.push(Overlay::Path { path, color, width: 1.0, dashed });
+            o.push(Overlay::Path { path, color, width: 1.0, dashed: preview_dashed(cx, r) });
             let opts = self.options;
             let lines = COLORS.get(opts.color).map_or(color, |(_, rgb)| *rgb);
             if opts.radii {
-                for p in &points {
+                // A circle drawn from its center has one radius, to the point on its outline.
+                for p in points.iter().filter(|p| **p != c) {
                     o.push(Overlay::Line { a: c, b: *p, color: lines, dashed: false });
                 }
             }
@@ -510,13 +887,19 @@ impl Tool for CircleTool {
                 o.push(Overlay::Line { a: c - Vec2::new(arm, 0.0), b: c + Vec2::new(arm, 0.0), color: lines, dashed: false });
                 o.push(Overlay::Line { a: c - Vec2::new(0.0, arm), b: c + Vec2::new(0.0, arm), color: lines, dashed: false });
             }
-            if let Some(p) = self.pointer.filter(|_| cx.measurement_labels && opts.diameter) {
-                o.push(Overlay::Measure { p: p + Vec2::new(cx.tol(12.0), cx.tol(12.0)), text: format!("D: {}", cx.len(2.0 * r)) });
+            if let Some(p) = self.pointer.filter(|_| values.is_none() && cx.measurement_labels && opts.diameter) {
+                o.push(label(p, format!("D: {}", cx.len(2.0 * r))));
             }
-        } else if let Some(p) = self.pointer.filter(|_| too_large(&points, self.options.standard_anchors)) {
+        } else if let Some(p) = self.pointer.filter(|_| too_large(&points, self.centered, self.options.standard_anchors)) {
             o.push(Overlay::Label { p, text: "Circle too large".into(), color });
+        } else if let Some(p) = self.pointer.filter(|_| self.first.is_none() && cx.measurement_labels) {
+            o.push(label(p, cx.position_label(p)));
         }
-        for p in self.first.into_iter().chain(self.second()) {
+        o.extend(values);
+        // A pending second point uses the same resolved endpoint as the outline. A placed second
+        // point in a three-point circle stays fixed while the third point follows the pointer.
+        let second = self.second().map(|cached| self.reaimed(cx).unwrap_or(cached));
+        for p in self.first.into_iter().chain(second) {
             o.push(Overlay::Anchor { p, color, filled: true, size: 6.0 });
         }
         o
@@ -536,6 +919,9 @@ impl Tool for CircleTool {
             "color": color,
             "standardAnchors": o.standard_anchors,
             "dragThird": o.drag_third,
+            "fromCenter": o.from_center,
+            "centerSize": if o.center_radius { "radius" } else { "diameter" },
+            "roundSizes": o.round_sizes,
         })
     }
 
@@ -545,8 +931,22 @@ impl Tool for CircleTool {
     }
 
     /// Sets one option; a value the option does not take leaves it as it was. Switching
-    /// `dragThird` drops the points placed so far.
+    /// `dragThird` drops the points placed so far; a circle being drawn keeps the `fromCenter` mode
+    /// it started with. Another `centerSize` empties only the size cell, whose typed size was the
+    /// other one, and keeps the angle.
     fn set_option(&mut self, key: &str, value: &Value) {
+        if key == "centerSize" {
+            let radius = match value.as_str() {
+                Some("radius") => true,
+                Some("diameter") => false,
+                _ => return,
+            };
+            if std::mem::replace(&mut self.options.center_radius, radius) != radius && self.centered && self.values.clear(SIZE) {
+                // The pointer gives the size again, also before it moves.
+                self.reaim = true;
+            }
+            return;
+        }
         if key == "color" {
             if let Some(i) = value.as_str().and_then(|s| COLORS.iter().position(|(name, _)| *name == s)) {
                 self.options.color = i;
@@ -556,9 +956,12 @@ impl Tool for CircleTool {
         let Some(on) = value.as_bool() else { return };
         let was = self.options.drag_third;
         if let Some(switch) = self.options.switch(key) {
+            // Round Sizes moves the second point the pointer gives, also before the pointer moves again.
+            self.reaim |= key == "roundSizes" && *switch != on;
             *switch = on;
         }
-        if self.options.drag_third != was {
+        // A circle drawn from its center has no third point, so its center stays placed.
+        if self.options.drag_third != was && !self.centered {
             self.clear();
         }
     }
